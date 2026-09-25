@@ -248,14 +248,10 @@ rvalue:
 		rvalue13
 	;
 
-lvalue:
-	 	name
-	|	MULT rvalue2
-	|	rvalue0 '[' rvalue ']'
-	;
-
 rvalue0:
-		lvalue
+		name
+	|	MULT rvalue2			%prec _DEREF_PTR
+	|	rvalue0 '[' rvalue ']'	%prec _DEREF_ARR
 			{}
 	|	constant
 			{}
@@ -277,7 +273,7 @@ rvalue1:
 	|	rvalue0;
 
 rvalue2:
-		AND lvalue	
+		AND rvalue2
 			{}
 	|	SUB rvalue2
 		 	{}
@@ -393,23 +389,23 @@ rvalue12:
 	;
 
 rvalue13:
-		lvalue assign_opp rvalue13
+		rvalue0 assign_opp rvalue13
 			{}
 	|	rvalue12
 	;
 
 pre-inc_dec:
-		INC lvalue
-	|	DEC lvalue
-	|	FLOAT_INC lvalue
-	|	FLOAT_DEC lvalue
+		INC rvalue0
+	|	DEC rvalue0
+	|	FLOAT_INC rvalue0
+	|	FLOAT_DEC rvalue0
 	;
 
 post-inc_dec:
-		lvalue INC 
-	|	lvalue DEC 
-	|	lvalue FLOAT_INC
-	|	lvalue FLOAT_DEC
+		rvalue0 INC 
+	|	rvalue0 DEC 
+	|	rvalue0 FLOAT_INC
+	|	rvalue0 FLOAT_DEC
 	;
 
 /* deref_array:
