@@ -251,13 +251,11 @@ rvalue:
 lvalue:
 	 	name
 	|	MULT rvalue2
-	|   rvalue0 '[' rvalue ']'
+	|	rvalue0 '[' rvalue ']'
 	;
 
 rvalue0:
-	 	name
-	|	MULT rvalue2
-	|   rvalue0 '[' rvalue ']'
+		lvalue
 			{}
 	|	constant
 			{}
@@ -395,7 +393,7 @@ rvalue12:
 	;
 
 rvalue13:
-		assignment
+		lvalue assign_opp rvalue13
 			{}
 	|	rvalue12
 	;
@@ -430,10 +428,6 @@ function_call:
 	██╔══██║╚════██║╚════██║██║██║   ██║██║╚██╗██║██╔══╝  ██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   
 	██║  ██║███████║███████║██║╚██████╔╝██║ ╚████║███████╗██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   
 	╚═╝  ╚═╝╚══════╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   */
-
-assignment:
-	   lvalue assign_opp rvalue13;
-
 
 assign_opp:
 		ASSIGN
