@@ -1,7 +1,7 @@
 %{
 	#include <ctype.h>
-	#include ".B_parser.h"
 	#include "bCompiler.h"
+	#include ".B_parser.h"
 %}
 
 %%

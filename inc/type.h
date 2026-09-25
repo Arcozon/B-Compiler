@@ -4,10 +4,8 @@
 # include <stdint.h>
 # include <stddef.h>
 
-typedef struct sstr_s sstr_t;
-struct sstr_s {
-	char		**sstr;
-	uint64_t	len;
-};
+typedef int32_t		i32;
+typedef uint32_t	u32;
+typedef float		f32;
 
 #endif

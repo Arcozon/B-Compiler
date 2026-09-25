@@ -61,7 +61,7 @@
 %left _DEREF_ARR '['
 %nonassoc _LVALUE
 %right _IF_NO_ELSE
-/* %right ELSE */
+%right ELSE
 
 %type <strval> name
 
@@ -276,6 +276,7 @@ rvalue1:
 			{}
 	|	post-inc_dec
 			{}
+	|	rvalue0;
 
 rvalue2:
 		AND lvalue	
