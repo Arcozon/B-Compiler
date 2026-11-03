@@ -56,7 +56,9 @@
 // comparaison cannot be chained
 %nonassoc EQUAL NOT_EQUAL INF INF_EQUAL SUP SUP_EQUAL FLOAT_EQUAL FLOAT_NOT_EQUAL FLOAT_INF FLOAT_INF_EQUAL FLOAT_SUP FLOAT_SUP_EQUAL
 
-%left _FCT_CALL
+%right	_PRE_INC
+%left	_POST_INC
+%left	_FCT_CALL
 %right _DEREF_PTR
 %left _DEREF_ARR '['
 %nonassoc _LVALUE
@@ -116,9 +118,6 @@ definition:
 
 global_var_definition:
 		name
-		{
-			writeBss($1);	
-		}
 	|	name '[' constant_0_1 ']' ival_0_
 	;
 
@@ -152,7 +151,7 @@ function_definition:
 
 lambda_declaration:
 		'(' name_0_ ')'
-			{DEBUG("Lambda_proto")}
+			/* {DEBUG("Lambda_proto")} */
 		scope
 			{DEBUG("Lambda_declaration")}
 	;
@@ -257,7 +256,8 @@ rvalue0:
 			{}
 	|	lambda_declaration
 			{}
-	|	function_call	%prec _FCT_CALL
+	|	function_call	
+	%prec _FCT_CALL
 			{DEBUG("Function Call");}
 	|	'(' rvalue_1_ ')'
 			{}
@@ -266,9 +266,9 @@ rvalue0:
 	;
 
 rvalue1:
-		pre-inc_dec	
+		pre-inc_dec
 			{}
-	|	post-inc_dec
+	|	post-inc_dec		%prec _POST_INC
 			{}
 	|	rvalue0;
 
@@ -395,17 +395,17 @@ rvalue13:
 	;
 
 pre-inc_dec:
-		INC rvalue0
-	|	DEC rvalue0
-	|	FLOAT_INC rvalue0
-	|	FLOAT_DEC rvalue0
+		INC rvalue0				%prec _PRE_INC
+	|	DEC rvalue0				%prec _PRE_INC
+	|	FLOAT_INC rvalue0		%prec _PRE_INC
+	|	FLOAT_DEC rvalue0		%prec _PRE_INC
 	;
 
 post-inc_dec:
-		rvalue0 INC 
-	|	rvalue0 DEC 
-	|	rvalue0 FLOAT_INC
-	|	rvalue0 FLOAT_DEC
+		rvalue0 INC				%prec _POST_INC
+	|	rvalue0 DEC 			%prec _POST_INC
+	|	rvalue0 FLOAT_INC		%prec _POST_INC
+	|	rvalue0 FLOAT_DEC		%prec _POST_INC
 	;
 
 /* deref_array:
@@ -414,7 +414,7 @@ post-inc_dec:
 	; */
 
 function_call:
-		rvalue0 '(' rvalue_0_ ')' 	%prec _FCT_CALL
+		rvalue0 '(' rvalue_0_ ')' //	%prec _FCT_CALL
 	;
 
 
