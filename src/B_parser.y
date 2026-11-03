@@ -56,14 +56,16 @@
 // comparaison cannot be chained
 %nonassoc EQUAL NOT_EQUAL INF INF_EQUAL SUP SUP_EQUAL FLOAT_EQUAL FLOAT_NOT_EQUAL FLOAT_INF FLOAT_INF_EQUAL FLOAT_SUP FLOAT_SUP_EQUAL
 
+
+/* %left	_FCT_CALL
+%right	_DEREF_PTR
+%left	_DEREF_ARR '['
 %right	_PRE_INC
 %left	_POST_INC
-%left	_FCT_CALL
-%right _DEREF_PTR
-%left _DEREF_ARR '['
-%nonassoc _LVALUE
+%nonassoc _LVALUE */
 %right _IF_NO_ELSE
 %right ELSE
+
 
 %type <strval> name
 
@@ -247,125 +249,137 @@ rvalue:
 		rvalue13
 	;
 
-rvalue0:
+lvalue:
 		name
-	|	MULT rvalue2			%prec _DEREF_PTR
-	|	rvalue0 '[' rvalue ']'	%prec _DEREF_ARR
+	|	MULT rvalue_prefix			/*%prec _DEREF_PTR*/
+	|	rvalue0 '[' rvalue ']'	/*%prec _DEREF_ARR*/
 			{}
-	|	constant
+	;
+
+rvalue0:
+		/* lvalue */
+	/* | */
+		constant
 			{}
 	|	lambda_declaration
 			{}
-	|	function_call	
-	%prec _FCT_CALL
-			{DEBUG("Function Call");}
+	
 	|	'(' rvalue_1_ ')'
 			{}
 	|	PICK scope
 			{}
 	;
 
-rvalue1:
-		pre-inc_dec
+rvalue_postfix:
+		post-inc_dec		/*%prec _POST_INC*/
 			{}
-	|	post-inc_dec		%prec _POST_INC
-			{}
+	/* |	lvalue */
+	|	function_call	/*%prec _FCT_CALL*/
+			{DEBUG("Function Call");}
 	|	rvalue0;
 
-rvalue2:
-		AND rvalue2
+rvalue_prefix:
+		AND rvalue_prefix
 			{}
-	|	SUB rvalue2
+	|	SUB rvalue_prefix
 		 	{}
-	|	NOT rvalue2
+	|	NOT rvalue_prefix
 			{}
-	|	TILDE rvalue2
+	|	TILDE rvalue_prefix
 			{}
-	|	FLOAT_SUB rvalue2
+	|	FLOAT_SUB rvalue_prefix
 			{}
-	|	INT_TO_FLOAT rvalue2
+	|	INT_TO_FLOAT rvalue_prefix
 			{}
-	|	FLOAT_TO_INT rvalue2
+	|	FLOAT_TO_INT rvalue_prefix
 			{}
-	|	rvalue1	
+	|	pre-inc_dec			/*%prec _PRE_INC*/
+			{}
+	|	rvalue_postfix	
 	;
 
+
+
 rvalue3:
-		rvalue3 R_SHIFT rvalue2
+		rvalue3 MULT rvalue_prefix
 			{}
-	|	rvalue3 L_SHIFT rvalue2
+	|	rvalue3 DIV rvalue_prefix
 			{}
-	|	rvalue2
+	|	rvalue3 MODULO rvalue_prefix
+			{}
+	|	rvalue3 FLOAT_MULT rvalue_prefix
+			{}
+	|	rvalue3 FLOAT_DIV rvalue_prefix
+			{}
+	|	rvalue_prefix
 	;
 
 rvalue4:
-		rvalue4 AND rvalue3
+		rvalue4 ADD rvalue3
+			{}
+	|	rvalue4 SUB rvalue3
+			{}
+	|	rvalue4 FLOAT_SUB rvalue3
+			{}
+	|	rvalue4 FLOAT_ADD rvalue3
 			{}
 	|	rvalue3
 	;
 
 rvalue5:
-		rvalue5 XOR rvalue4
+		rvalue5 R_SHIFT rvalue4
+			{}
+	|	rvalue5 L_SHIFT rvalue4
 			{}
 	|	rvalue4
 	;
 
-rvalue6:
-		rvalue6 OR rvalue5
+rvalue_neq:
+		rvalue_neq INF rvalue5
+			{}
+	|	rvalue_neq SUP_EQUAL rvalue5
+			{}
+	|	rvalue_neq INF_EQUAL rvalue5
+			{}
+	|	rvalue_neq FLOAT_SUP rvalue5
+			{}
+	|	rvalue_neq FLOAT_INF rvalue5
+			{}
+	|	rvalue_neq FLOAT_SUP_EQUAL rvalue5
+			{}
+	|	rvalue_neq FLOAT_INF_EQUAL rvalue5
 			{}
 	|	rvalue5
 	;
 
+rvalue6:
+		rvalue6 EQUAL rvalue_neq
+			{}
+	|	rvalue6 NOT_EQUAL rvalue_neq
+			{}
+	|	rvalue6 SUP rvalue_neq
+			{}
+	|	rvalue6 FLOAT_EQUAL rvalue_neq
+			{}
+	|	rvalue6 FLOAT_NOT_EQUAL rvalue_neq
+			{}
+	|	rvalue_neq
+
+
 rvalue7:
-		rvalue7 MULT rvalue6
-			{}
-	|	rvalue7 DIV rvalue6
-			{}
-	|	rvalue7 MODULO rvalue6
-			{}
-	|	rvalue7 FLOAT_MULT rvalue6
-			{}
-	|	rvalue7 FLOAT_DIV rvalue6
+		rvalue7 AND rvalue6
 			{}
 	|	rvalue6
 	;
 
 rvalue8:
-		rvalue8 ADD rvalue7
-			{}
-	|	rvalue8 SUB rvalue7
-			{}
-	|	rvalue8 FLOAT_SUB rvalue7
-			{}
-	|	rvalue8 FLOAT_ADD rvalue7
+		rvalue8 XOR rvalue7
 			{}
 	|	rvalue7
 	;
 
 rvalue9:
-		rvalue9 EQUAL rvalue8
-			{}
-	|	rvalue9 NOT_EQUAL rvalue8
-			{}
-	|	rvalue9 SUP rvalue8
-			{}
-	|	rvalue9 INF rvalue8
-			{}
-	|	rvalue9 SUP_EQUAL rvalue8
-			{}
-	|	rvalue9 INF_EQUAL rvalue8
-			{}
-	|	rvalue9 FLOAT_EQUAL rvalue8
-			{}
-	|	rvalue9 FLOAT_NOT_EQUAL rvalue8
-			{}
-	|	rvalue9 FLOAT_SUP rvalue8
-			{}
-	|	rvalue9 FLOAT_INF rvalue8
-			{}
-	|	rvalue9 FLOAT_SUP_EQUAL rvalue8
-			{}
-	|	rvalue9 FLOAT_INF_EQUAL rvalue8
+		rvalue9 OR rvalue8
 			{}
 	|	rvalue8
 	;
@@ -395,26 +409,26 @@ rvalue13:
 	;
 
 pre-inc_dec:
-		INC rvalue0				%prec _PRE_INC
-	|	DEC rvalue0				%prec _PRE_INC
-	|	FLOAT_INC rvalue0		%prec _PRE_INC
-	|	FLOAT_DEC rvalue0		%prec _PRE_INC
+		INC lvalue				/*%prec _PRE_INC*/
+	|	DEC lvalue				/*%prec _PRE_INC*/
+	|	FLOAT_INC lvalue		/*%prec _PRE_INC*/
+	|	FLOAT_DEC lvalue		/*%prec _PRE_INC*/
 	;
 
 post-inc_dec:
-		rvalue0 INC				%prec _POST_INC
-	|	rvalue0 DEC 			%prec _POST_INC
-	|	rvalue0 FLOAT_INC		%prec _POST_INC
-	|	rvalue0 FLOAT_DEC		%prec _POST_INC
+		lvalue INC				/*%prec _POST_INC*/
+	|	lvalue DEC 				/*%prec _POST_INC*/
+	|	lvalue FLOAT_INC		/*%prec _POST_INC*/
+	|	lvalue FLOAT_DEC		/*%prec _POST_INC*/
 	;
 
 /* deref_array:
-		rvalue0 '[' rvalue ']' 	%prec PREC_DEREF_ARRAY
-			{}
-	; */
+		rvalue0 '[' rvalue ']' 	/*%prec PREC_DEREF_ARRAY*/
+			/* {} */
+	/* ; */ 
 
 function_call:
-		rvalue0 '(' rvalue_0_ ')' //	%prec _FCT_CALL
+		rvalue0 '(' rvalue_0_ ')' //	/*%prec _FCT_CALL*/
 	;
 
 
