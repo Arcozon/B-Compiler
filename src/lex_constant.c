@@ -1,7 +1,6 @@
 #include "bCompiler.h"
 #include ".B_parser.h"
 
-
 static const char	_baseOct[] = "0123456789"; 
 static const char	_baseHex[] = "0123456789abcdef";
 

@@ -2,6 +2,7 @@ B
 test.o
 test.c
 a.out
+asm_test.o
 test
 ressources/
 .build/

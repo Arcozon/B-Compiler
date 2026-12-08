@@ -12,7 +12,7 @@
 	}	sstrval;
 }
 
-%define lr.type ielr // ????
+%define lr.type ielr
 
 %start program
 
@@ -48,24 +48,15 @@
 %token NOT TILDE
 
 %token MULTI_LINE_CMT_END
-/* %token UNKNOWN */
-
 
 %right ASSIGN ASSIGN_L_SHIFT ASSIGN_R_SHIFT ASSIGN_MULT ASSIGN_DIV ASSIGN_MODULO ASSIGN_ADD ASSIGN_SUB ASSIGN_OR ASSIGN_AND ASSIGN_XOR ASSIGN_EQUAL ASSIGN_NOT_EQUAL ASSIGN_INF ASSIGN_INF_EQUAL ASSIGN_SUP ASSIGN_SUP_EQUAL
 %right FLOAT_ASSIGN_MULT FLOAT_ASSIGN_DIV FLOAT_ASSIGN_ADD FLOAT_ASSIGN_SUB FLOAT_ASSIGN_EQUAL FLOAT_ASSIGN_NOT_EQUAL FLOAT_ASSIGN_INF FLOAT_ASSIGN_INF_EQUAL FLOAT_ASSIGN_SUP FLOAT_ASSIGN_SUP_EQUAL
 
 %left INC SUB FLOAT_INC FLOAT_SUB 
 
-// comparaison cannot be chained
 %nonassoc EQUAL NOT_EQUAL INF INF_EQUAL SUP SUP_EQUAL FLOAT_EQUAL FLOAT_NOT_EQUAL FLOAT_INF FLOAT_INF_EQUAL FLOAT_SUP FLOAT_SUP_EQUAL
 
 
-/* %left	_FCT_CALL
-%right	_DEREF_PTR
-%left	_DEREF_ARR '['
-%right	_PRE_INC
-%left	_POST_INC
-%nonassoc _LVALUE */
 %right _IF_NO_ELSE
 %right ELSE
 
@@ -84,7 +75,6 @@
 
 name:	NAME	{
     $$ = yylval.strval;
-    // DEBUG("Name: [%s]", yylval.strval);
 }
 	;
 
@@ -118,6 +108,7 @@ program:
 
 definition:
 		global_var_definition ';'
+		// TODO
 	|	function
 	;
 
@@ -138,12 +129,22 @@ ival:		name	|	constant	;
 
 function:
 	function_definition statement
+	{
+		t_function_frame	old_fct_frame = *(t_function_frame *)stack_top(&parsData.f_frames);	stack_pop(&parsData.f_frames);
+		// TODO: restore stack frame
+		(void)old_fct_frame;
+		writeInstruction("ret");
+	}
 	;
 
 function_definition:
 		name '(' name_0_ ')'
 		{
-			// printf("Function : %s\n", $1);
+			writeText(".globl %s\n", $1);	writeText("%s:\n", $1);	writeText(".long %s + 4\n", $1);
+			t_function_frame	new_fct_frame = FUNCTION_FRAME_INIT;
+			
+			// Todo push argument to function frame
+			stack_push(&parsData.f_frames, &new_fct_frame);
 		}
 	;
 
@@ -177,12 +178,10 @@ lambda_declaration:
 
 auto:
 		AUTO name-constant_0_1_--1_
-			{DEBUG("Auto declaration")}
 	;
 
 extern:
 		EXTERN name_1_
-			{DEBUG("Extern declaration")}
 	;
 
 scope:
@@ -512,13 +511,15 @@ assign_opp:
 
 %%
 
+/* #inclide "bCompiler.h" */
+
 void	yyerror (char const s[]) {
 	fprintf (stderr, "%s\n", s);
 }
 
-data_t	parsData =  {0};
+t_data	parsData = {stack_init(t_function_frame), 0};
 
 int main(void) {
-	/* printf(".intel_syntax noprefix\n"); */
+	printf(".intel_syntax noprefix\n\n");	// Intel syntax
 	yyparse();
 }

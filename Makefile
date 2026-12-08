@@ -4,13 +4,16 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_SRC	 =  lex_constant.c  print_asm.c
-S_YACC	 =  $(addprefix $(D_SRC), .$(YACC_Y:.y=.c))
-S_LEX	 =  $(addprefix $(D_SRC), .$(LEX_L:.l=.c))
-D_SRC	 =  src/
+S_SRC	 =  lex_constant.c  print_asm.c  stack.c
+D_SRC	= src/
+
+S_YACC	 =  $(addprefix $(D_SRC_YL), .$(YACC_Y:.y=.c))
+S_LEX	 =  $(addprefix $(D_SRC_YL), .$(LEX_L:.l=.c))
+D_SRC_YL =  src_yl/
+
 SRC		 =  $(S_YACC)  $(S_LEX)  $(addprefix $(D_SRC), $(S_SRC))  
 
-OBJ		 =  $(patsubst $(D_SRC)%.c, $(D_OBJ)%.o, $(SRC))
+OBJ		 =  $(addprefix $(D_OBJ), $(SRC:.c=.o))
 D_OBJ	 =  .build/
 
 INC_YACC =  $(S_YACC:.c=.h)
@@ -28,9 +31,13 @@ IFLAGS = $(addprefix -I, $(D_INC) $(dir $(INC_YACC)))
 
 MAKE	+= --no-print-directory
 .DEFAULT_GOAL = all
-.DEFAULT_GOAL = test_syntax
+.DEFAULT_GOAL = test_compile
 
 all: $(NAME)
+
+test_compile:	$(NAME)
+	@clear
+	@./$< < main.b
 
 test_syntax:	$(NAME)
 	@./testSyntax.sh
@@ -38,15 +45,18 @@ test_syntax:	$(NAME)
 $(NAME):	$(OBJ)
 	$(CC) $(CFLAGS) $^ -o$@
 
-$(S_YACC): $(D_SRC)$(YACC_Y)
+$(S_YACC): $(D_SRC_YL)$(YACC_Y)
 	$(YACC) -o$@ -- $<
 
-$(S_LEX): $(D_SRC)$(LEX_L) $(INC_YACC)
+$(S_LEX): $(D_SRC_YL)$(LEX_L) $(INC_YACC)
 	$(LEX) -o$@ $<
 
-$(OBJ):	$(D_OBJ)%.o:	$(D_SRC)%.c
+$(OBJ):	$(D_OBJ)%.o:	%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(IFLAGS) -c $< -o$@
+
+asm_test:	asm_test.s
+	gcc -c -m32 $< -o $@
 
 clean:
 	$(RM) $(D_OBJ)  $(S_YACC)  $(S_LEX)  $(INC_YACC)
