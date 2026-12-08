@@ -20,6 +20,7 @@
 %token NAME
 
 %token AUTO EXTERN
+%token LAMBDA
 %token IF ELSE
 
 %token WHILE
@@ -81,7 +82,7 @@
 
 name:	NAME	{
     $$ = yylval.strval;
-    DEBUG("Name: [%s]", yylval.strval);
+    // DEBUG("Name: [%s]", yylval.strval);
 }
 	;
 
@@ -110,8 +111,9 @@ rvalue_1_: rvalue | rvalue ',' rvalue_1_
 	╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝*/
 
 program:
-		{} // Nothing
+		// Nothing
 	|	definition program
+		{DEBUG("One def")}
 
 definition:
 		global_var_definition ';'
@@ -152,7 +154,7 @@ function_definition:
 	╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝╚═════╝ ╚═════╝ ╚═╝  ╚═╝*/
 
 lambda_declaration:
-		'(' name_0_ ')'
+		LAMBDA '(' name_0_ ')'
 			/* {DEBUG("Lambda_proto")} */
 		scope
 			{DEBUG("Lambda_declaration")}
@@ -183,7 +185,9 @@ extern:
 	;
 
 scope:
+		{DEBUG("{")}
      	'{'	statement_0_	'}'
+		{DEBUG("}")}
      ;
 
 
@@ -257,13 +261,12 @@ lvalue:
 	;
 
 rvalue0:
-		/* lvalue */
-	/* | */
-		constant
+		name
+	|	rvalue0 '[' rvalue']'
+	|	constant
 			{}
 	|	lambda_declaration
 			{}
-	
 	|	'(' rvalue_1_ ')'
 			{}
 	|	PICK scope
@@ -273,7 +276,6 @@ rvalue0:
 rvalue_postfix:
 		post-inc_dec		/*%prec _POST_INC*/
 			{}
-	/* |	lvalue */
 	|	function_call	/*%prec _FCT_CALL*/
 			{DEBUG("Function Call");}
 	|	rvalue0;
@@ -337,17 +339,19 @@ rvalue5:
 rvalue_neq:
 		rvalue_neq INF rvalue5
 			{}
-	|	rvalue_neq SUP_EQUAL rvalue5
+	|	rvalue_neq FLOAT_INF rvalue5
 			{}
 	|	rvalue_neq INF_EQUAL rvalue5
 			{}
+	|	rvalue_neq FLOAT_INF_EQUAL rvalue5
+			{}
+	|	rvalue_neq SUP rvalue5
+			{}
 	|	rvalue_neq FLOAT_SUP rvalue5
 			{}
-	|	rvalue_neq FLOAT_INF rvalue5
+	|	rvalue_neq SUP_EQUAL rvalue5
 			{}
 	|	rvalue_neq FLOAT_SUP_EQUAL rvalue5
-			{}
-	|	rvalue_neq FLOAT_INF_EQUAL rvalue5
 			{}
 	|	rvalue5
 	;
@@ -355,11 +359,9 @@ rvalue_neq:
 rvalue6:
 		rvalue6 EQUAL rvalue_neq
 			{}
-	|	rvalue6 NOT_EQUAL rvalue_neq
-			{}
-	|	rvalue6 SUP rvalue_neq
-			{}
 	|	rvalue6 FLOAT_EQUAL rvalue_neq
+			{}
+	|	rvalue6 NOT_EQUAL rvalue_neq
 			{}
 	|	rvalue6 FLOAT_NOT_EQUAL rvalue_neq
 			{}
@@ -429,6 +431,7 @@ post-inc_dec:
 
 function_call:
 		rvalue0 '(' rvalue_0_ ')' //	/*%prec _FCT_CALL*/
+	|	lvalue '(' rvalue_0_ ')' //	/*%prec _FCT_CALL*/
 	;
 
 

@@ -9,6 +9,8 @@
 "auto"		{RETURN_COMMENT(AUTO);}
 "extrn"		{RETURN_COMMENT(EXTERN);}
 
+"lambda"	{RETURN_COMMENT(LAMBDA);}
+
 "goto"		{RETURN_COMMENT(GOTO);}
 
 "while"		{RETURN_COMMENT(WHILE);}
