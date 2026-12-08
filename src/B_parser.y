@@ -12,6 +12,8 @@
 	}	sstrval;
 }
 
+%define lr.type ielr // ????
+
 %start program
 
 %token ERROR
@@ -113,7 +115,6 @@ rvalue_1_: rvalue | rvalue ',' rvalue_1_
 program:
 		// Nothing
 	|	definition program
-		{DEBUG("One def")}
 
 definition:
 		global_var_definition ';'
@@ -142,7 +143,7 @@ function:
 function_definition:
 		name '(' name_0_ ')'
 		{
-			printf("Function : %s\n", $1);
+			// printf("Function : %s\n", $1);
 		}
 	;
 
@@ -278,16 +279,14 @@ rvalue0:
 rvalue_postfix:
 		rvalue0
 	|	rvalue_postfix '(' rvalue_0_ ')'
-	|	rvalue_postfix INC
-	|	rvalue_postfix DEC
-	|	rvalue_postfix FLOAT_INC
-	|	rvalue_postfix FLOAT_DEC
+	|	lvalue_high_prec INC
+	|	lvalue_high_prec DEC
+	|	lvalue_high_prec FLOAT_INC
+	|	lvalue_high_prec FLOAT_DEC
 	;
 
 rvalue_prefix:
-		AND rvalue_prefix
-			{}
-	|	SUB rvalue_prefix
+		SUB rvalue_prefix
 		 	{}
 	|	NOT rvalue_prefix
 			{}
@@ -300,10 +299,15 @@ rvalue_prefix:
 	|	FLOAT_TO_INT rvalue_prefix
 			{}
 	|	MULT rvalue_prefix
-	|	INC rvalue_prefix
-	|	DEC rvalue_prefix
-	|	FLOAT_INC rvalue_prefix
-	|	FLOAT_DEC rvalue_prefix
+
+
+	|	AND lvalue
+			{}
+	|	INC lvalue
+	|	DEC lvalue
+	|	FLOAT_INC lvalue
+	|	FLOAT_DEC lvalue
+
 	|	rvalue_postfix	
 	;
 
