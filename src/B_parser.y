@@ -87,7 +87,7 @@ name:	NAME	{
 	;
 
 name_0_:	/* Empty */	|	name_1_	;
-name_1_:	name	|	NAME ',' name_1_	;
+name_1_:	name	|	name ',' name_1_	;
 
 constant_0_1:	/* Empty */	|	constant	;
 
@@ -253,16 +253,18 @@ rvalue:
 		rvalue13
 	;
 
-lvalue:
+lvalue_high_prec:
 		name
-	|	MULT rvalue_prefix			/*%prec _DEREF_PTR*/
-	|	rvalue0 '[' rvalue ']'	/*%prec _DEREF_ARR*/
+	|	rvalue_postfix '[' rvalue ']'
+
+lvalue:
+		lvalue_high_prec
+	|	MULT rvalue_prefix
 			{}
 	;
 
 rvalue0:
-		name
-	|	rvalue0 '[' rvalue']'
+		lvalue_high_prec
 	|	constant
 			{}
 	|	lambda_declaration
@@ -274,11 +276,13 @@ rvalue0:
 	;
 
 rvalue_postfix:
-		post-inc_dec		/*%prec _POST_INC*/
-			{}
-	|	function_call	/*%prec _FCT_CALL*/
-			{DEBUG("Function Call");}
-	|	rvalue0;
+		rvalue0
+	|	rvalue_postfix '(' rvalue_0_ ')'
+	|	rvalue_postfix INC
+	|	rvalue_postfix DEC
+	|	rvalue_postfix FLOAT_INC
+	|	rvalue_postfix FLOAT_DEC
+	;
 
 rvalue_prefix:
 		AND rvalue_prefix
@@ -295,8 +299,11 @@ rvalue_prefix:
 			{}
 	|	FLOAT_TO_INT rvalue_prefix
 			{}
-	|	pre-inc_dec			/*%prec _PRE_INC*/
-			{}
+	|	MULT rvalue_prefix
+	|	INC rvalue_prefix
+	|	DEC rvalue_prefix
+	|	FLOAT_INC rvalue_prefix
+	|	FLOAT_DEC rvalue_prefix
 	|	rvalue_postfix	
 	;
 
@@ -399,40 +406,40 @@ rvalue11:
 	;
 
 rvalue12:
-		rvalue11 '?' rvalue12 ':' rvalue12
+		rvalue11 '?' rvalue ':' rvalue12
 			{}
 	|	rvalue11
 	;
 
 rvalue13:
-		rvalue0 assign_opp rvalue13
+		lvalue assign_opp rvalue13
 			{}
 	|	rvalue12
 	;
 
-pre-inc_dec:
-		INC lvalue				/*%prec _PRE_INC*/
-	|	DEC lvalue				/*%prec _PRE_INC*/
-	|	FLOAT_INC lvalue		/*%prec _PRE_INC*/
-	|	FLOAT_DEC lvalue		/*%prec _PRE_INC*/
+/* pre-inc_dec:
+		INC lvalue				
+	|	DEC lvalue			
+	|	FLOAT_INC lvalue	
+	|	FLOAT_DEC lvalue	
 	;
 
 post-inc_dec:
-		lvalue INC				/*%prec _POST_INC*/
-	|	lvalue DEC 				/*%prec _POST_INC*/
-	|	lvalue FLOAT_INC		/*%prec _POST_INC*/
-	|	lvalue FLOAT_DEC		/*%prec _POST_INC*/
-	;
+		lvalue INC			
+	|	lvalue DEC 			
+	|	lvalue FLOAT_INC	
+	|	lvalue FLOAT_DEC	
+	; */
 
 /* deref_array:
 		rvalue0 '[' rvalue ']' 	/*%prec PREC_DEREF_ARRAY*/
 			/* {} */
 	/* ; */ 
 
-function_call:
-		rvalue0 '(' rvalue_0_ ')' //	/*%prec _FCT_CALL*/
-	|	lvalue '(' rvalue_0_ ')' //	/*%prec _FCT_CALL*/
-	;
+/* function_call:
+		rvalue0 '(' rvalue_0_ ')'
+	; 
+	*/
 
 
 /*	 █████╗ ███████╗███████╗██╗ ██████╗ ███╗   ██╗███████╗███╗   ███╗███████╗███╗   ██╗████████╗
