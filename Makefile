@@ -4,7 +4,7 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_SRC	 =  lex_constant.c  print_asm.c  stack.c
+S_SRC	 =  lex_constant.c  print_asm.c  stack.c  label.c
 D_SRC	= src/
 
 S_YACC	 =  $(addprefix $(D_SRC_YL), .$(YACC_Y:.y=.c))

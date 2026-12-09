@@ -25,4 +25,6 @@ typedef struct function_frame	t_function_frame;
 typedef struct stack			t_frames;		// Stack of frames
 typedef struct stack			t_fct_frames;		// Stack of function_frames (functions and lambdas)
 
+typedef struct label_id		t_label_id;
+
 #endif
