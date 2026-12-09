@@ -16,6 +16,7 @@ struct stack_frame {
 struct function_frame {
 	t_stack		stack_arg;
 	t_stack		stack_frame;
+	// TODO: static vars
 };
 
 #define FUNCTION_FRAME_INIT	{stack_init(struct var_info), stack_init(struct stack_frame)}

@@ -85,8 +85,8 @@
 "#/"		{RETURN_COMMENT(FLOAT_DIV);}
 "#+"		{RETURN_COMMENT(FLOAT_ADD);}
 "#-"		{RETURN_COMMENT(FLOAT_SUB);}
-"#=="		{RETURN_COMMENT(FLOAT_EQUAL);}		// {RETURN_COMMENT(EQUAL);}
-"#!="		{RETURN_COMMENT(FLOAT_NOT_EQUAL);}	// {RETURN_COMMENT(NOT_EQUAL);}
+"#=="		{RETURN_COMMENT(FLOAT_EQUAL);}
+"#!="		{RETURN_COMMENT(FLOAT_NOT_EQUAL);}
 "#<"		{RETURN_COMMENT(FLOAT_INF);}
 "#<="		{RETURN_COMMENT(FLOAT_INF_EQUAL);}
 "#>"		{RETURN_COMMENT(FLOAT_SUP);}
@@ -103,13 +103,16 @@
 "=#>"		{RETURN_COMMENT(FLOAT_ASSIGN_SUP);}
 "=#>="		{RETURN_COMMENT(FLOAT_ASSIGN_SUP_EQUAL);}
 
-[A-Za-z_][A-Za-z0-9_]*		{ yylval.strval = strdup(yytext);		RETURN_COMMENT(NAME);}
+[A-Za-z_][A-Za-z0-9_]*		{ yylval.str_val = strdup(yytext);		RETURN_COMMENT(NAME);}
 
-0b[0-1]+		{	yylval.intval = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
-0[0-9]+			{	yylval.intval = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
-0x[0-9a-fA-F]+		{	yylval.intval = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
-[0-9]+			{	yylval.intval = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
-[0-9]+\.[0-9]+?		{	yylval.floatval = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+0b[0-1]+		{	yylval.i_val = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
+0[0-9]+			{	yylval.i_val = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
+0x[0-9a-fA-F]+		{	yylval.i_val = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
+[0-9]+			{	yylval.i_val = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
+[0-9]+\.[0-9]+?		{	yylval.f_val = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+
+-[0-9]+					{	yylval.i_val = -strtol(yytext + 1, NULL, 10);		RETURN_COMMENT(INTEGER);}
+-[0-9]+\.[0-9]+?		{	yylval.f_val = -strtod(yytext + 1, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
 
 ";" 	{RETURN_COMMENT(';');}
 "," 	{RETURN_COMMENT(',');}
@@ -123,13 +126,14 @@
 ")" 	{RETURN_COMMENT(')');}
 
 '(\\([abetnvfr\\'"?]{1}|[0-7]{1,3}|x[0-9a-fA-F]{1,2})|[^\\']){1,4}'	 {	// Char
-	yylval.intval = lex_charToI32(yytext);
+	yylval.i_val = lex_charToI32(yytext);
 	RETURN_COMMENT(INTEGER);
 }
 
 \"(\\([abetnvfr\\'\"?]{1}|[0-7]{1,3}|x[0-9a-fA-F]{1,2})|[^\\\"])*\"	{
+	// TODO: Pars sring , cut starting and ending quote, parse hexa, escape...
+	yylval.str_val = strdup(yytext);
 	RETURN_COMMENT(STRING);
-	// TODO: Pars sring
 }
 
 \/\*	{	 // Multi line Comment Start
@@ -138,14 +142,14 @@
 
 \*\/	{	 // Multi line Comment End
 	if (!IN_COMMENT) {
-		yyerror("Comment end mark with comment start\n");
+		yyerror("Comment end mark without comment start\n");
 		return (MULTI_LINE_CMT_END);
 	} else {
-		UNSET_BIT(parsData.flags, E_COMMENT);
+		UNSET_BIT(parsData.flags, E_COMMENT); // print the content ?
 	}
 }
 
-\/\/.*			{DEBUG("Simple line comment");}; // Simple line cmd
+\/\/.*			{}; // TODO: Print comments ? like #cmt in the asm
 
 
 [ \n\t]	{}

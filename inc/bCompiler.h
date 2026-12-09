@@ -6,7 +6,7 @@
 /*   By: gaeudes <gaeudes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 12:15:32 by gaeudes           #+#    #+#             */
-/*   Updated: 2026/12/09 12:36:59 by gaeudes          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:19:22 by gaeudes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,16 @@
 # include <string.h>
 
 # include "lexer_utils.h"
-
 # include "binaryOperation.h"
-# include "types.h"
-# include "write.h"
-# include "debug.h"
 
+# include "types.h"
+# include "stack.h"
 # include "var.h"
 # include "frame.h"
+# include "word4.h"
+
+# include "write.h"
+# include "debug.h"
 
 # include "declarations.h"
 

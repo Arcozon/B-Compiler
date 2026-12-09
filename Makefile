@@ -6,7 +6,7 @@ LEX_L	 =  B_lexer.l
 
 S_DECL	=  label.c  function.c
 
-S_UTILS	=  lex_constant.c  write.c  stack.c  label.c
+S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
@@ -35,6 +35,8 @@ CC	   = cc
 CFLAGS = -Wall -Wextra -Werror -Wno-unused-function
 IFLAGS = $(addprefix -I, $(D_INC) $(dir $(INC_YACC)))
 
+SHOW_SECTION_COLORS = python3 ./showSectionColors.py
+
 MAKE	+= --no-print-directory
 .DEFAULT_GOAL = all
 .DEFAULT_GOAL = test_compile
@@ -43,7 +45,7 @@ all: $(NAME)
 
 test_compile:	$(NAME)
 	@clear
-	@./$< < main.b
+	@./$< < main.b | $(SHOW_SECTION_COLORS)
 
 test_syntax:	$(NAME)
 	@./testSyntax.sh

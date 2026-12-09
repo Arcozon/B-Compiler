@@ -16,6 +16,9 @@ typedef uint64_t	u64;
 
 typedef float		f32;
 
+typedef struct stack	t_w4stack;
+
+
 typedef struct stack	t_stack;
 typedef struct var_info	t_var_info;
 
@@ -26,5 +29,7 @@ typedef struct stack			t_frames;		// Stack of frames
 typedef struct stack			t_fct_frames;		// Stack of function_frames (functions and lambdas)
 
 typedef struct label_id		t_label_id;
+
+typedef struct word4		t_word4;
 
 #endif

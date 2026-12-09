@@ -2,7 +2,7 @@
 
 // args name
 void	decl_function(const char *fct_name) {
-	writeText(".globl %s", fct_name);
+	writeTextNl(".globl %s", fct_name);
 	_decl_label(fct_name);
 	t_function_frame	new_fct_frame = FUNCTION_FRAME_INIT;
 	

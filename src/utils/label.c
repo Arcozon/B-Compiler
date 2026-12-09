@@ -2,23 +2,40 @@
 #include "write.h"
 #include "debug.h"
 
-void	writeLabelSuffix(t_label_id label, const char suffix[]) {
-	static const char	*typeStr[E_LABEL_TYPE_MAX] = {
-		[E_IF] = "if",
-		[E_ELSE] = "else",
+# define BUFF_SIZE	(64u)
+
+// Most unstable pointer
+const char	*getLabelSuffixStr(t_label_id label, const char suffix[]) {
+	static char			buff[BUFF_SIZE];
+	static const char	*typeStr[LBL_TYPE_MAX] = {
+		[LBL_STRING]	= "str",
+		[LBL_VECTOR]	= "vct",
+		[LBL_LABEL]		= "lbl",
+		[LBL_IF]		= "if",
+		[LBL_ELSE]		= "else",
 	};
-	if (label.type > E_LABEL_TYPE_MAX) {
+
+	if (label.type > LBL_TYPE_MAX) {
 		DEBUG("WriteLabelSuffix: label.type == %d", label.type);
-		return ;
+		return (NULL);
 	}
 	if (suffix != NULL)
-		printf(".L_%s_%x", typeStr[label.type], label.id);
+		snprintf(buff, BUFF_SIZE, ".L_%s_%s_%x", typeStr[label.type], suffix ,label.id);
 	else
-		printf(".L_%s_%s_%x", typeStr[label.type], suffix ,label.id);
+		snprintf(buff, BUFF_SIZE, ".L_%s_%x", typeStr[label.type], label.id);
+	return (buff);
+}
+
+const char	*getLabelStr(t_label_id label) {
+	return (getLabelSuffixStr(label, NULL));
+}
+
+void	writeLabelSuffix(t_label_id label, const char suffix[]) {
+	printf("%s", getLabelSuffixStr(label, suffix));
 }
 
 void	writeLabel(t_label_id label) {
-	if (label.type > E_LABEL_TYPE_MAX) {
+	if (label.type > LBL_TYPE_MAX) {
 		DEBUG("WriteLabel: label.type == %d", label.type);
 		return ;
 	}
@@ -26,7 +43,7 @@ void	writeLabel(t_label_id label) {
 }
 
 t_label_id	getNewLabel(enum label_type type) {
-	static uint32_t	idIndex[E_LABEL_TYPE_MAX] = {0};
+	static uint32_t	idIndex[LBL_TYPE_MAX] = {0};
 
 	if (idIndex[type] == (uint32_t)-1) {
 		DEBUG("Label for %u overflow", type);

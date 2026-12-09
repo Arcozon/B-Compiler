@@ -3,13 +3,11 @@
 %}
 
 %union {
-	int	intval;
-	float	floatval;
-	char	*strval;
-	struct {
-		char		**sstr;
-		uint64_t	len;
-	}	sstrval;
+	char	*str_val;
+	int		i_val;
+	float	f_val;
+	t_word4		w4_val;
+	t_w4stack	w4stack_val;
 }
 
 %define lr.type ielr
@@ -61,7 +59,10 @@
 %right ELSE
 
 
-%type <strval> name
+%type <str_val> name
+%type <w4_val> constant ival constant_0_1
+/* %type <w4stack_val> constant_0_1 ival_0_ ival_1_ */
+%type <w4stack_val> ival_0_ ival_1_
 
 %%
 
@@ -74,26 +75,67 @@
 	╚══════╝╚═╝╚══════╝   ╚═╝   */
 
 name:	NAME	{
-    $$ = yylval.strval;
+    $$ = yylval.str_val;
 }
 	;
+
+constant:
+		INTEGER
+		{ $$ = init_Word4_i32(yylval.i_val); }
+	|	CHAR
+		{ $$ = init_Word4_char(yylval.i_val); }
+	|	FLOAT
+		{ $$ = init_Word4_f32(yylval.f_val); }
+	|	STRING
+		{ $$ = init_Word4_str(yylval.str_val); }
+	;
+
+ival:
+		constant
+	{	$$ = $1; };
 
 name_0_:	/* Empty */	|	name_1_	;
 name_1_:	name	|	name ',' name_1_	;
 
-constant_0_1:	/* Empty */	|	constant	;
+constant_0_1:
+		/* Empty */
+	{	$$ = init_Word4_i32(0); }
+	|	constant
+	{	$$ = $1;	}
+	;
 
 name-constant_0_1:	name constant_0_1	;
 name-constant_0_1_--1_:	name-constant_0_1	|	name-constant_0_1 ',' name-constant_0_1_--1_	;
 
-ival_0_:	/* Empty */	|	ival_1_	;
-ival_1_:	ival	|	ival ',' ival_1_	;
+ival_0_:
+		/* Empty */
+		{	$$ = stack_init(t_word4);	}
+	|	ival_1_	
+		{	$$ = $1;	}
+	;
+ival_1_:	
+		ival
+	{
+		t_stack	stack = stack_init(t_word4);
+		stack_push(&stack, &$1);
+		$$ = stack;
+	}
+	|	ival_1_ ','  ival
+	{
+		stack_push(&$1, &$3);
+		$$ = $1;
+	}
+	;
 
 statement_0_:	/* Empty */	|	statement statement_0_	;
 
-rvalue_0_1: /* Empty */ | rvalue
-rvalue_0_: /* Empty */ | rvalue_1_
+rvalue_0_1: /* Empty */ | rvalue	;
+rvalue_0_: /* Empty */ | rvalue_1_	;
 rvalue_1_: rvalue | rvalue ',' rvalue_1_
+
+assign_0_1:
+		// Nothing
+	|	ASSIGN;
 
 /*	██████╗ ██████╗  ██████╗  ██████╗ ██████╗  █████╗ ███╗   ███╗
 	██╔══██╗██╔══██╗██╔═══██╗██╔════╝ ██╔══██╗██╔══██╗████╗ ████║
@@ -113,12 +155,27 @@ definition:
 	;
 
 global_var_definition:
-		name
-	|	name '[' constant_0_1 ']' ival_0_
+		name 
+		{
+			writeDataNl("%s:", $1);
+		}
+		assign_0_1 ival_0_
+		{
+			write_w4stack(&$4, init_Word4_i32(0));
+		}
+	|
+		name 
+		{
+			t_label_id	label_vector = getNewLabel(LBL_VECTOR);
+			writeRoDataNl("%s: .long %s", $1, getLabelStr(label_vector));
+			writeDataNl("%s: ", getLabelStr(label_vector));
+		}
+		'[' constant_0_1 ']' assign_0_1 ival_0_
+		{
+			write_w4stack(&$7, $4);
+		}
 	;
 
-constant:	INTEGER	|	STRING	|	CHAR	|	FLOAT	;
-ival:		name	|	constant	;
 
 /*	███████╗██╗   ██╗███╗   ██╗ ██████╗████████╗██╗ ██████╗ ███╗   ██╗
 	██╔════╝██║   ██║████╗  ██║██╔════╝╚══██╔══╝██║██╔═══██╗████╗  ██║
@@ -128,20 +185,21 @@ ival:		name	|	constant	;
 	╚═╝      ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝*/
 
 function:
-	function_definition statement
+	name
 	{
-		t_function_frame	old_fct_frame = *(t_function_frame *)stack_top(&parsData.f_frames);	stack_pop(&parsData.f_frames);
+		decl_function($1);
+	}
+		'(' name_0_ ')'
+	{
+		// push names
+	}
+		statement
+	{
+		// t_function_frame	old_fct_frame = *(t_function_frame *)stack_top(&parsData.f_frames);	stack_pop(&parsData.f_frames);
 		// TODO: restore stack frame
-		(void)old_fct_frame;
+		// (void)old_fct_frame;
 		writeInstruction("ret");
 	}
-	;
-
-function_definition:
-		name '(' name_0_ ')'
-		{
-			decl_function($1);
-		}
 	;
 
 /*	██╗      █████╗ ███╗   ███╗██████╗ ██████╗  █████╗ 

@@ -150,15 +150,13 @@ union YYSTYPE
 {
 #line 5 "src_yl/B_parser.y"
 
-	int	intval;
-	float	floatval;
-	char	*strval;
-	struct {
-		char		**sstr;
-		uint64_t	len;
-	}	sstrval;
+	char	*str_val;
+	int		i_val;
+	float	f_val;
+	t_word4		w4_val;
+	t_w4stack	w4stack_val;
 
-#line 162 "src_yl/.B_parser.h"
+#line 160 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
