@@ -26,6 +26,7 @@ void	_annonceSection(const e_section nSection) {
 static inline void	_writeToSection(const e_section _nSection, const char _format[], va_list vp) {
 	_annonceSection(_nSection);
 	vprintf(_format, vp);
+	printf("\n");
 }
 
 __attribute__((format(printf, 1, 2)))
@@ -53,18 +54,18 @@ void	writeBss(const char _format[], ...) {
 }
 
 void	_writeInstruction0(const char instr[]) {
-	writeText("\t%s\n", instr);
+	writeText("\t%s", instr);
 }
 
 void	_writeInstruction1(const char instr[], const char r1[]) {
-	writeText("\t%s, %s\n", instr, r1);
+	writeText("\t%s %s", instr, r1);
 }
 
 void	_writeInstruction2(const char instr[], const char r1[], const char r2[]) {
-	writeText("\t%s, %s, %s\n", instr, r1, r2);
+	writeText("\t%s %s, %s", instr, r1, r2);
 }
 
 void	_writeInstruction3(const char instr[], const char r1[], const char r2[], const char r3[]) {
-	writeText("\t%s, %s, %s, %s\n", instr, r1, r2, r3);
+	writeText("\t%s %s, %s, %s", instr, r1, r2, r3);
 }
 

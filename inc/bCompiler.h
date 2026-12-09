@@ -6,7 +6,7 @@
 /*   By: gaeudes <gaeudes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 12:15:32 by gaeudes           #+#    #+#             */
-/*   Updated: 2026/12/08 17:04:39 by gaeudes          ###   ########.fr       */
+/*   Updated: 2026/12/09 12:36:59 by gaeudes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@
 # include "var.h"
 # include "frame.h"
 
+# include "declarations.h"
+
 enum {
 	E_COMMENT,
 };
@@ -40,7 +42,10 @@ typedef struct {
 
 extern t_data	parsData;
 
+
 void	yyerror(const char s[]);
 int		yylex(void);
+
+int	B_main(void);
 
 #endif

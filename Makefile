@@ -4,8 +4,14 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_SRC	 =  lex_constant.c  print_asm.c  stack.c  label.c
-D_SRC	= src/
+S_DECL	=  label.c  function.c
+
+S_UTILS	=  lex_constant.c  write.c  stack.c  label.c
+
+S_SRC	=  main.c \
+			$(addprefix declarations/, $(S_DECL))\
+			$(addprefix utils/, $(S_UTILS))
+D_SRC	=  src/
 
 S_YACC	 =  $(addprefix $(D_SRC_YL), .$(YACC_Y:.y=.c))
 S_LEX	 =  $(addprefix $(D_SRC_YL), .$(LEX_L:.l=.c))

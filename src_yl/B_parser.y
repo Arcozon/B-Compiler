@@ -140,11 +140,7 @@ function:
 function_definition:
 		name '(' name_0_ ')'
 		{
-			writeText(".globl %s\n", $1);	writeText("%s:\n", $1);	writeText(".long %s + 4\n", $1);
-			t_function_frame	new_fct_frame = FUNCTION_FRAME_INIT;
-			
-			// Todo push argument to function frame
-			stack_push(&parsData.f_frames, &new_fct_frame);
+			decl_function($1);
 		}
 	;
 
@@ -157,9 +153,7 @@ function_definition:
 
 lambda_declaration:
 		LAMBDA '(' name_0_ ')'
-			/* {DEBUG("Lambda_proto")} */
 		scope
-			{DEBUG("Lambda_declaration")}
 	;
 
 /*	███████╗ ██████╗ ██████╗ ██████╗ ███████╗
@@ -185,9 +179,7 @@ extern:
 	;
 
 scope:
-		{DEBUG("{")}
      	'{'	statement_0_	'}'
-		{DEBUG("}")}
      ;
 
 
@@ -227,8 +219,8 @@ switch_statement:
 	;
 
 label:
-		name ':' 
-			{DEBUG("Label declaration")}
+		name ':'
+		{	decl_label($1);	}
 	;
 
 return:
@@ -420,30 +412,6 @@ rvalue13:
 	|	rvalue12
 	;
 
-/* pre-inc_dec:
-		INC lvalue				
-	|	DEC lvalue			
-	|	FLOAT_INC lvalue	
-	|	FLOAT_DEC lvalue	
-	;
-
-post-inc_dec:
-		lvalue INC			
-	|	lvalue DEC 			
-	|	lvalue FLOAT_INC	
-	|	lvalue FLOAT_DEC	
-	; */
-
-/* deref_array:
-		rvalue0 '[' rvalue ']' 	/*%prec PREC_DEREF_ARRAY*/
-			/* {} */
-	/* ; */ 
-
-/* function_call:
-		rvalue0 '(' rvalue_0_ ')'
-	; 
-	*/
-
 
 /*	 █████╗ ███████╗███████╗██╗ ██████╗ ███╗   ██╗███████╗███╗   ███╗███████╗███╗   ██╗████████╗
 	██╔══██╗██╔════╝██╔════╝██║██╔════╝ ████╗  ██║██╔════╝████╗ ████║██╔════╝████╗  ██║╚══██╔══╝
@@ -517,9 +485,7 @@ void	yyerror (char const s[]) {
 	fprintf (stderr, "%s\n", s);
 }
 
-t_data	parsData = {stack_init(t_function_frame), 0};
 
 int main(void) {
-	printf(".intel_syntax noprefix\n\n");	// Intel syntax
-	yyparse();
+	return (B_main());
 }

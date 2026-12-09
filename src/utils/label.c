@@ -2,16 +2,27 @@
 #include "write.h"
 #include "debug.h"
 
-void	writeLabel(t_label_id label) {
+void	writeLabelSuffix(t_label_id label, const char suffix[]) {
 	static const char	*typeStr[E_LABEL_TYPE_MAX] = {
-		[E_IF] = "",
-		[E_ELSE] = "",
+		[E_IF] = "if",
+		[E_ELSE] = "else",
 	};
+	if (label.type > E_LABEL_TYPE_MAX) {
+		DEBUG("WriteLabelSuffix: label.type == %d", label.type);
+		return ;
+	}
+	if (suffix != NULL)
+		printf(".L_%s_%x", typeStr[label.type], label.id);
+	else
+		printf(".L_%s_%s_%x", typeStr[label.type], suffix ,label.id);
+}
+
+void	writeLabel(t_label_id label) {
 	if (label.type > E_LABEL_TYPE_MAX) {
 		DEBUG("WriteLabel: label.type == %d", label.type);
 		return ;
 	}
-	printf(".L_%s_%d", typeStr[label.type], label.id);
+	writeLabelSuffix(label, NULL);
 }
 
 t_label_id	getNewLabel(enum label_type type) {
