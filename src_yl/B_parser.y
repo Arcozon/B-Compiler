@@ -8,6 +8,7 @@
 	float	f_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
+	t_name_stack	name_stack_val;
 }
 
 %define lr.type ielr
@@ -61,7 +62,8 @@
 
 %type <str_val> name
 %type <w4_val> constant ival constant_0_1
-/* %type <w4stack_val> constant_0_1 ival_0_ ival_1_ */
+
+%type <name_stack_val> name_0_ name_1_
 %type <w4stack_val> ival_0_ ival_1_
 
 %%
@@ -94,8 +96,25 @@ ival:
 		constant
 	{	$$ = $1; };
 
-name_0_:	/* Empty */	|	name_1_	;
-name_1_:	name	|	name ',' name_1_	;
+name_0_:
+		/* Empty */
+		{ $$ = stack_init(char *);	}
+	|	name_1_
+		{ $$ = $1;	}
+	;
+name_1_:	
+		name
+		{
+			t_name_stack	name_stack = stack_init(char *);
+			stack_push(&name_stack, &$1);
+			$$ = name_stack;
+		}
+	|	name_1_ ',' name 
+		{	
+			stack_push(&$1, &$3);
+			$$ = $1;
+		}
+	;
 
 constant_0_1:
 		/* Empty */
@@ -151,28 +170,22 @@ program:
 definition:
 		global_var_definition ';'
 		// TODO
-	|	function
+	|	function_definition
 	;
 
 global_var_definition:
-		name 
+		name assign_0_1 ival_0_
 		{
-			writeDataNl("%s:", $1);
-		}
-		assign_0_1 ival_0_
-		{
-			write_w4stack(&$4, init_Word4_i32(0));
+			writeData("%s:", $1);
+			write_w4stack(&$3, init_Word4_i32(0));
 		}
 	|
-		name 
+		name '[' constant_0_1 ']' assign_0_1 ival_0_
 		{
 			t_label_id	label_vector = getNewLabel(LBL_VECTOR);
 			writeRoDataNl("%s: .long %s", $1, getLabelStr(label_vector));
 			writeDataNl("%s: ", getLabelStr(label_vector));
-		}
-		'[' constant_0_1 ']' assign_0_1 ival_0_
-		{
-			write_w4stack(&$7, $4);
+			write_w4stack(&$6, $3);
 		}
 	;
 
@@ -184,14 +197,10 @@ global_var_definition:
 	██║     ╚██████╔╝██║ ╚████║╚██████╗   ██║   ██║╚██████╔╝██║ ╚████║
 	╚═╝      ╚═════╝ ╚═╝  ╚═══╝ ╚═════╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝*/
 
-function:
-	name
+function_definition:
+	name '(' name_0_ ')'
 	{
-		decl_function($1);
-	}
-		'(' name_0_ ')'
-	{
-		// push names
+		decl_function($1, &$3);
 	}
 		statement
 	{

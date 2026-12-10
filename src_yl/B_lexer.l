@@ -132,6 +132,7 @@
 
 \"(\\([abetnvfr\\'\"?]{1}|[0-7]{1,3}|x[0-9a-fA-F]{1,2})|[^\\\"])*\"	{
 	// TODO: Pars sring , cut starting and ending quote, parse hexa, escape...
+	// Or just take it as a whole lmao
 	yylval.str_val = strdup(yytext);
 	RETURN_COMMENT(STRING);
 }
@@ -149,7 +150,7 @@
 	}
 }
 
-\/\/.*			{}; // TODO: Print comments ? like #cmt in the asm
+\/\/.*			{ printf ("\t#%s\n", yytext + 2); }; // TODO: Print comments ? like #cmt in the asm
 
 
 [ \n\t]	{}

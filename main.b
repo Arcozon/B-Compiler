@@ -1,4 +1,6 @@
-vect[] 019, -4.2, "yo", '\0\0\000\0', 'a';
+vect[] 019, "yo", -4.2;
+//str "yo la team"
 
-main();
-
+main(ac, av, envp) {
+	auto a;;
+} 

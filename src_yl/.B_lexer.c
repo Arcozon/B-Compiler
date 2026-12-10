@@ -1455,20 +1455,21 @@ YY_RULE_SETUP
 #line 133 "src_yl/B_lexer.l"
 {
 	// TODO: Pars sring , cut starting and ending quote, parse hexa, escape...
+	// Or just take it as a whole lmao
 	yylval.str_val = strdup(yytext);
 	RETURN_COMMENT(STRING);
 }
 	YY_BREAK
 case 100:
 YY_RULE_SETUP
-#line 139 "src_yl/B_lexer.l"
+#line 140 "src_yl/B_lexer.l"
 {	 // Multi line Comment Start
 	SET_BIT(parsData.flags, E_COMMENT);
 }
 	YY_BREAK
 case 101:
 YY_RULE_SETUP
-#line 143 "src_yl/B_lexer.l"
+#line 144 "src_yl/B_lexer.l"
 {	 // Multi line Comment End
 	if (!IN_COMMENT) {
 		yyerror("Comment end mark without comment start\n");
@@ -1480,26 +1481,26 @@ YY_RULE_SETUP
 	YY_BREAK
 case 102:
 YY_RULE_SETUP
-#line 152 "src_yl/B_lexer.l"
-{}; // TODO: Print comments ? like #cmt in the asm
+#line 153 "src_yl/B_lexer.l"
+{ printf ("\t#%s\n", yytext + 2); }; // TODO: Print comments ? like #cmt in the asm
 	YY_BREAK
 case 103:
 /* rule 103 can match eol */
 YY_RULE_SETUP
-#line 155 "src_yl/B_lexer.l"
+#line 156 "src_yl/B_lexer.l"
 {}
 	YY_BREAK
 case 104:
 YY_RULE_SETUP
-#line 157 "src_yl/B_lexer.l"
+#line 158 "src_yl/B_lexer.l"
 {RETURN_COMMENT(ERROR);}
 	YY_BREAK
 case 105:
 YY_RULE_SETUP
-#line 159 "src_yl/B_lexer.l"
+#line 160 "src_yl/B_lexer.l"
 ECHO;
 	YY_BREAK
-#line 1502 "src_yl/.B_lexer.c"
+#line 1503 "src_yl/.B_lexer.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -2504,7 +2505,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 159 "src_yl/B_lexer.l"
+#line 160 "src_yl/B_lexer.l"
 
 
 int yywrap(void) { return 1; }

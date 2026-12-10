@@ -155,8 +155,9 @@ union YYSTYPE
 	float	f_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
+	t_name_stack	name_stack_val;
 
-#line 160 "src_yl/.B_parser.h"
+#line 161 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

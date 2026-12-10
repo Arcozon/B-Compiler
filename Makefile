@@ -6,7 +6,7 @@ LEX_L	 =  B_lexer.l
 
 S_DECL	=  label.c  function.c
 
-S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c
+S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c  frame.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
