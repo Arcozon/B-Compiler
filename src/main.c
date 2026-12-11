@@ -1,7 +1,7 @@
 #include "bCompiler.h"
 #include ".B_parser.h"
 
-t_data	parsData = {stack_init(t_function_frame), 0};
+t_data	parsData = {stack_init(t_fct_scope), 0};
 
 
 int	B_main(void) {

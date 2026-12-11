@@ -243,6 +243,9 @@ auto:
 
 extern:
 		EXTERN name_1_
+	{
+		decl_extern(&$2);
+	}
 	;
 
 scope:
@@ -297,6 +300,10 @@ return:
 
 drop:
 		DROP
+	{
+		// xor 0
+		// ret 0
+	}
 	|	DROP rvalue
 	;
 
@@ -314,6 +321,9 @@ rvalue:
 
 lvalue_high_prec:
 		name
+	{
+		//
+	}
 	|	rvalue_postfix '[' rvalue ']'
 
 lvalue:

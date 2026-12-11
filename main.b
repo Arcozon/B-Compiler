@@ -1,6 +1,8 @@
-vect[] 019, "yo", -4.2;
+vect[] 019, "yo", "nn";
 //str "yo la team"
 
 main(ac, av, envp) {
-	auto a;;
+	auto a;
+	a = 2;
 } 
+

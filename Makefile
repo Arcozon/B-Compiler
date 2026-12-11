@@ -4,9 +4,9 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_DECL	=  label.c  function.c
+S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c
 
-S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c  frame.c
+S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c  fct_scope.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
@@ -32,7 +32,7 @@ YACC	=  bison -d -Wother -Wconflicts-rr -Wconflicts-sr -Wcounterexamples
 LEX	=  flex
 
 CC	   = cc
-CFLAGS = -Wall -Wextra -Werror -Wno-unused-function
+CFLAGS = -Wall -Wextra -Werror -Wno-unused-function -g3
 IFLAGS = $(addprefix -I, $(D_INC) $(dir $(INC_YACC)))
 
 SHOW_SECTION_COLORS = python3 ./showSectionColors.py

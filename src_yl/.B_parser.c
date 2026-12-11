@@ -646,19 +646,19 @@ static const yytype_int16 yyrline[] =
      106,   112,   121,   122,   126,   127,   127,   131,   132,   136,
      142,   149,   149,   151,   151,   152,   152,   153,   153,   155,
      157,   166,   168,   171,   173,   177,   183,   202,   201,   222,
-     241,   245,   249,   262,   263,   264,   265,   266,   267,   268,
-     269,   270,   271,   272,   273,   274,   275,   276,   280,   281,
-     285,   289,   294,   295,   299,   300,   312,   316,   317,   320,
-     321,   326,   327,   329,   331,   333,   338,   339,   340,   341,
-     342,   343,   347,   349,   351,   353,   355,   357,   359,   362,
-     364,   365,   366,   367,   369,   375,   377,   379,   381,   383,
-     385,   389,   391,   393,   395,   397,   401,   403,   405,   409,
-     411,   413,   415,   417,   419,   421,   423,   425,   429,   431,
-     433,   435,   437,   441,   443,   447,   449,   453,   455,   459,
-     461,   465,   467,   471,   473,   477,   479,   491,   493,   495,
-     497,   499,   501,   503,   505,   507,   509,   511,   513,   515,
-     517,   519,   521,   523,   525,   527,   529,   531,   533,   535,
-     537,   539,   541,   543
+     241,   245,   252,   265,   266,   267,   268,   269,   270,   271,
+     272,   273,   274,   275,   276,   277,   278,   279,   283,   284,
+     288,   292,   297,   298,   302,   307,   319,   323,   327,   330,
+     331,   336,   337,   339,   341,   343,   348,   349,   350,   351,
+     352,   353,   357,   359,   361,   363,   365,   367,   369,   372,
+     374,   375,   376,   377,   379,   385,   387,   389,   391,   393,
+     395,   399,   401,   403,   405,   407,   411,   413,   415,   419,
+     421,   423,   425,   427,   429,   431,   433,   435,   439,   441,
+     443,   445,   447,   451,   453,   457,   459,   463,   465,   469,
+     471,   475,   477,   481,   483,   487,   489,   501,   503,   505,
+     507,   509,   511,   513,   515,   517,   519,   521,   523,   525,
+     527,   529,   531,   533,   535,   537,   539,   541,   543,   545,
+     547,   549,   551,   553
 };
 #endif
 
@@ -1619,428 +1619,453 @@ yyreduce:
 #line 1620 "src_yl/.B_parser.c"
     break;
 
+  case 41: /* extern: EXTERN name_1_  */
+#line 246 "src_yl/B_parser.y"
+        {
+		decl_extern(&(yyvsp[0].name_stack_val));
+	}
+#line 1628 "src_yl/.B_parser.c"
+    break;
+
   case 61: /* label: name ':'  */
-#line 290 "src_yl/B_parser.y"
+#line 293 "src_yl/B_parser.y"
                 {	decl_label((yyvsp[-1].str_val));	}
-#line 1626 "src_yl/.B_parser.c"
+#line 1634 "src_yl/.B_parser.c"
+    break;
+
+  case 64: /* drop: DROP  */
+#line 303 "src_yl/B_parser.y"
+        {
+		// xor 0
+		// ret 0
+	}
+#line 1643 "src_yl/.B_parser.c"
+    break;
+
+  case 67: /* lvalue_high_prec: name  */
+#line 324 "src_yl/B_parser.y"
+        {
+		//
+	}
+#line 1651 "src_yl/.B_parser.c"
     break;
 
   case 70: /* lvalue: MULT rvalue_prefix  */
-#line 322 "src_yl/B_parser.y"
+#line 332 "src_yl/B_parser.y"
                         {}
-#line 1632 "src_yl/.B_parser.c"
+#line 1657 "src_yl/.B_parser.c"
     break;
 
   case 72: /* rvalue0: constant  */
-#line 328 "src_yl/B_parser.y"
+#line 338 "src_yl/B_parser.y"
                         {}
-#line 1638 "src_yl/.B_parser.c"
+#line 1663 "src_yl/.B_parser.c"
     break;
 
   case 73: /* rvalue0: lambda_declaration  */
-#line 330 "src_yl/B_parser.y"
+#line 340 "src_yl/B_parser.y"
                         {}
-#line 1644 "src_yl/.B_parser.c"
+#line 1669 "src_yl/.B_parser.c"
     break;
 
   case 74: /* rvalue0: '(' rvalue_1_ ')'  */
-#line 332 "src_yl/B_parser.y"
+#line 342 "src_yl/B_parser.y"
                         {}
-#line 1650 "src_yl/.B_parser.c"
+#line 1675 "src_yl/.B_parser.c"
     break;
 
   case 75: /* rvalue0: PICK scope  */
-#line 334 "src_yl/B_parser.y"
+#line 344 "src_yl/B_parser.y"
                         {}
-#line 1656 "src_yl/.B_parser.c"
+#line 1681 "src_yl/.B_parser.c"
     break;
 
   case 82: /* rvalue_prefix: SUB rvalue_prefix  */
-#line 348 "src_yl/B_parser.y"
+#line 358 "src_yl/B_parser.y"
                         {}
-#line 1662 "src_yl/.B_parser.c"
+#line 1687 "src_yl/.B_parser.c"
     break;
 
   case 83: /* rvalue_prefix: NOT rvalue_prefix  */
-#line 350 "src_yl/B_parser.y"
+#line 360 "src_yl/B_parser.y"
                         {}
-#line 1668 "src_yl/.B_parser.c"
+#line 1693 "src_yl/.B_parser.c"
     break;
 
   case 84: /* rvalue_prefix: TILDE rvalue_prefix  */
-#line 352 "src_yl/B_parser.y"
+#line 362 "src_yl/B_parser.y"
                         {}
-#line 1674 "src_yl/.B_parser.c"
+#line 1699 "src_yl/.B_parser.c"
     break;
 
   case 85: /* rvalue_prefix: FLOAT_SUB rvalue_prefix  */
-#line 354 "src_yl/B_parser.y"
+#line 364 "src_yl/B_parser.y"
                         {}
-#line 1680 "src_yl/.B_parser.c"
+#line 1705 "src_yl/.B_parser.c"
     break;
 
   case 86: /* rvalue_prefix: INT_TO_FLOAT rvalue_prefix  */
-#line 356 "src_yl/B_parser.y"
+#line 366 "src_yl/B_parser.y"
                         {}
-#line 1686 "src_yl/.B_parser.c"
+#line 1711 "src_yl/.B_parser.c"
     break;
 
   case 87: /* rvalue_prefix: FLOAT_TO_INT rvalue_prefix  */
-#line 358 "src_yl/B_parser.y"
+#line 368 "src_yl/B_parser.y"
                         {}
-#line 1692 "src_yl/.B_parser.c"
+#line 1717 "src_yl/.B_parser.c"
     break;
 
   case 89: /* rvalue_prefix: AND lvalue  */
-#line 363 "src_yl/B_parser.y"
+#line 373 "src_yl/B_parser.y"
                         {}
-#line 1698 "src_yl/.B_parser.c"
+#line 1723 "src_yl/.B_parser.c"
     break;
 
   case 95: /* rvalue3: rvalue3 MULT rvalue_prefix  */
-#line 376 "src_yl/B_parser.y"
+#line 386 "src_yl/B_parser.y"
                         {}
-#line 1704 "src_yl/.B_parser.c"
+#line 1729 "src_yl/.B_parser.c"
     break;
 
   case 96: /* rvalue3: rvalue3 DIV rvalue_prefix  */
-#line 378 "src_yl/B_parser.y"
+#line 388 "src_yl/B_parser.y"
                         {}
-#line 1710 "src_yl/.B_parser.c"
+#line 1735 "src_yl/.B_parser.c"
     break;
 
   case 97: /* rvalue3: rvalue3 MODULO rvalue_prefix  */
-#line 380 "src_yl/B_parser.y"
+#line 390 "src_yl/B_parser.y"
                         {}
-#line 1716 "src_yl/.B_parser.c"
+#line 1741 "src_yl/.B_parser.c"
     break;
 
   case 98: /* rvalue3: rvalue3 FLOAT_MULT rvalue_prefix  */
-#line 382 "src_yl/B_parser.y"
+#line 392 "src_yl/B_parser.y"
                         {}
-#line 1722 "src_yl/.B_parser.c"
+#line 1747 "src_yl/.B_parser.c"
     break;
 
   case 99: /* rvalue3: rvalue3 FLOAT_DIV rvalue_prefix  */
-#line 384 "src_yl/B_parser.y"
+#line 394 "src_yl/B_parser.y"
                         {}
-#line 1728 "src_yl/.B_parser.c"
+#line 1753 "src_yl/.B_parser.c"
     break;
 
   case 101: /* rvalue4: rvalue4 ADD rvalue3  */
-#line 390 "src_yl/B_parser.y"
+#line 400 "src_yl/B_parser.y"
                         {}
-#line 1734 "src_yl/.B_parser.c"
+#line 1759 "src_yl/.B_parser.c"
     break;
 
   case 102: /* rvalue4: rvalue4 SUB rvalue3  */
-#line 392 "src_yl/B_parser.y"
+#line 402 "src_yl/B_parser.y"
                         {}
-#line 1740 "src_yl/.B_parser.c"
+#line 1765 "src_yl/.B_parser.c"
     break;
 
   case 103: /* rvalue4: rvalue4 FLOAT_SUB rvalue3  */
-#line 394 "src_yl/B_parser.y"
+#line 404 "src_yl/B_parser.y"
                         {}
-#line 1746 "src_yl/.B_parser.c"
+#line 1771 "src_yl/.B_parser.c"
     break;
 
   case 104: /* rvalue4: rvalue4 FLOAT_ADD rvalue3  */
-#line 396 "src_yl/B_parser.y"
+#line 406 "src_yl/B_parser.y"
                         {}
-#line 1752 "src_yl/.B_parser.c"
+#line 1777 "src_yl/.B_parser.c"
     break;
 
   case 106: /* rvalue5: rvalue5 R_SHIFT rvalue4  */
-#line 402 "src_yl/B_parser.y"
+#line 412 "src_yl/B_parser.y"
                         {}
-#line 1758 "src_yl/.B_parser.c"
+#line 1783 "src_yl/.B_parser.c"
     break;
 
   case 107: /* rvalue5: rvalue5 L_SHIFT rvalue4  */
-#line 404 "src_yl/B_parser.y"
+#line 414 "src_yl/B_parser.y"
                         {}
-#line 1764 "src_yl/.B_parser.c"
+#line 1789 "src_yl/.B_parser.c"
     break;
 
   case 109: /* rvalue_neq: rvalue_neq INF rvalue5  */
-#line 410 "src_yl/B_parser.y"
+#line 420 "src_yl/B_parser.y"
                         {}
-#line 1770 "src_yl/.B_parser.c"
+#line 1795 "src_yl/.B_parser.c"
     break;
 
   case 110: /* rvalue_neq: rvalue_neq FLOAT_INF rvalue5  */
-#line 412 "src_yl/B_parser.y"
+#line 422 "src_yl/B_parser.y"
                         {}
-#line 1776 "src_yl/.B_parser.c"
+#line 1801 "src_yl/.B_parser.c"
     break;
 
   case 111: /* rvalue_neq: rvalue_neq INF_EQUAL rvalue5  */
-#line 414 "src_yl/B_parser.y"
+#line 424 "src_yl/B_parser.y"
                         {}
-#line 1782 "src_yl/.B_parser.c"
+#line 1807 "src_yl/.B_parser.c"
     break;
 
   case 112: /* rvalue_neq: rvalue_neq FLOAT_INF_EQUAL rvalue5  */
-#line 416 "src_yl/B_parser.y"
+#line 426 "src_yl/B_parser.y"
                         {}
-#line 1788 "src_yl/.B_parser.c"
+#line 1813 "src_yl/.B_parser.c"
     break;
 
   case 113: /* rvalue_neq: rvalue_neq SUP rvalue5  */
-#line 418 "src_yl/B_parser.y"
+#line 428 "src_yl/B_parser.y"
                         {}
-#line 1794 "src_yl/.B_parser.c"
+#line 1819 "src_yl/.B_parser.c"
     break;
 
   case 114: /* rvalue_neq: rvalue_neq FLOAT_SUP rvalue5  */
-#line 420 "src_yl/B_parser.y"
+#line 430 "src_yl/B_parser.y"
                         {}
-#line 1800 "src_yl/.B_parser.c"
+#line 1825 "src_yl/.B_parser.c"
     break;
 
   case 115: /* rvalue_neq: rvalue_neq SUP_EQUAL rvalue5  */
-#line 422 "src_yl/B_parser.y"
+#line 432 "src_yl/B_parser.y"
                         {}
-#line 1806 "src_yl/.B_parser.c"
+#line 1831 "src_yl/.B_parser.c"
     break;
 
   case 116: /* rvalue_neq: rvalue_neq FLOAT_SUP_EQUAL rvalue5  */
-#line 424 "src_yl/B_parser.y"
+#line 434 "src_yl/B_parser.y"
                         {}
-#line 1812 "src_yl/.B_parser.c"
+#line 1837 "src_yl/.B_parser.c"
     break;
 
   case 118: /* rvalue6: rvalue6 EQUAL rvalue_neq  */
-#line 430 "src_yl/B_parser.y"
+#line 440 "src_yl/B_parser.y"
                         {}
-#line 1818 "src_yl/.B_parser.c"
+#line 1843 "src_yl/.B_parser.c"
     break;
 
   case 119: /* rvalue6: rvalue6 FLOAT_EQUAL rvalue_neq  */
-#line 432 "src_yl/B_parser.y"
+#line 442 "src_yl/B_parser.y"
                         {}
-#line 1824 "src_yl/.B_parser.c"
+#line 1849 "src_yl/.B_parser.c"
     break;
 
   case 120: /* rvalue6: rvalue6 NOT_EQUAL rvalue_neq  */
-#line 434 "src_yl/B_parser.y"
+#line 444 "src_yl/B_parser.y"
                         {}
-#line 1830 "src_yl/.B_parser.c"
+#line 1855 "src_yl/.B_parser.c"
     break;
 
   case 121: /* rvalue6: rvalue6 FLOAT_NOT_EQUAL rvalue_neq  */
-#line 436 "src_yl/B_parser.y"
+#line 446 "src_yl/B_parser.y"
                         {}
-#line 1836 "src_yl/.B_parser.c"
+#line 1861 "src_yl/.B_parser.c"
     break;
 
   case 123: /* rvalue7: rvalue7 AND rvalue6  */
-#line 442 "src_yl/B_parser.y"
+#line 452 "src_yl/B_parser.y"
                         {}
-#line 1842 "src_yl/.B_parser.c"
+#line 1867 "src_yl/.B_parser.c"
     break;
 
   case 125: /* rvalue8: rvalue8 XOR rvalue7  */
-#line 448 "src_yl/B_parser.y"
+#line 458 "src_yl/B_parser.y"
                         {}
-#line 1848 "src_yl/.B_parser.c"
+#line 1873 "src_yl/.B_parser.c"
     break;
 
   case 127: /* rvalue9: rvalue9 OR rvalue8  */
-#line 454 "src_yl/B_parser.y"
+#line 464 "src_yl/B_parser.y"
                         {}
-#line 1854 "src_yl/.B_parser.c"
+#line 1879 "src_yl/.B_parser.c"
     break;
 
   case 129: /* rvalue10: rvalue10 LOGICAL_AND rvalue9  */
-#line 460 "src_yl/B_parser.y"
+#line 470 "src_yl/B_parser.y"
                         {}
-#line 1860 "src_yl/.B_parser.c"
+#line 1885 "src_yl/.B_parser.c"
     break;
 
   case 131: /* rvalue11: rvalue11 LOGICAL_OR rvalue10  */
-#line 466 "src_yl/B_parser.y"
+#line 476 "src_yl/B_parser.y"
                         {}
-#line 1866 "src_yl/.B_parser.c"
+#line 1891 "src_yl/.B_parser.c"
     break;
 
   case 133: /* rvalue12: rvalue11 '?' rvalue ':' rvalue12  */
-#line 472 "src_yl/B_parser.y"
+#line 482 "src_yl/B_parser.y"
                         {}
-#line 1872 "src_yl/.B_parser.c"
+#line 1897 "src_yl/.B_parser.c"
     break;
 
   case 135: /* rvalue13: lvalue assign_opp rvalue13  */
-#line 478 "src_yl/B_parser.y"
+#line 488 "src_yl/B_parser.y"
                         {}
-#line 1878 "src_yl/.B_parser.c"
+#line 1903 "src_yl/.B_parser.c"
     break;
 
   case 137: /* assign_opp: ASSIGN  */
-#line 492 "src_yl/B_parser.y"
+#line 502 "src_yl/B_parser.y"
                         {}
-#line 1884 "src_yl/.B_parser.c"
+#line 1909 "src_yl/.B_parser.c"
     break;
 
   case 138: /* assign_opp: ASSIGN_L_SHIFT  */
-#line 494 "src_yl/B_parser.y"
+#line 504 "src_yl/B_parser.y"
                         {}
-#line 1890 "src_yl/.B_parser.c"
+#line 1915 "src_yl/.B_parser.c"
     break;
 
   case 139: /* assign_opp: ASSIGN_R_SHIFT  */
-#line 496 "src_yl/B_parser.y"
+#line 506 "src_yl/B_parser.y"
                         {}
-#line 1896 "src_yl/.B_parser.c"
+#line 1921 "src_yl/.B_parser.c"
     break;
 
   case 140: /* assign_opp: ASSIGN_MULT  */
-#line 498 "src_yl/B_parser.y"
+#line 508 "src_yl/B_parser.y"
                         {}
-#line 1902 "src_yl/.B_parser.c"
+#line 1927 "src_yl/.B_parser.c"
     break;
 
   case 141: /* assign_opp: ASSIGN_DIV  */
-#line 500 "src_yl/B_parser.y"
+#line 510 "src_yl/B_parser.y"
                         {}
-#line 1908 "src_yl/.B_parser.c"
+#line 1933 "src_yl/.B_parser.c"
     break;
 
   case 142: /* assign_opp: ASSIGN_MODULO  */
-#line 502 "src_yl/B_parser.y"
+#line 512 "src_yl/B_parser.y"
                         {}
-#line 1914 "src_yl/.B_parser.c"
+#line 1939 "src_yl/.B_parser.c"
     break;
 
   case 143: /* assign_opp: ASSIGN_ADD  */
-#line 504 "src_yl/B_parser.y"
+#line 514 "src_yl/B_parser.y"
                         {}
-#line 1920 "src_yl/.B_parser.c"
+#line 1945 "src_yl/.B_parser.c"
     break;
 
   case 144: /* assign_opp: ASSIGN_SUB  */
-#line 506 "src_yl/B_parser.y"
+#line 516 "src_yl/B_parser.y"
                         {}
-#line 1926 "src_yl/.B_parser.c"
+#line 1951 "src_yl/.B_parser.c"
     break;
 
   case 145: /* assign_opp: ASSIGN_OR  */
-#line 508 "src_yl/B_parser.y"
+#line 518 "src_yl/B_parser.y"
                         {}
-#line 1932 "src_yl/.B_parser.c"
+#line 1957 "src_yl/.B_parser.c"
     break;
 
   case 146: /* assign_opp: ASSIGN_AND  */
-#line 510 "src_yl/B_parser.y"
+#line 520 "src_yl/B_parser.y"
                         {}
-#line 1938 "src_yl/.B_parser.c"
+#line 1963 "src_yl/.B_parser.c"
     break;
 
   case 147: /* assign_opp: ASSIGN_XOR  */
-#line 512 "src_yl/B_parser.y"
+#line 522 "src_yl/B_parser.y"
                         {}
-#line 1944 "src_yl/.B_parser.c"
+#line 1969 "src_yl/.B_parser.c"
     break;
 
   case 148: /* assign_opp: ASSIGN_EQUAL  */
-#line 514 "src_yl/B_parser.y"
+#line 524 "src_yl/B_parser.y"
                         {}
-#line 1950 "src_yl/.B_parser.c"
+#line 1975 "src_yl/.B_parser.c"
     break;
 
   case 149: /* assign_opp: ASSIGN_NOT_EQUAL  */
-#line 516 "src_yl/B_parser.y"
+#line 526 "src_yl/B_parser.y"
                         {}
-#line 1956 "src_yl/.B_parser.c"
+#line 1981 "src_yl/.B_parser.c"
     break;
 
   case 150: /* assign_opp: ASSIGN_INF  */
-#line 518 "src_yl/B_parser.y"
+#line 528 "src_yl/B_parser.y"
                         {}
-#line 1962 "src_yl/.B_parser.c"
+#line 1987 "src_yl/.B_parser.c"
     break;
 
   case 151: /* assign_opp: ASSIGN_INF_EQUAL  */
-#line 520 "src_yl/B_parser.y"
+#line 530 "src_yl/B_parser.y"
                         {}
-#line 1968 "src_yl/.B_parser.c"
+#line 1993 "src_yl/.B_parser.c"
     break;
 
   case 152: /* assign_opp: ASSIGN_SUP  */
-#line 522 "src_yl/B_parser.y"
+#line 532 "src_yl/B_parser.y"
                         {}
-#line 1974 "src_yl/.B_parser.c"
+#line 1999 "src_yl/.B_parser.c"
     break;
 
   case 153: /* assign_opp: ASSIGN_SUP_EQUAL  */
-#line 524 "src_yl/B_parser.y"
+#line 534 "src_yl/B_parser.y"
                         {}
-#line 1980 "src_yl/.B_parser.c"
+#line 2005 "src_yl/.B_parser.c"
     break;
 
   case 154: /* assign_opp: FLOAT_ASSIGN_MULT  */
-#line 526 "src_yl/B_parser.y"
+#line 536 "src_yl/B_parser.y"
                         {}
-#line 1986 "src_yl/.B_parser.c"
+#line 2011 "src_yl/.B_parser.c"
     break;
 
   case 155: /* assign_opp: FLOAT_ASSIGN_DIV  */
-#line 528 "src_yl/B_parser.y"
+#line 538 "src_yl/B_parser.y"
                         {}
-#line 1992 "src_yl/.B_parser.c"
+#line 2017 "src_yl/.B_parser.c"
     break;
 
   case 156: /* assign_opp: FLOAT_ASSIGN_ADD  */
-#line 530 "src_yl/B_parser.y"
+#line 540 "src_yl/B_parser.y"
                         {}
-#line 1998 "src_yl/.B_parser.c"
+#line 2023 "src_yl/.B_parser.c"
     break;
 
   case 157: /* assign_opp: FLOAT_ASSIGN_SUB  */
-#line 532 "src_yl/B_parser.y"
+#line 542 "src_yl/B_parser.y"
                         {}
-#line 2004 "src_yl/.B_parser.c"
+#line 2029 "src_yl/.B_parser.c"
     break;
 
   case 158: /* assign_opp: FLOAT_ASSIGN_EQUAL  */
-#line 534 "src_yl/B_parser.y"
+#line 544 "src_yl/B_parser.y"
                         {}
-#line 2010 "src_yl/.B_parser.c"
+#line 2035 "src_yl/.B_parser.c"
     break;
 
   case 159: /* assign_opp: FLOAT_ASSIGN_NOT_EQUAL  */
-#line 536 "src_yl/B_parser.y"
+#line 546 "src_yl/B_parser.y"
                         {}
-#line 2016 "src_yl/.B_parser.c"
+#line 2041 "src_yl/.B_parser.c"
     break;
 
   case 160: /* assign_opp: FLOAT_ASSIGN_INF  */
-#line 538 "src_yl/B_parser.y"
+#line 548 "src_yl/B_parser.y"
                         {}
-#line 2022 "src_yl/.B_parser.c"
+#line 2047 "src_yl/.B_parser.c"
     break;
 
   case 161: /* assign_opp: FLOAT_ASSIGN_INF_EQUAL  */
-#line 540 "src_yl/B_parser.y"
+#line 550 "src_yl/B_parser.y"
                         {}
-#line 2028 "src_yl/.B_parser.c"
+#line 2053 "src_yl/.B_parser.c"
     break;
 
   case 162: /* assign_opp: FLOAT_ASSIGN_SUP  */
-#line 542 "src_yl/B_parser.y"
+#line 552 "src_yl/B_parser.y"
                         {}
-#line 2034 "src_yl/.B_parser.c"
+#line 2059 "src_yl/.B_parser.c"
     break;
 
   case 163: /* assign_opp: FLOAT_ASSIGN_SUP_EQUAL  */
-#line 544 "src_yl/B_parser.y"
+#line 554 "src_yl/B_parser.y"
                         {}
-#line 2040 "src_yl/.B_parser.c"
+#line 2065 "src_yl/.B_parser.c"
     break;
 
 
-#line 2044 "src_yl/.B_parser.c"
+#line 2069 "src_yl/.B_parser.c"
 
       default: break;
     }
@@ -2233,7 +2258,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 547 "src_yl/B_parser.y"
+#line 557 "src_yl/B_parser.y"
 
 
 /* #inclide "bCompiler.h" */

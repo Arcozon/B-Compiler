@@ -1,5 +1,5 @@
 #include "bCompiler.h"
-#include "frame.h"
+#include "fct_scope.h"
 
 __always_inline
 static void	_decl_function_name(const char *fct_name) {
@@ -8,24 +8,22 @@ static void	_decl_function_name(const char *fct_name) {
 }
 
 __always_inline
-static void	_push_fct_args(t_stack_frames *fct_frame, const t_name_stack *args) {
+static void	_push_fct_args(t_fct_scope *fctScope, const t_name_stack *args) {
 	const char		**args_str = stack_get_raw(args);
 	const uint32_t	nargs = stack_get_size(args);
-	t_stack_frame	first_stack_frame = STACK_FRAME_INIT;
 
 	for (uint32_t i = 0; i < nargs; ++i)
-		stack_frame_push_param(&first_stack_frame, args_str[i], i);
-
-	stack_push(fct_frame, &first_stack_frame);
+		fctScope_pushParam(fctScope, args_str[i], i);
 }
 
 void	decl_function(const char *fct_name, const t_name_stack *args) {
-	t_function_frame	new_fct_frame = FUNCTION_FRAME_INIT;
+	t_fct_scope	new_fct_scope = FUNCTION_SCOPE_INIT;
 
+	new_fct_scope.name = fct_name;
 	_decl_function_name(fct_name);
-	_push_fct_args(&new_fct_frame.stack_frames, args);
-	// push new fct frame to the fct frame stack
-	// stack_push(&parsData.f_frames, &new_fct_frame);
+	_push_fct_args(&new_fct_scope, args);
 
-	debug_function_frame(&new_fct_frame);
+	stack_push(&parsData.fct_scopes, &new_fct_scope);
+
+	fctScope_debug(&new_fct_scope);
 }
