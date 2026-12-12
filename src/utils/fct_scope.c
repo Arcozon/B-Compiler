@@ -21,7 +21,10 @@ struct scope_info 	*_get_last_scope_info(t_fct_scope *fctScope) {
 }
 
 void	fctScope_pushParam(t_fct_scope *fctScope, const char *pName, uint32_t pOffset) {
+	struct scope_info	*lastScopeInfo = _get_last_scope_info(fctScope);
 	const t_var_info	vInfo = {pName, V_PARAM, pOffset};
+
+	++lastScopeInfo->size;
 	stack_push(&fctScope->stack_frame, &vInfo);
 }
 
@@ -82,3 +85,5 @@ void	fctScope_debug(const t_fct_scope *fScope) {
 		fprintf(stderr, "\e[0m\n");
 	}
 }
+
+
