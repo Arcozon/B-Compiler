@@ -151,13 +151,14 @@ union YYSTYPE
 #line 5 "src_yl/B_parser.y"
 
 	char	*str_val;
-	int		i_val;
+	i32		i32_val;
+	u32		u32_val;
 	float	f_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
 	t_name_stack	name_stack_val;
 
-#line 161 "src_yl/.B_parser.h"
+#line 162 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

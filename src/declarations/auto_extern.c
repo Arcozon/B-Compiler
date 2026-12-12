@@ -12,3 +12,27 @@ void	decl_extern(const t_name_stack *extStack) {
 		fctScope_pushVar(fFrame, extNames[i], V_EXTERN);
 	}
 }
+
+
+uint32_t	decl_auto(const char *vName) {
+	t_fct_scope		*fFrame= FCT_GET_TOP(parsData.fct_scopes);
+
+	// Decl one
+}
+
+u32	_getSizeFromW4Size(const t_word4 w4Size) {
+	// emit warnings
+	return casted
+}
+
+uint32_t	decl_auto_vec(const char *vName, const t_word4 w4Size) {
+	const u32	size = _getSizeFromW4Size(w4Size);
+	t_fct_scope		*fFrame= FCT_GET_TOP(parsData.fct_scopes);
+
+	if (size == 0) {
+		// Do error and skip declaration
+		return (0);
+	}
+
+	return (size + 1);
+}

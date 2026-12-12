@@ -4,7 +4,8 @@
 
 %union {
 	char	*str_val;
-	int		i_val;
+	i32		i32_val;
+	u32		u32_val;
 	float	f_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
@@ -60,6 +61,8 @@
 %right ELSE
 
 
+%type <u32_val> name-constant_0_1 name-constant_0_1--1_ 
+
 %type <str_val> name
 %type <w4_val> constant ival constant_0_1
 
@@ -83,9 +86,9 @@ name:	NAME	{
 
 constant:
 		INTEGER
-		{ $$ = init_Word4_i32(yylval.i_val); }
+		{ $$ = init_Word4_i32(yylval.i32_val); }
 	|	CHAR
-		{ $$ = init_Word4_char(yylval.i_val); }
+		{ $$ = init_Word4_char(yylval.i32_val); }
 	|	FLOAT
 		{ $$ = init_Word4_f32(yylval.f_val); }
 	|	STRING
@@ -122,9 +125,6 @@ constant_0_1:
 	|	constant
 	{	$$ = $1;	}
 	;
-
-name-constant_0_1:	name constant_0_1	;
-name-constant_0_1_--1_:	name-constant_0_1	|	name-constant_0_1 ',' name-constant_0_1_--1_	;
 
 ival_0_:
 		/* Empty */
@@ -241,7 +241,37 @@ lambda_declaration:
 	╚═╝  ╚═╝ ╚═════╝    ╚═╝    ╚═════╝       ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝*/
 
 auto:
-		AUTO name-constant_0_1_--1_
+		AUTO name-constant_0_1--1_
+	{
+		// Sub tt size to esp ??
+		// How do we deal with the vectors ?
+		// Make name constants return stack of auto_vec_info ?
+	}
+	;
+
+name-constant_0_1:
+		name
+	{
+		// Push name of size 1 	
+		$$ = 1;
+	}	// Returns tt alocated size
+	|	name constant
+	{
+		// Push name of size 1
+
+		// call decl_auto_vector
+		$$ = 1 + 0;
+	}	// Returns tt alocated size
+	;
+name-constant_0_1--1_:
+		name-constant_0_1
+	{
+		$$ = $1;
+	}
+	|	name-constant_0_1 ',' name-constant_0_1--1_
+	{
+		$$ = $1 + $3;
+	}
 	;
 
 extern:
@@ -252,9 +282,17 @@ extern:
 	;
 
 scope:
+			// Push new
      	'{'	statement_0_	'}'
+		{
+			// pop the pushed
+		}
      ;
 
+label:
+		name ':'
+		{	decl_label($1);	}
+	;
 
 
 /*	███████╗████████╗ █████╗ ████████╗███████╗███╗   ███╗███████╗███╗   ██╗████████╗
@@ -291,11 +329,6 @@ switch_statement:
 		SWITCH '(' rvalue  ')' '{'statement_0_ '}'
 	;
 
-label:
-		name ':'
-		{	decl_label($1);	}
-	;
-
 return:
 		RETURN
 	|	RETURN rvalue
@@ -325,7 +358,7 @@ rvalue:
 lvalue_high_prec:
 		name
 	{
-		//
+		// chekc if label idk
 	}
 	|	rvalue_postfix '[' rvalue ']'
 

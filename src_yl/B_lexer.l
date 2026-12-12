@@ -6,7 +6,7 @@
 
 %%
 
-"auto"				{RETURN_COMMENT(AUTO);}
+"auto"			{RETURN_COMMENT(AUTO);}
 extrn|extern	{RETURN_COMMENT(EXTERN);}
 
 "lambda"	{RETURN_COMMENT(LAMBDA);}
