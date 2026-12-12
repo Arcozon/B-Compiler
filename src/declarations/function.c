@@ -26,5 +26,4 @@ void	decl_function(const char *fct_name, const t_name_stack *args) {
 
 	stack_push(&parsData.fct_scopes, &new_fct_scope);
 
-	fctScope_debug(&new_fct_scope);
 }

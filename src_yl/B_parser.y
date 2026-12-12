@@ -208,6 +208,9 @@ function_definition:
 		// TODO: restore stack frame
 		// (void)old_fct_frame;
 		writeInstruction("ret");
+
+		const t_fct_scope *a = FCT_GET_TOP(parsData.fct_scopes);
+		fctScope_debug(a);
 	}
 	;
 
