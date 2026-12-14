@@ -24,4 +24,7 @@ struct word4 {
 # define	init_Word4_f32(FLOAT) (struct word4) {.type = W4_FLOAT, .raw.f32 = FLOAT}
 t_word4		init_Word4_str(const char str[]);
 
+t_word4		word4_getI32(t_word4 w4);
+void	write_w4stack(const t_w4stack *stack, const t_word4 min);
+
 #endif

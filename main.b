@@ -1,9 +1,4 @@
-vect[] 019, "yo", "nn";
-//str "yo la team"
-
 main(ac, av, envp) {
-	extern b, main;
-	auto a;
-	a = 2;
-} 
-
+	auto var, vec[1], vec[2], var;
+	;
+}

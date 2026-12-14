@@ -34,10 +34,21 @@ void	fctScope_pushVar(t_fct_scope *fctScope, const char *vNname, enum var_type v
 
 	++lastScopeInfo->size;
 	if (vType == V_AUTO) {
-		vInfo.offset = fctScope->n_auto;
+		vInfo.offset = fctScope->n_auto + 1;
 		++fctScope->n_auto;
 		++lastScopeInfo->n_auto;
 	}
+	stack_push(&fctScope->stack_frame, &vInfo);
+}
+
+void	fctScope_pushVector(t_fct_scope *fctScope, const char *vNname, const uint32_t ttSize) {
+	struct scope_info	*lastScopeInfo = _get_last_scope_info(fctScope);
+	t_var_info	vInfo = {vNname, V_AUTO, 0};
+
+	++lastScopeInfo->size;
+	vInfo.offset = fctScope->n_auto + ttSize;
+	fctScope->n_auto += ttSize;
+	lastScopeInfo->n_auto += ttSize;
 	stack_push(&fctScope->stack_frame, &vInfo);
 }
 
@@ -50,7 +61,6 @@ const t_var_info	*fctScope_findVar(const t_fct_scope *fScope, const char *varNam
 			return (&varInfos[i - 1]);
 	return (NULL);
 }
-
 
 void	fctScope_debug(const t_fct_scope *fScope) {
 	static char *vTypeStr[VAR_TYPE_MAX] = {
@@ -79,11 +89,18 @@ void	fctScope_debug(const t_fct_scope *fScope) {
 			++nTab;
 		fprintf(stderr, "%*s%s%s %s", (int)nTab, "", vTypeClr[var->type], vTypeStr[var->type], var->name);
 		if (var->type == V_AUTO)
-			fprintf(stderr, " %u", var->offset * 4);
+			fprintf(stderr, " - %u", var->offset * 4);
 		else if (var->type == V_PARAM)
-			fprintf(stderr, " -%u", var->offset * 4);
+			fprintf(stderr, " + %u", var->offset * 4);
 		fprintf(stderr, "\e[0m\n");
 	}
 }
 
-
+void	autoDec_cat(t_auto_declarations_data *autoDec, const t_one_auto_declaration_data newData) {
+	if (!newData.size)
+		return ;
+	autoDec->ttSize += newData.size;
+	if (newData.size == 1)
+		return ;
+	stack_push(&autoDec->vector_def, &newData);
+}

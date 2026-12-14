@@ -18,25 +18,8 @@ void	write_w4stack(const t_w4stack *stack, const t_word4 w4_min) {
 	const uint32_t	size = stack_get_size(stack);
 	uint32_t	i;
 
-	int32_t	min = 0;
+	int32_t	min = word4_getI32(w4_min).raw.i32; //TODO call cast
 
-	switch (w4_min.type) {
-		case (W4_INT): {
-			min = w4_min.raw.i32;
-		} break;
-		case (W4_CHAR): {
-			DEBUG("Warning: vector constant is a char")
-			min = w4_min.raw.i32;
-		} break;
-		case (W4_FLOAT): {
-			DEBUG("Warning: vector constant is a float")
-			min = ceilf(w4_min.raw.i32);
-		} break;
-		case (W4_STR): {
-			DEBUG("ERROR: vector constant is a string ???")
-			min = 0;
-		} break;
-	}
 	if (min < 0) {
 		DEBUG("Error: vector constant is negative");
 		min = 0;

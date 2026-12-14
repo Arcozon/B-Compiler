@@ -1360,37 +1360,37 @@ YY_RULE_SETUP
 case 81:
 YY_RULE_SETUP
 #line 108 "src_yl/B_lexer.l"
-{	yylval.i_val = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
+{	yylval.i32_val = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
 	YY_BREAK
 case 82:
 YY_RULE_SETUP
 #line 109 "src_yl/B_lexer.l"
-{	yylval.i_val = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
+{	yylval.i32_val = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
 	YY_BREAK
 case 83:
 YY_RULE_SETUP
 #line 110 "src_yl/B_lexer.l"
-{	yylval.i_val = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
+{	yylval.i32_val = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
 	YY_BREAK
 case 84:
 YY_RULE_SETUP
 #line 111 "src_yl/B_lexer.l"
-{	yylval.i_val = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
+{	yylval.i32_val = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
 	YY_BREAK
 case 85:
 YY_RULE_SETUP
 #line 112 "src_yl/B_lexer.l"
-{	yylval.f_val = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+{	yylval.f32_val = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
 	YY_BREAK
 case 86:
 YY_RULE_SETUP
 #line 114 "src_yl/B_lexer.l"
-{	yylval.i_val = -strtol(yytext + 1, NULL, 10);		RETURN_COMMENT(INTEGER);}
+{	yylval.i32_val = -strtol(yytext + 1, NULL, 10);		RETURN_COMMENT(INTEGER);}
 	YY_BREAK
 case 87:
 YY_RULE_SETUP
 #line 115 "src_yl/B_lexer.l"
-{	yylval.f_val = -strtod(yytext + 1, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+{	yylval.f32_val = -strtod(yytext + 1, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
 	YY_BREAK
 case 88:
 YY_RULE_SETUP
@@ -1447,7 +1447,7 @@ case 98:
 YY_RULE_SETUP
 #line 128 "src_yl/B_lexer.l"
 {	// Char
-	yylval.i_val = lex_charToI32(yytext);
+	yylval.i32_val = lex_charToI32(yytext);
 	RETURN_COMMENT(INTEGER);
 }
 	YY_BREAK

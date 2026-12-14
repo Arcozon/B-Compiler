@@ -5,11 +5,13 @@ YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
 S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c
+S_ASM	=  WriteInstruction.c
 
-S_UTILS	=  lex_constant.c  write.c  write_word4.c  stack.c  label.c  word4.c  fct_scope.c
+S_UTILS	=  lex_constant.c  write_word4.c  stack.c  label.c  word4.c  fct_scope.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
+			$(addprefix asm_backend/, $(S_ASM))\
 			$(addprefix utils/, $(S_UTILS))
 D_SRC	=  src/
 
@@ -34,6 +36,7 @@ LEX	=  flex
 CC	   = cc
 CFLAGS = -Wall -Wextra -Werror -Wno-unused-function -g3
 IFLAGS = $(addprefix -I, $(D_INC) $(dir $(INC_YACC)))
+LFLAGS = -lm
 
 SHOW_SECTION_COLORS = python3 ./showSectionColors.py
 
@@ -51,7 +54,7 @@ test_syntax:	$(NAME)
 	@./testSyntax.sh
 
 $(NAME):	$(OBJ)
-	$(CC) $(CFLAGS) $^ -o$@
+	$(CC) $(CFLAGS) $(LFLAGS) $^ -o$@
 
 $(S_YACC): $(D_SRC_YL)$(YACC_Y)
 	$(YACC) -o$@ -- $<

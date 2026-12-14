@@ -105,14 +105,14 @@ extrn|extern	{RETURN_COMMENT(EXTERN);}
 
 [A-Za-z_][A-Za-z0-9_]*		{ yylval.str_val = strdup(yytext);		RETURN_COMMENT(NAME);}
 
-0b[0-1]+		{	yylval.i_val = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
-0[0-9]+			{	yylval.i_val = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
-0x[0-9a-fA-F]+		{	yylval.i_val = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
-[0-9]+			{	yylval.i_val = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
-[0-9]+\.[0-9]+?		{	yylval.f_val = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+0b[0-1]+		{	yylval.i32_val = strtol(yytext + 2, NULL, 2);	RETURN_COMMENT(INTEGER);}
+0[0-9]+			{	yylval.i32_val = lex_octToInt(yytext+ 1);		RETURN_COMMENT(INTEGER);}	// Mdr 09 c est 011 les enculer trkl a pars en fait, comme b10 mais * 8 au lieu de * 10
+0x[0-9a-fA-F]+		{	yylval.i32_val = strtol(yytext + 2, NULL, 16);	RETURN_COMMENT(INTEGER);}
+[0-9]+			{	yylval.i32_val = strtol(yytext, NULL, 10);		RETURN_COMMENT(INTEGER);}
+[0-9]+\.[0-9]+?		{	yylval.f32_val = strtod(yytext, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
 
--[0-9]+					{	yylval.i_val = -strtol(yytext + 1, NULL, 10);		RETURN_COMMENT(INTEGER);}
--[0-9]+\.[0-9]+?		{	yylval.f_val = -strtod(yytext + 1, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
+-[0-9]+					{	yylval.i32_val = -strtol(yytext + 1, NULL, 10);		RETURN_COMMENT(INTEGER);}
+-[0-9]+\.[0-9]+?		{	yylval.f32_val = -strtod(yytext + 1, NULL);		RETURN_COMMENT(FLOAT);} // 3.   1.e6   5.982e-4
 
 ";" 	{RETURN_COMMENT(';');}
 "," 	{RETURN_COMMENT(',');}
@@ -126,7 +126,7 @@ extrn|extern	{RETURN_COMMENT(EXTERN);}
 ")" 	{RETURN_COMMENT(')');}
 
 '(\\([abetnvfr\\'"?]{1}|[0-7]{1,3}|x[0-9a-fA-F]{1,2})|[^\\']){1,4}'	 {	// Char
-	yylval.i_val = lex_charToI32(yytext);
+	yylval.i32_val = lex_charToI32(yytext);
 	RETURN_COMMENT(INTEGER);
 }
 

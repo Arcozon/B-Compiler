@@ -6,10 +6,12 @@
 	char	*str_val;
 	i32		i32_val;
 	u32		u32_val;
-	float	f_val;
+	float	f32_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
 	t_name_stack	name_stack_val;
+	t_auto_declarations_data	autoDecData;
+	t_one_auto_declaration_data		oneAutoDec;
 }
 
 %define lr.type ielr
@@ -61,8 +63,8 @@
 %right ELSE
 
 
-%type <u32_val> name-constant_0_1 name-constant_0_1--1_ 
-
+%type <oneAutoDec> name-constant_0_1 
+%type <autoDecData> name-constant_0_1--1_ 
 %type <str_val> name
 %type <w4_val> constant ival constant_0_1
 
@@ -90,7 +92,7 @@ constant:
 	|	CHAR
 		{ $$ = init_Word4_char(yylval.i32_val); }
 	|	FLOAT
-		{ $$ = init_Word4_f32(yylval.f_val); }
+		{ $$ = init_Word4_f32(yylval.f32_val); }
 	|	STRING
 		{ $$ = init_Word4_str(yylval.str_val); }
 	;
@@ -204,13 +206,13 @@ function_definition:
 	}
 		statement
 	{
+		const t_fct_scope *a = FCT_GET_TOP(parsData.fct_scopes);
+		fctScope_debug(a);
+		writeInstruction("ret");
 		// t_function_frame	old_fct_frame = *(t_function_frame *)stack_top(&parsData.f_frames);	stack_pop(&parsData.f_frames);
 		// TODO: restore stack frame
 		// (void)old_fct_frame;
-		writeInstruction("ret");
 
-		const t_fct_scope *a = FCT_GET_TOP(parsData.fct_scopes);
-		fctScope_debug(a);
 	}
 	;
 
@@ -242,36 +244,27 @@ lambda_declaration:
 
 auto:
 		AUTO name-constant_0_1--1_
-	{
-		// Sub tt size to esp ??
-		// How do we deal with the vectors ?
-		// Make name constants return stack of auto_vec_info ?
-	}
+	{	decl_auto(&$2);	}
 	;
 
 name-constant_0_1:
 		name
-	{
-		// Push name of size 1 	
-		$$ = 1;
-	}	// Returns tt alocated size
+	{	$$ = decl_one_auto($1);	}
 	|	name constant
-	{
-		// Push name of size 1
-
-		// call decl_auto_vector
-		$$ = 1 + 0;
-	}	// Returns tt alocated size
+	{	$$ = decl_auto_vec($1, $2);	}
+	|	name '[' constant ']'
+	{	$$ = decl_auto_vec($1, $3);	}
 	;
+
 name-constant_0_1--1_:
 		name-constant_0_1
 	{
-		$$ = $1;
+		t_auto_declarations_data	autoDeclData = {0, stack_init(t_one_auto_declaration_data)};
+		autoDec_cat(&autoDeclData, $1);
+		$$ = autoDeclData;
 	}
-	|	name-constant_0_1 ',' name-constant_0_1--1_
-	{
-		$$ = $1 + $3;
-	}
+	|	name-constant_0_1--1_ ','  name-constant_0_1
+	{	autoDec_cat(&$1, $3); $$ = $1;	}
 	;
 
 extern:
@@ -374,7 +367,7 @@ rvalue0:
 			{}
 	|	lambda_declaration
 			{}
-	|	'(' rvalue_1_ ')'
+	|	'(' rvalue ')'
 			{}
 	|	PICK scope
 			{}

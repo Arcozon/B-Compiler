@@ -153,12 +153,14 @@ union YYSTYPE
 	char	*str_val;
 	i32		i32_val;
 	u32		u32_val;
-	float	f_val;
+	float	f32_val;
 	t_word4		w4_val;
 	t_w4stack	w4stack_val;
 	t_name_stack	name_stack_val;
+	t_auto_declarations_data	autoDecData;
+	t_one_auto_declaration_data		oneAutoDec;
 
-#line 162 "src_yl/.B_parser.h"
+#line 164 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
