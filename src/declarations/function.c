@@ -8,7 +8,6 @@ static void	_decl_function_name(const char *fct_name) {
 	_decl_label(fct_name);
 }
 
-
 #define BASE_OFFSET_PARAM	4
 
 __always_inline
@@ -26,10 +25,10 @@ void	decl_function(const char *fct_name, const t_name_stack *args) {
 	new_fct_scope.name = fct_name;
 	_decl_function_name(fct_name);
 
-	WriteInstruction(&Instruction(PUSH, OpperandRegister(EDI)));
-	WriteInstruction(&Instruction(PUSH, OpperandRegister(ESI)));
-	WriteInstruction(&Instruction(PUSH, OpperandRegister(EBP)), "Saving previous stack frame");
-	WriteInstruction(&Instruction(MOV, OpperandRegister(EBP), OpperandRegister(ESP)));
+	WriteInstruction(&Instruction(PUSH, OperandRegister(EDI)));
+	WriteInstruction(&Instruction(PUSH, OperandRegister(ESI)));
+	WriteInstruction(&Instruction(PUSH, OperandRegister(EBP)), "Saving previous stack frame");
+	WriteInstruction(&Instruction(MOV, OperandRegister(EBP), OperandRegister(ESP)));
 	new_fct_scope.regFlags |= MASK(ESP, EBP);
 
 	_push_fct_args(&new_fct_scope, args);
@@ -39,12 +38,12 @@ void	decl_function(const char *fct_name, const t_name_stack *args) {
 void	decl_function_end(void) {
 	t_fct_scope *fScope = FCT_GET_TOP(parsData.fct_scopes);
 	fctScope_debug(fScope);
-	WriteInstruction(&Instruction(XOR, OpperandRegister(EAX), OpperandRegister(EAX)), "End of function");
+	WriteInstruction(&Instruction(XOR, OperandRegister(EAX), OperandRegister(EAX)), "End of function");
 	WriteLabelSuffixNl(fScope->fctLabel, "End");
-	WriteInstruction(&Instruction(MOV, OpperandRegister(ESP), OpperandRegister(EBP)), "Restoring previous stack frame");
-	WriteInstruction(&Instruction(POP, OpperandRegister(EBP)));
-	WriteInstruction(&Instruction(POP, OpperandRegister(ESI)));
-	WriteInstruction(&Instruction(POP, OpperandRegister(EDI)));
+	WriteInstruction(&Instruction(MOV, OperandRegister(ESP), OperandRegister(EBP)), "Restoring previous stack frame");
+	WriteInstruction(&Instruction(POP, OperandRegister(EBP)));
+	WriteInstruction(&Instruction(POP, OperandRegister(ESI)));
+	WriteInstruction(&Instruction(POP, OperandRegister(EDI)));
 	WriteInstruction(&Instruction(RET));
 	WriteNl();
 	stack_pop(&parsData.fct_scopes);

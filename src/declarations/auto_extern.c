@@ -34,17 +34,19 @@ t_one_auto_declaration_data	decl_auto_vec(const char *vName, const t_word4 w4Siz
 }
 
 void	_decl_one_vec(const t_one_auto_declaration_data *oneAutoVec) {
-	WriteInstruction(&Instruction(LEA, OpperandRegister(EAX), OpperandMemory(EBP, -(oneAutoVec->offset + oneAutoVec->size - 1))));
-	WriteInstruction(&Instruction(MOV, OpperandMemory(EBP, -(oneAutoVec->offset + oneAutoVec->size)), OpperandRegister(EAX)), "Set base of vector");
+	WriteInstruction(&Instruction(LEA, OperandRegister(EAX), OperandMemory(EBP, -(oneAutoVec->offset + oneAutoVec->size - 1))));
+	WriteInstruction(&Instruction(MOV, OperandMemory(EBP, -(oneAutoVec->offset + oneAutoVec->size)), OperandRegister(EAX)), "Set base of vector");
 }
 
 void	decl_auto(const t_auto_declarations_data *autoData) {
-	WriteInstruction(&Instruction(SUB, OpperandRegister(ESP), OpperandImmediate(autoData->ttSize * 4)), "Reserve stack space");
-	// WriteInstruction(&Instruction(LEA, OpperandRegister(ESP), OpperandMemory(ESP, -autoData->ttSize)), "Reserve stack space");
-
-	const t_one_auto_declaration_data *arr = stack_get_raw(autoData->vector_def);
-	const uint32_t	size = stack_get_size(autoData->vector_def);
+	if (autoData->ttSize != 0) {
+		WriteInstruction(&Instruction(SUB, OperandRegister(ESP), OperandImmediate(autoData->ttSize * 4)), "Reserve stack space");
+		// WriteInstruction(&Instruction(LEA, OperandRegister(ESP), OperandMemory(ESP, -autoData->ttSize)), "Reserve stack space");
 	
-	for (uint32_t i = 0; i < size; ++i)
-		_decl_one_vec(&arr[i]);
+		const t_one_auto_declaration_data *arr = stack_get_raw(autoData->vector_def);
+		const uint32_t	size = stack_get_size(autoData->vector_def);
+		
+		for (uint32_t i = 0; i < size; ++i)
+			_decl_one_vec(&arr[i]);
+	}
 }

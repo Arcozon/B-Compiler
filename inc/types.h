@@ -25,7 +25,7 @@ typedef struct stack	t_stack;
 typedef	struct one_auto_declaration	t_one_auto_declaration_data;
 typedef	struct auto_declarations	t_auto_declarations_data;
 
-typedef struct var_info	t_var_info;
+typedef struct var_info		t_var_info;
 typedef struct stack		t_stack_frame;
 typedef struct stack		t_scopes_info;
 typedef struct fct_scope	t_fct_scope;
@@ -35,7 +35,5 @@ typedef struct stack		t_fct_scopes;		// Stack of function_frames (functions or l
 typedef struct label_id		t_label_id;
 
 typedef struct word4		t_word4;
-
-typedef struct rValue		Rvalue;
 
 #endif

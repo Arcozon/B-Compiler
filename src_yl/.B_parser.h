@@ -159,8 +159,12 @@ union YYSTYPE
 	t_name_stack	name_stack_val;
 	t_auto_declarations_data	autoDecData;
 	t_one_auto_declaration_data		oneAutoDec;
+	
+	rValuePromise	rValPromise;
+	// rValue	rVal;
+	lValue	lVal;
 
-#line 164 "src_yl/.B_parser.h"
+#line 168 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

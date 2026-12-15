@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include "asm.h"
 #include "write.h"
 
@@ -129,36 +130,74 @@ void	_annonceSection(const e_section nSection) {
 	}
 }
 
-void	WriteOpperand(const struct Opperand *opp) {
+__always_inline
+static void	_WriteOperandLabelImmediate(const struct LabelOperand *labelImm) {
+	if (labelImm->name || labelImm->labelId.type != LBL_TYPE_MAX) {
+		const char	*labelName = (labelImm->name != NULL) ? labelImm->name : getLabelStr(labelImm->labelId);
+		
+		if (labelImm->disp == 0)
+			printf("%s", labelName);
+		else if (labelImm->disp < 0)
+			printf("%s - %#x", labelName, labelImm->disp);
+		else
+			printf("%s + %#x", labelName, (uint32_t)-labelImm->disp);
+	} else
+		printf("%#x", (uint32_t)labelImm->disp);
+}
+
+__always_inline
+static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize) {
+	if (writeSize) {
+		const char	*sizeStr = (mem->scale == SIZE_DWORD) ? "dword" :
+								(mem->scale == SIZE_WORD) ? "word" : "byte";
+		printf("%s ", sizeStr);
+	}
+	if (mem->base != REGISTER_NONE) {
+		if (mem->index != REGISTER_NONE) {
+			printf("[%s + 4 * %s]", REGISTER_NAMES[mem->base], REGISTER_NAMES[mem->index]);
+		} else if (mem->label.disp < 0) {
+			printf("[%s - %#x]", REGISTER_NAMES[mem->base], 4 * (uint32_t)-mem->label.disp);
+		} else if (mem->label.disp > 0) {
+			printf("[%s - %#x]", REGISTER_NAMES[mem->base], 4 * (uint32_t)mem->label.disp);
+		} else {
+			printf("[%s]", REGISTER_NAMES[mem->base]);
+		}
+	} else if (mem->label.name || mem->label.labelId.type != LBL_TYPE_MAX) {  // [label + ...]
+		const char	*labelName = (mem->label.name != NULL) ? mem->label.name : getLabelStr(mem->label.labelId);
+		if (mem->label.disp == 0)
+			printf("[%s]", labelName);
+		else if (mem->label.disp < 0)
+			printf("[%s - %#x]", labelName, mem->label.disp);
+		else
+			printf("[%s + %#x]", labelName, (uint32_t)-mem->label.disp);
+	} else {
+		if (mem->base != REGISTER_NONE)
+			printf("[%#x + 4 * %s]", mem->label.disp, REGISTER_NAMES[mem->index]);
+		else
+			printf("[%#x]", mem->label.disp);
+	}
+}
+
+__always_inline
+static void	_WriteOperand(const struct Operand *opp, bool writeSize) {
 	switch (opp->type) {
 		case (REGISTER): {
-			printf("%s", REGISTER_NAMES[opp->value.reg]);
+			printf("%s", REGISTER_NAMES[opp->val.reg]);
 		}	break;
 		case (IMMEDIATE): {
-			printf("%#x", opp->value.imm);
+			printf("%#x", opp->val.imm);
+		}	break;
+		case (LABEL_IMMEDIATE): {
+			_WriteOperandLabelImmediate(&opp->val.label);
 		}	break;
 		case (MEMORY): {
-			if (opp->value.mem.offset == 0)
-				printf("dword [%s]", REGISTER_NAMES[opp->value.mem.base]);
-			else if (opp->value.mem.offset > 0)
-				printf("dword [%s + %#x]", REGISTER_NAMES[opp->value.mem.base], opp->value.mem.offset * 4);
-			else if (opp->value.mem.offset < 0)
-				printf("dword [%s - %#x]", REGISTER_NAMES[opp->value.mem.base], -opp->value.mem.offset * 4);
-		}	break;
-		case (LABEL_IMM): {
-			const char	*labelName = (opp->value.label.name != NULL) ? opp->value.label.name : getLabelStr(opp->value.label.labelId);
-			printf("%s", labelName);
-		}	break;
-		case (LABEL_MEM): {
-			const char	*labelName = (opp->value.label.name != NULL) ? opp->value.label.name : getLabelStr(opp->value.label.labelId);
-			if (opp->value.label.offset == 0)
-				printf("dword [%s]", labelName);
-			else if (opp->value.label.offset > 0)
-				printf("dword [%s + %#x]", labelName, opp->value.label.offset * 4);
-			else if (opp->value.label.offset < 0)
-				printf("dword [%s - %#x]", labelName, -opp->value.label.offset * 4);
+			_WriteOperandMemory(&opp->val.mem, writeSize);
 		}	break;
 	}
+}
+
+void	WriteOperand(const struct Operand *opp) {
+	_WriteOperand(opp, true);
 }
 
 void	(WriteInstruction)(const struct Instruction *instr, const char *comment) {
@@ -168,11 +207,11 @@ void	(WriteInstruction)(const struct Instruction *instr, const char *comment) {
 	printf("\t%s", MNEMONIC_NAMES[instr->mnemonic]);
 	if (mnemonicArgc >= 1) {
 		printf(" ");
-		WriteOpperand(&instr->opp1);
+		_WriteOperand(&instr->opp1, true);
 	}
 	if (mnemonicArgc >= 2) {
 		printf(", ");
-		WriteOpperand(&instr->opp2);
+		_WriteOperand(&instr->opp2, (instr->mnemonic != ASM_LEA));
 	}
 	if (comment != NULL)	printf("\t# %s\n", comment);
 	else					printf("\n");

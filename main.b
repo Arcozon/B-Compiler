@@ -1,4 +1,7 @@
+i3 = 3;
+
 main(ac, av, envp) {
-	auto var, vec[1], vec[2], var;
+	auto	b3;
+	extern	i3;
 	;
 }

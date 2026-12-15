@@ -4,7 +4,7 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c
+S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c rvalue.c
 S_ASM	=  WriteInstruction.c  WriteLabel.c
 
 S_UTILS	=  lex_constant.c  write_word4.c  stack.c  word4.c  fct_scope.c
@@ -25,7 +25,7 @@ OBJ		 =  $(addprefix $(D_OBJ), $(SRC:.c=.o))
 D_OBJ	 =  .build/
 
 INC_YACC =  $(S_YACC:.c=.h)
-D_INC	 =  inc/
+D_INC	 =  inc/ inc/asm
 
 RM = rm -rf
 

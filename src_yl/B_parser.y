@@ -12,6 +12,10 @@
 	t_name_stack	name_stack_val;
 	t_auto_declarations_data	autoDecData;
 	t_one_auto_declaration_data		oneAutoDec;
+	
+	rValuePromise	rValPromise;
+	// rValue	rVal;
+	lValue	lVal;
 }
 
 %define lr.type ielr
@@ -71,6 +75,13 @@
 %type <name_stack_val> name_0_ name_1_
 %type <w4stack_val> ival_0_ ival_1_
 
+%type <rValPromise> rvalue rvalue0 rvalue10 rvalue11 rvalue12 rvalue13 rvalue3 rvalue4 rvalue5 rvalue6 rvalue7 rvalue8 rvalue9 rvalue_neq rvalue_prefix rvalue_postfix
+
+%type <lVal> lvalue rvalue_deref lvalue_high_prec
+
+// %type <something> assign_opp
+
+
 %%
 
 
@@ -81,10 +92,8 @@
 	███████╗██║███████║   ██║   
 	╚══════╝╚═╝╚══════╝   ╚═╝   */
 
-name:	NAME	{
-    $$ = yylval.str_val;
-}
-	;
+name:	NAME
+	{	$$ = yylval.str_val;	};
 
 constant:
 		INTEGER
@@ -340,68 +349,66 @@ drop:
 	██║  ██║       ╚████╔╝ ██║  ██║███████╗╚██████╔╝███████╗
 	╚═╝  ╚═╝        ╚═══╝  ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝*/
 
-rvalue:
-		rvalue13
+rvalue:	rvalue13
+	{$$ = $1;}
 	;
 
 lvalue_high_prec:
 		name
-	{
-		// chekc if label idk
-	}
+	{		}
 	|	rvalue_postfix '[' rvalue ']'
+	{}
 
 lvalue:
 		lvalue_high_prec
-	|	MULT rvalue_prefix
+	|	rvalue_deref
 			{}
+
+rvalue_deref:
+		MULT rvalue_prefix
+		{}
 	;
 
 rvalue0:
 		lvalue_high_prec
+		{
+			// $$ = ToRvalPromise($1);
+		}
 	|	constant
-			{}
+		{}
 	|	lambda_declaration
-			{}
+			{} // gl bro
 	|	'(' rvalue ')'
-			{}
+		{	$$ = $2;	}
 	|	PICK scope
-			{}
+		{}	// Gl bro
 	;
 
 rvalue_postfix:
-		rvalue0
-	|	rvalue_postfix '(' rvalue_0_ ')'
+		rvalue_postfix '(' rvalue_0_ ')'
 	|	lvalue_high_prec INC
 	|	lvalue_high_prec DEC
 	|	lvalue_high_prec FLOAT_INC
 	|	lvalue_high_prec FLOAT_DEC
+	|	rvalue0
+		{	$$ = $1;	}
 	;
 
 rvalue_prefix:
-		SUB rvalue_prefix
-		 	{}
+		rvalue_deref
+	|	SUB rvalue_prefix
 	|	NOT rvalue_prefix
-			{}
 	|	TILDE rvalue_prefix
-			{}
 	|	FLOAT_SUB rvalue_prefix
-			{}
 	|	INT_TO_FLOAT rvalue_prefix
-			{}
 	|	FLOAT_TO_INT rvalue_prefix
-			{}
-	|	MULT rvalue_prefix
-
-
 	|	AND lvalue
-			{}
 	|	INC lvalue
 	|	DEC lvalue
 	|	FLOAT_INC lvalue
 	|	FLOAT_DEC lvalue
-
-	|	rvalue_postfix	
+	|	rvalue_postfix
+		{	$$ = $1;	}
 	;
 
 
@@ -418,6 +425,7 @@ rvalue3:
 	|	rvalue3 FLOAT_DIV rvalue_prefix
 			{}
 	|	rvalue_prefix
+		{	$$ = $1;	}
 	;
 
 rvalue4:
@@ -430,6 +438,7 @@ rvalue4:
 	|	rvalue4 FLOAT_ADD rvalue3
 			{}
 	|	rvalue3
+		{	$$ = $1;	}
 	;
 
 rvalue5:
@@ -438,6 +447,7 @@ rvalue5:
 	|	rvalue5 L_SHIFT rvalue4
 			{}
 	|	rvalue4
+		{	$$ = $1;	}
 	;
 
 rvalue_neq:
@@ -458,6 +468,7 @@ rvalue_neq:
 	|	rvalue_neq FLOAT_SUP_EQUAL rvalue5
 			{}
 	|	rvalue5
+		{	$$ = $1;	}
 	;
 
 rvalue6:
@@ -470,48 +481,56 @@ rvalue6:
 	|	rvalue6 FLOAT_NOT_EQUAL rvalue_neq
 			{}
 	|	rvalue_neq
+		{	$$ = $1;	}
 
 
 rvalue7:
 		rvalue7 AND rvalue6
 			{}
 	|	rvalue6
+		{	$$ = $1;	}
 	;
 
 rvalue8:
 		rvalue8 XOR rvalue7
 			{}
 	|	rvalue7
+		{	$$ = $1;	}
 	;
 
 rvalue9:
 		rvalue9 OR rvalue8
 			{}
 	|	rvalue8
+		{	$$ = $1;	}
 	;
 
 rvalue10:
 		rvalue10 LOGICAL_AND rvalue9
 			{}
 	|	rvalue9
+		{	$$ = $1;	}
 	;
 
 rvalue11:
 		rvalue11 LOGICAL_OR rvalue10
 			{}
 	|	rvalue10
+		{	$$ = $1;	}
 	;
 
 rvalue12:
 		rvalue11 '?' rvalue ':' rvalue12
-			{}
+		{}
 	|	rvalue11
+		{	$$ = $1;	}
 	;
 
 rvalue13:
 		lvalue assign_opp rvalue13
-			{}
+	{}
 	|	rvalue12
+		{	$$ = $1;	}
 	;
 
 
