@@ -129,7 +129,8 @@ struct Instruction {
 
 void	(WriteInstruction)(const struct Instruction *instr, const char *comment);
 
-#define WriteInstruction(...)           WRITE_INSTR(__VA_ARGS__, NULL, )
-#define WRITE_INSTR(instr, comment, ...) (WriteInstruction)((instr), (comment))
+#define WriteInstruction(...)				WRITE_INSTR(__VA_ARGS__, NULL, )
+#define WRITE_INSTR(instr, comment, ...)	(WriteInstruction)((instr), (comment))
+#define WriteNl() 							printf("\n")
 
 #endif

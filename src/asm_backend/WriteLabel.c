@@ -1,3 +1,4 @@
+#include "asm.h"
 #include "label.h"
 #include "write.h"
 #include "debug.h"
@@ -11,6 +12,7 @@ const char	*getLabelSuffixStr(t_label_id label, const char suffix[]) {
 		[LBL_STRING]	= "str",
 		[LBL_VECTOR]	= "vct",
 		[LBL_LABEL]		= "lbl",
+		[LBL_FCT]		= "fct",
 		[LBL_IF]		= "if",
 		[LBL_ELSE]		= "else",
 	};
@@ -30,16 +32,20 @@ const char	*getLabelStr(t_label_id label) {
 	return (getLabelSuffixStr(label, NULL));
 }
 
-void	writeLabelSuffix(t_label_id label, const char suffix[]) {
-	printf("%s", getLabelSuffixStr(label, suffix));
+void	WriteLabelSuffixNl(t_label_id label, const char suffix[]) {
+	printf("%s:\n", getLabelSuffixStr(label, suffix));
 }
 
-void	writeLabel(t_label_id label) {
-	if (label.type > LBL_TYPE_MAX) {
-		DEBUG("WriteLabel: label.type == %d", label.type);
-		return ;
-	}
-	writeLabelSuffix(label, NULL);
+void	WriteLabelNl(t_label_id label) {
+	printf("%s:\n", getLabelSuffixStr(label, NULL));
+}
+
+void	WriteLabelSuffix(t_label_id label, const char suffix[]) {
+	printf("%s:", getLabelSuffixStr(label, suffix));
+}
+
+void	WriteLabel(t_label_id label) {
+	printf("%s:", getLabelSuffixStr(label, NULL));
 }
 
 t_label_id	getNewLabel(enum label_type type) {

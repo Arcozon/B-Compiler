@@ -54,4 +54,11 @@ void	_writeInstruction3(const char instr[], const char r1[], const char r2[], co
 # define getWriteInstruction(_0, _1, _2, _3, _FCT, ...) _FCT
 # define writeInstruction(...)		(getWriteInstruction(__VA_ARGS__, _writeInstruction3, _dispatch2, _dispatch1, _writeInstruction0)(__VA_ARGS__))
 
+
+void	WriteSectionText(void);
+void	WriteSectionData(void);
+void	WriteSectionRoData(void);
+void	WriteSectionBss(void);
+void	WriteComment(const char comment[]);
+
 #endif

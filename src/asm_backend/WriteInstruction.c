@@ -254,3 +254,23 @@ void	_writeInstruction3(const char instr[], const char r1[], const char r2[], co
 	writeText("\t%s %s, %s, %s\n", instr, r1, r2, r3);
 }
 
+void	WriteSectionText(void) {
+	_annonceSection(SCT_TEXT);
+}
+
+void	WriteSectionData(void) {
+	_annonceSection(SCT_DATA);
+}
+
+void	WriteSectionRoData(void) {
+	_annonceSection(SCT_RODATA);
+}
+
+void	WriteSectionBss(void) {
+	_annonceSection(SCT_BSS);
+}
+
+void	WriteComment(const char comment[]) {
+	if (!comment)	return;
+	printf("\t# %s\n", comment);
+}

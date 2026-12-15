@@ -5,9 +5,9 @@ YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
 S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c
-S_ASM	=  WriteInstruction.c
+S_ASM	=  WriteInstruction.c  WriteLabel.c
 
-S_UTILS	=  lex_constant.c  write_word4.c  stack.c  label.c  word4.c  fct_scope.c
+S_UTILS	=  lex_constant.c  write_word4.c  stack.c  word4.c  fct_scope.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\

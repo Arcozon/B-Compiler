@@ -206,13 +206,7 @@ function_definition:
 	}
 		statement
 	{
-		const t_fct_scope *a = FCT_GET_TOP(parsData.fct_scopes);
-		fctScope_debug(a);
-		writeInstruction("ret");
-		// t_function_frame	old_fct_frame = *(t_function_frame *)stack_top(&parsData.f_frames);	stack_pop(&parsData.f_frames);
-		// TODO: restore stack frame
-		// (void)old_fct_frame;
-
+		decl_function_end();
 	}
 	;
 
@@ -225,7 +219,9 @@ function_definition:
 
 lambda_declaration:
 		LAMBDA '(' name_0_ ')'
+		{}	//Decl_fonction(NULL, &$3)
 		scope
+		{}// Free stack
 	;
 
 /*	███████╗ ██████╗ ██████╗ ██████╗ ███████╗
