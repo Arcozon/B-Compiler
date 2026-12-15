@@ -30,9 +30,9 @@ struct rValue {
 	}	val;
 };
 
-#define Word4ToRval(w4)		(rValue){.type = RVAL_WORD4, .val.word4 = w4}
-#define LvalToRval(lValue)	(rValue){.type = RVAL_LVALUE, .val.lVal = lValue}
-#define RegToRval(register)	(rValue){.type = RVAL_REG, .val.reg = register}
+#define Word4ToRval(w4)		((rValue){.type = RVAL_WORD4, .val.word4 = w4})
+#define LvalToRval(lValue)	((rValue){.type = RVAL_LVALUE, .val.lVal = lValue})
+#define RegToRval(register)	((rValue){.type = RVAL_REG, .val.reg = register})
 // #define ToRval(rVal)		(rValue)(_Generic((rVal),		
 // 			rValue:			(rVal),				
 // 			enum Register:	(RegToRval(rVal)),	

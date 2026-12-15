@@ -13,6 +13,9 @@
 	t_auto_declarations_data	autoDecData;
 	t_one_auto_declaration_data		oneAutoDec;
 	
+
+	BinaryRvalFct	binaryFct;
+	UnaryRvalFct	unaryFct;
 	rValuePromise	rValPromise;
 	// rValue	rVal;
 	lValue	lVal;
@@ -78,6 +81,12 @@
 %type <rValPromise> rvalue rvalue0 rvalue10 rvalue11 rvalue12 rvalue13 rvalue3 rvalue4 rvalue5 rvalue6 rvalue7 rvalue8 rvalue9 rvalue_neq rvalue_prefix rvalue_postfix
 
 %type <lVal> lvalue rvalue_deref lvalue_high_prec
+
+%type <unaryFct> _prefix_unary _postfix_unary
+
+%type <binaryFct> _binary_rval3 _binary_rval4 _binary_rval5 _binary_rval_neq _binary_rval6 assign_opp
+
+
 
 // %type <something> assign_opp
 
@@ -384,101 +393,149 @@ rvalue0:
 		{}	// Gl bro
 	;
 
+_postfix_unary:
+		INC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	DEC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_INC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_DEC
+	{	$$ = (UnaryRvalFct)NULL;	}
+;
+
 rvalue_postfix:
 		rvalue_postfix '(' rvalue_0_ ')'
-	|	lvalue_high_prec INC
-	|	lvalue_high_prec DEC
-	|	lvalue_high_prec FLOAT_INC
-	|	lvalue_high_prec FLOAT_DEC
+		{}	// Fct call // How ll you habdle those things ?
+	|	lvalue_high_prec _postfix_unary
+		{} // stuff idk
 	|	rvalue0
 		{	$$ = $1;	}
 	;
 
+_prefix_unary:
+		SUB
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	NOT
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	TILDE
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_SUB
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	INT_TO_FLOAT
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_TO_INT
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	AND
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	INC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	DEC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_INC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	|	FLOAT_DEC
+	{	$$ = (UnaryRvalFct)NULL;	}
+	;
+
 rvalue_prefix:
 		rvalue_deref
-	|	SUB rvalue_prefix
-	|	NOT rvalue_prefix
-	|	TILDE rvalue_prefix
-	|	FLOAT_SUB rvalue_prefix
-	|	INT_TO_FLOAT rvalue_prefix
-	|	FLOAT_TO_INT rvalue_prefix
-	|	AND lvalue
-	|	INC lvalue
-	|	DEC lvalue
-	|	FLOAT_INC lvalue
-	|	FLOAT_DEC lvalue
+		{	$$ = ToRvalPromise($1); }
+	|	_prefix_unary rvalue_prefix
+		{	$$ = ToRvalPromise($1, $2); }
 	|	rvalue_postfix
 		{	$$ = $1;	}
 	;
 
-
+_binary_rval3:
+		MULT
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	DIV
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	MODULO
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_MULT
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_DIV
+	{	$$ = (BinaryRvalFct)NULL;	}
+;
 
 rvalue3:
-		rvalue3 MULT rvalue_prefix
-			{}
-	|	rvalue3 DIV rvalue_prefix
-			{}
-	|	rvalue3 MODULO rvalue_prefix
-			{}
-	|	rvalue3 FLOAT_MULT rvalue_prefix
-			{}
-	|	rvalue3 FLOAT_DIV rvalue_prefix
+		rvalue3 _binary_rval3 rvalue_prefix
 			{}
 	|	rvalue_prefix
 		{	$$ = $1;	}
 	;
 
+_binary_rval4:
+		ADD
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	SUB
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_SUB
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_ADD
+	{	$$ = (BinaryRvalFct)NULL;	}
+	;
 rvalue4:
-		rvalue4 ADD rvalue3
-			{}
-	|	rvalue4 SUB rvalue3
-			{}
-	|	rvalue4 FLOAT_SUB rvalue3
-			{}
-	|	rvalue4 FLOAT_ADD rvalue3
-			{}
+		rvalue4 _binary_rval4 rvalue3
+		{}
 	|	rvalue3
 		{	$$ = $1;	}
 	;
 
+_binary_rval5:
+		R_SHIFT
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	L_SHIFT
+	{	$$ = (BinaryRvalFct)NULL;	}
+	;
+
 rvalue5:
-		rvalue5 R_SHIFT rvalue4
-			{}
-	|	rvalue5 L_SHIFT rvalue4
-			{}
+		rvalue5 _binary_rval5 rvalue4
+		{}
 	|	rvalue4
 		{	$$ = $1;	}
 	;
 
+_binary_rval_neq:
+		INF
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_INF
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	INF_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_INF_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	SUP
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_SUP
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	SUP_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_SUP_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+;
 rvalue_neq:
-		rvalue_neq INF rvalue5
-			{}
-	|	rvalue_neq FLOAT_INF rvalue5
-			{}
-	|	rvalue_neq INF_EQUAL rvalue5
-			{}
-	|	rvalue_neq FLOAT_INF_EQUAL rvalue5
-			{}
-	|	rvalue_neq SUP rvalue5
-			{}
-	|	rvalue_neq FLOAT_SUP rvalue5
-			{}
-	|	rvalue_neq SUP_EQUAL rvalue5
-			{}
-	|	rvalue_neq FLOAT_SUP_EQUAL rvalue5
-			{}
+		rvalue_neq _binary_rval_neq rvalue5
+		{}
 	|	rvalue5
 		{	$$ = $1;	}
 	;
 
+_binary_rval6:
+		EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	NOT_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	|	FLOAT_NOT_EQUAL
+	{	$$ = (BinaryRvalFct)NULL;	}
+	;
+
 rvalue6:
-		rvalue6 EQUAL rvalue_neq
-			{}
-	|	rvalue6 FLOAT_EQUAL rvalue_neq
-			{}
-	|	rvalue6 NOT_EQUAL rvalue_neq
-			{}
-	|	rvalue6 FLOAT_NOT_EQUAL rvalue_neq
+		rvalue6 _binary_rval6 rvalue_neq
 			{}
 	|	rvalue_neq
 		{	$$ = $1;	}
@@ -543,59 +600,59 @@ rvalue13:
 
 assign_opp:
 		ASSIGN
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_L_SHIFT
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_R_SHIFT
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_MULT
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_DIV
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_MODULO
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_ADD
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_SUB
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_OR
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_AND
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_XOR
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_NOT_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_INF
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_INF_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_SUP
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	ASSIGN_SUP_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_MULT
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_DIV
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_ADD
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_SUB
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_NOT_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_INF
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_INF_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_SUP
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	|	FLOAT_ASSIGN_SUP_EQUAL
-			{}
+	{	$$ = (BinaryRvalFct)NULL;	}
 	;
 
 %%

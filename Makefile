@@ -29,7 +29,7 @@ D_INC	 =  inc/ inc/asm
 
 RM = rm -rf
 
-YACC	=  bison -d -Wother -Wconflicts-rr -Wconflicts-sr -Wcounterexamples 
+YACC	=  bison -d -Wother -Wconflicts-rr -Wconflicts-sr -Wcounterexamples -Werror
 # YACC	=  bison -d
 LEX	=  flex
 

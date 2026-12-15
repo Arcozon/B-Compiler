@@ -160,11 +160,14 @@ union YYSTYPE
 	t_auto_declarations_data	autoDecData;
 	t_one_auto_declaration_data		oneAutoDec;
 	
+
+	BinaryRvalFct	binaryFct;
+	UnaryRvalFct	unaryFct;
 	rValuePromise	rValPromise;
 	// rValue	rVal;
 	lValue	lVal;
 
-#line 168 "src_yl/.B_parser.h"
+#line 171 "src_yl/.B_parser.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
