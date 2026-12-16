@@ -4,14 +4,16 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_DECL	=  label.c  function.c  lvalue.c  auto_extern.c rvalue.c
-S_ASM	=  WriteInstruction.c  WriteLabel.c
+S_ASM		=  WriteInstruction.c  WriteLabel.c
+S_DECL		=  label.c  function.c  lvalue.c  auto_extern.c
+S_RVALUE	=  rvalue.c  unary.c  binary.c
 
 S_UTILS	=  lex_constant.c  write_word4.c  stack.c  word4.c  fct_scope.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
 			$(addprefix asm_backend/, $(S_ASM))\
+			$(addprefix rvalue/, $(S_RVALUE))\
 			$(addprefix utils/, $(S_UTILS))
 D_SRC	=  src/
 

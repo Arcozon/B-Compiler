@@ -86,11 +86,6 @@
 
 %type <binaryFct> _binary_rval3 _binary_rval4 _binary_rval5 _binary_rval_neq _binary_rval6 assign_opp
 
-
-
-// %type <something> assign_opp
-
-
 %%
 
 

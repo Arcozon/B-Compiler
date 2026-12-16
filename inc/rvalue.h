@@ -15,6 +15,7 @@ enum rValueType {
 	RVAL_REG,
 	RVAL_WORD4,
 	RVAL_LVALUE,
+	RVAL_CMP_FLAG,
 	RVAL_RVAL,
 	RVAL_BINARY_OPP,
 	RVAL_UNARY_OPP,
@@ -22,7 +23,7 @@ enum rValueType {
 };
 
 struct rValue {
-	enum rValueType	type;	// RVAL_REG | RVAL_WORD4 | RVAL_LVALUE
+	enum rValueType	type;	// RVAL_REG | RVAL_WORD4 | RVAL_LVALUE | RVAL_CMP_FLAG
 	union {
 		t_word4		word4;
 		lValue		lVal;

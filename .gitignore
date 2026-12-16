@@ -6,6 +6,6 @@ asm_test.o
 test
 ressources/
 .build/
-src/.B_lexer.c
-src/.B_parser.c
-src/.B_parser.h
+src_yl/.B_lexer.c
+src_yl/.B_parser.c
+src_yl/.B_parser.h
