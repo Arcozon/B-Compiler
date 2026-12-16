@@ -25,17 +25,20 @@ enum Mnemonic : uint32_t {
 	ASM_OR,
 	ASM_XOR,
 	ASM_SHL,
-	ASM_SHR,
-
+	ASM_SHR,	// SARX/SHLX/SHRX | Shift Without Affecting Flags
+	
 	ASM_CMP,
 	ASM_TEST,
-
+	
 	ASM_SETE,	// ==
 	ASM_SETNE,	// !=
 	ASM_SETL,	// <
 	ASM_SETLE,	// <=
 	ASM_SETG,	// >
-	ASM_SETGE,	// >=
+	ASM_SETGE,	// >= Shift Without Affecting Flags
+	
+	// SAHF | 	Store AH Into Flags
+	// LAHF	|	Load Status Flags Into AH Register
 
 	ASM_JMP,
 	ASM_JE,

@@ -4,7 +4,7 @@ NAME = B
 YACC_Y	 =  B_parser.y
 LEX_L	 =  B_lexer.l
 
-S_ASM		=  WriteInstruction.c  WriteLabel.c
+S_ASM		=  WriteInstruction.c  WriteLabel.c  ReserveRegister.c
 S_DECL		=  label.c  function.c  lvalue.c  auto_extern.c
 S_RVALUE	=  rvalue.c  unary.c  binary.c
 

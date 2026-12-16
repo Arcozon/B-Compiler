@@ -5,19 +5,23 @@
 
 enum Register : uint8_t {
 	REGISTER_NONE,
-	EAX,
-	AL,
+	EAX, AL,
 	EBX, 
-	ECX, 
-	CL, 
+	ECX, CL, 
 	EDX, 
 	ESI, 
 	EDI, 
+	ST0,
+	ST1,
+	ST2,
+	ST3,
+	EFLAGS,
 	ESP,
 	EBP,
-	// Floats
 	REGISTER_MAX
 };
+
+
 typedef enum Register	Register;
 
 #endif
