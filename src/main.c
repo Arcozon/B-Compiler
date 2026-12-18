@@ -3,11 +3,14 @@
 #include ".B_parser.h"
 
 void	test(void) {
-	Register reg;
-	ReserveRegister(&reg, AL);
+	Register reg1, reg2, reg3;
+	ReserveRegister(&reg1, AL);
+	ReserveRegister(&reg2, AL);
+	ReserveRegister(&reg3, AL);
 
 	RegisterHandlerDump();
-	MoveRegToReg(EDX, EFLAGS);
+	// MoveRegToReg(EDX, EFLAGS);
+	// MoveRegToReg(EFLAGS, EBX);
 	exit(0);
 }
 

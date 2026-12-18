@@ -183,7 +183,6 @@ program:
 
 definition:
 		global_var_definition ';'
-		// TODO
 	|	function_definition
 	;
 

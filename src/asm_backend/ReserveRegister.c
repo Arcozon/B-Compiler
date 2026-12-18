@@ -54,7 +54,8 @@ static void _stealRegister(RegisterUser newUser, Register reg) {
 		else							userDest = _findRelocateReg(_RegisterHandler.registerUsers);
 	
 		const Register	regDest = _RUItoReg[userDest];
-		MoveRegToReg(*oldUser, regDest);
+		_RegisterHandler.registerUsers[userDest] = oldUser;
+		MoveRegToReg(regDest, *oldUser);
 		*oldUser = regDest;
 	}
 	_RegisterHandler.registerUsers[RUI] = newUser;

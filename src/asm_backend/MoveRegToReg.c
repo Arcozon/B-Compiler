@@ -70,14 +70,16 @@ void MoveRegToReg(Register dst, Register src) {
 	// DEBUG("\n%u %u\n", dst, src);
 	if (dst == src || dst == REGISTER_NONE || src == REGISTER_NONE)
 		return ;
+
 	if (_isRegEFlags(dst))			_fromEflags(src);
 	else if (_isRegEFlags(src))		_toEflags(dst);
 
 	else if (_isRegFloat32(dst) || _isRegFloat32(src))
 	{
-		if (!_isRegFloat32(dst)) 		_fromFloat(dst, src);
-		else if (!_isRegFloat32(src))	_toFloat(dst, src);
-		else 							_fromFloatToFloat(dst, src);	
+		if (!_isRegFloat32(dst)) 		_fromFloat(dst, src);			// TODO
+		else if (!_isRegFloat32(src))	_toFloat(dst, src);				// TODO
+		else 							_fromFloatToFloat(dst, src);	// TODO
 	}
+
 	else	_r32ToR32(dst, src);
 }
