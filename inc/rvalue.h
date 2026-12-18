@@ -25,6 +25,7 @@ struct rValue {
 		t_word4		word4;
 		lValue		lVal;
 		Register	reg;
+		// TODO: comparaison opperator ?
 	}	val;
 };
 
@@ -78,5 +79,7 @@ struct rValuePromise {
 		)
 
 rValue	RvalPromise_Eval(const rValuePromise *promise);
+
+lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset);
 
 #endif

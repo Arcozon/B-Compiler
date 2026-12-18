@@ -48,6 +48,7 @@ static void _stealRegister(RegisterUser newUser, Register reg) {
 	RegisterUser	oldUser = _RegisterHandler.registerUsers[RUI];
 
 	if (oldUser != NULL) {
+		_RegisterHandler.registerUsers[RUI] = NULL;
 		enum RegUserIndex	userDest = RUI_MAX;
 	
 		if (_isRegFloat32(*oldUser))	userDest = _findRelocateRegF32(_RegisterHandler.registerUsers);
@@ -75,6 +76,10 @@ static Register	_ReserveAnyR32(void) {
 }
 
 Register	_ReserveRegister(RegisterUser user, uint32_t nReq, const Register require[nReq]) {
+	if (*user != REGISTER_NONE)	{
+		DEBUG("Warning: _ReserveRegisterFlags *user != REGISTER_NONE")
+		return (*user);
+	}
 	Register	reg = REGISTER_NONE;
 	if (!nReq)
 		reg = _ReserveAnyR32();
@@ -102,6 +107,10 @@ static Register	_ReserveAnyF32(void) {
 }
 
 Register	_ReserveRegisterFloat(RegisterUser user, uint32_t nReq, const Register require[nReq]) {
+	if (*user != REGISTER_NONE)	{
+		DEBUG("Warning: _ReserveRegisterFloat *user != REGISTER_NONE")
+		return (*user);
+	}
 	Register reg = REGISTER_NONE;
 	if (!nReq) {
 		reg = _ReserveAnyF32();
@@ -119,6 +128,10 @@ Register	_ReserveRegisterFloat(RegisterUser user, uint32_t nReq, const Register 
 }
 
 Register	_ReserveRegisterFlags(RegisterUser user) {
+	if (*user != REGISTER_NONE)	{
+		DEBUG("Warning: _ReserveRegisterFlags *user != REGISTER_NONE")
+		return (*user);
+	}
 	_stealRegister(user, EFLAGS);
 	return (REGISTER_NONE);	// TMP
 }

@@ -6,7 +6,8 @@ LEX_L	 =  B_lexer.l
 
 S_ASM		=  WriteInstruction.c  WriteLabel.c  ReserveRegister.c  MoveRegToReg.c
 S_DECL		=  label.c  function.c  lvalue.c  auto_extern.c
-S_RVALUE	=  rvalue.c  unary.c  binary.c
+
+S_RVALUE	=  rvalue.c  unary.c  binary.c  lvalue.c  RvalPromise_Eval.c
 
 S_UTILS	=  lex_constant.c  write_word4.c  stack.c  word4.c  fct_scope.c
 

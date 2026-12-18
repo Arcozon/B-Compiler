@@ -1,4 +1,5 @@
 #include "rvalue.h"
+#include "debug.h"
 
 rValue	RvalPromise_Eval(const rValuePromise *promise) {
 	switch (promise->type) {
@@ -11,6 +12,7 @@ rValue	RvalPromise_Eval(const rValuePromise *promise) {
 			case (RVAL_PROM_BINARY_OPP): {
 				return (promise->fct.binary(&promise->lhs, &promise->rhs));
 			} break;
+			default:
 	}
 	DEBUG("ERROR: RvalPromise_Eval: unknown type %u", promise->type);
 	return ((rValue){});

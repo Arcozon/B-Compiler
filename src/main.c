@@ -3,21 +3,18 @@
 #include ".B_parser.h"
 
 void	test(void) {
-	Register reg1, reg2, reg3;
-	ReserveRegister(&reg1, AL);
-	ReserveRegister(&reg2, AL);
-	ReserveRegister(&reg3, AL);
+	Register reg1;
+	ReserveRegister(&reg1, EAX);
+	// FreeRegister(&reg1);
 
 	RegisterHandlerDump();
-	// MoveRegToReg(EDX, EFLAGS);
-	// MoveRegToReg(EFLAGS, EBX);
 	exit(0);
 }
 
 t_data	parsData = {stack_init(t_fct_scope), 0};
 
 int	B_main(void) {
-	test();
+	// test();
 	printf(".intel_syntax noprefix\n\n");	// Intel syntax
 	yyparse();
 	return (0);

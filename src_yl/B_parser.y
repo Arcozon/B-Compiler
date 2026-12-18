@@ -359,7 +359,7 @@ lvalue_high_prec:
 		name
 	{		}
 	|	rvalue_postfix '[' rvalue ']'
-	{}
+	{	$$ = rValue_deref(&$1, &$3);	}
 
 lvalue:
 		lvalue_high_prec
@@ -368,7 +368,9 @@ lvalue:
 
 rvalue_deref:
 		MULT rvalue_prefix
-		{}
+		{
+			$$ = rValue_deref(&$2, &ToRvalPromise(init_Word4_i32(0)));
+		}
 	;
 
 rvalue0:

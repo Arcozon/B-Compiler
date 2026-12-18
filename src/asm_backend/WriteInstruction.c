@@ -177,7 +177,7 @@ static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize)
 		else
 			printf("[%s + %#x]", labelName, (uint32_t)-mem->label.disp);
 	} else {
-		if (mem->base != REGISTER_NONE)
+		if (mem->index != REGISTER_NONE)
 			printf("[%#x + 4 * %s]", mem->label.disp, REGISTER_NAMES[mem->index]);
 		else
 			printf("[%#x]", mem->label.disp);
@@ -319,3 +319,5 @@ void	WriteComment(const char comment[]) {
 	if (!comment)	return;
 	printf("\t# %s\n", comment);
 }
+
+
