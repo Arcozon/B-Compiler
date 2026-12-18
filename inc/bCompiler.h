@@ -6,7 +6,7 @@
 /*   By: gaeudes <gaeudes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 12:15:32 by gaeudes           #+#    #+#             */
-/*   Updated: 2026/12/18 14:44:15 by gaeudes          ###   ########.fr       */
+/*   Updated: 2026/12/18 15:15:23 by gaeudes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,5 +51,7 @@ void	yyerror(const char s[]);
 int		yylex(void);
 
 int	B_main(void);
+
+void	test(void);
 
 #endif

@@ -12,6 +12,9 @@ enum Mnemonic : uint32_t {
 	ASM_PUSH,
 	ASM_POP,
 
+	ASM_SAHF,	// Store AH Into Flags
+	ASM_LAHF,	// Load Status Flags Into AH Register
+
 	ASM_ADD,
 	ASM_SUB,
 	ASM_IMUL,
@@ -37,8 +40,7 @@ enum Mnemonic : uint32_t {
 	ASM_SETG,	// >
 	ASM_SETGE,	// >= Shift Without Affecting Flags
 	
-	// SAHF | 	Store AH Into Flags
-	// LAHF	|	Load Status Flags Into AH Register
+	
 
 	ASM_JMP,
 	ASM_JE,
@@ -50,11 +52,13 @@ enum Mnemonic : uint32_t {
 	ASM_CALL,
 	ASM_RET,
 
+	// FXCH — Exchange Register Contents
 	// ASM_FIST		m32int #= ?
 	// ASM_FILD,	// Int to Float
 	// ASM_FISTP,	// Float to Int (round), for C style -> fnstcw | fldcw
 	// ASM_FLD,		// Loat to ST0
 	// ASM_FSTP,
+	// FCHS // change sign
 	// ASM_MUL,
 	// // ASM_MULP, // also pop
 	// // ASM_FNSTSW,

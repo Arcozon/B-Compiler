@@ -26,6 +26,9 @@ void	FreeRegister(RegisterUser user);
 void	SaveRegisterHandler(RegisterHandler *save);
 void	ResotreRegisterHandler(const RegisterHandler *restore);
 
-void	MoveRegToReg(Register src, Register dst);
+// Assumes you are allowed to use dst
+void MoveRegToReg(Register dst, Register src);
+
+void	RegisterHandlerDump(void);
 
 #endif

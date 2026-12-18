@@ -22,6 +22,9 @@ static const char *const MNEMONIC_NAMES[] = {
 	[ASM_PUSH]  = "push",
 	[ASM_POP]   = "pop",
 
+	[ASM_SAHF]  = "sahf",
+	[ASM_LAHF]   = "lahf",
+
 	[ASM_ADD]   = "add",
 	[ASM_SUB]   = "sub",
 	[ASM_IMUL]  = "imul",
@@ -64,6 +67,9 @@ static const uint8_t MNEMONIC_ARGC[] = {
 	[ASM_LEA]   = 2,
 	[ASM_PUSH]  = 1,
 	[ASM_POP]   = 1,
+
+	[ASM_SAHF]  = 0,
+	[ASM_LAHF]   = 0,
 
 	[ASM_ADD]   = 2,
 	[ASM_SUB]   = 2,
