@@ -17,12 +17,12 @@ static enum RegUserIndex _findRelocateReg(const RegisterUser registerUsers[]) {
 		if (registerUsers[testing] == NULL)
 			return (testing) ;
 	}
-	for (uint32_t i = 0; i < N_FLOAT_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantFloatReg[i];
-		if (registerUsers[testing] == NULL)
-			return (testing) ;
-	}
-	DEBUG("FATAL: _findRelocateRegF32: Could not find a relocatation Regular register");
+	// for (uint32_t i = 0; i < N_FLOAT_REG; ++i) {
+	// 	const enum RegUserIndex	testing = _leastImportantFloatReg[i];
+	// 	if (registerUsers[testing] == NULL)
+	// 		return (testing) ;
+	// }
+	DEBUG("FATAL: _findRelocateReg: Could not find a relocatation Regular register");
 	return (RUI_MAX);
 }
 

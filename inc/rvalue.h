@@ -1,7 +1,7 @@
 #ifndef RVALUE_H
 # define RVALUE_H
 
-#include "asm.h"
+#include "Mnemonic.h"
 #include "word4.h"
 
 typedef struct MemoryOperand	Memory;

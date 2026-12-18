@@ -4,7 +4,7 @@
 #include "types.h"
 #include "stack.h"
 #include "label.h"
-#include "asm.h"
+#include "Mnemonic.h"
 
 enum var_type: uint32_t {
 	V_PARAM,

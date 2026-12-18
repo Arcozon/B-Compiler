@@ -2,8 +2,8 @@
 # define WRITE_ASM_H
 
 #include "Register.h"
+#include "Operand.h"
 #include "word4.h"
-#include "operand.h"
 
 enum Mnemonic : uint32_t {
 	ASM_MOV,
@@ -50,7 +50,7 @@ enum Mnemonic : uint32_t {
 	ASM_CALL,
 	ASM_RET,
 
-
+	// ASM_FIST		m32int #= ?
 	// ASM_FILD,	// Int to Float
 	// ASM_FISTP,	// Float to Int (round), for C style -> fnstcw | fldcw
 	// ASM_FLD,		// Loat to ST0

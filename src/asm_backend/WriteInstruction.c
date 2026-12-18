@@ -1,6 +1,6 @@
 #include <stdbool.h>
-#include "asm.h"
-#include "write.h"
+#include "Mnemonic.h"
+#include "WriteInstruction.h"
 
 static const char *const REGISTER_NAMES[] = {
 	[EAX] = "eax",

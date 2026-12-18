@@ -1,5 +1,5 @@
 #include "word4.h"
-#include "write.h"
+#include "WriteInstruction.h"
 #include "ctype.h"
 #include "debug.h"
 #include "math.h"

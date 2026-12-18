@@ -1,6 +1,6 @@
 #include "bCompiler.h"
 #include "fct_scope.h"
-#include "asm.h"
+#include "Mnemonic.h"
 
 __always_inline
 static void	_decl_function_name(const char *fct_name) {

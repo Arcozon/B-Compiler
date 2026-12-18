@@ -1,6 +1,6 @@
-#include "asm.h"
+#include "Mnemonic.h"
 #include "label.h"
-#include "write.h"
+#include "WriteInstruction.h"
 #include "debug.h"
 
 # define BUFF_SIZE	(64u)

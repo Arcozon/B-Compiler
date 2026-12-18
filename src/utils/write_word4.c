@@ -1,4 +1,4 @@
-#include "write.h"
+#include "WriteInstruction.h"
 #include "types.h"
 #include "stack.h"
 #include "word4.h"
