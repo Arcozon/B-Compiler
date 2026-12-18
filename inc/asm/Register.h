@@ -2,6 +2,7 @@
 # define REGISTER_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 enum Register : uint8_t {
 	REGISTER_NONE,
@@ -20,8 +21,8 @@ enum Register : uint8_t {
 	EBP,
 	REGISTER_MAX
 };
-
-
 typedef enum Register	Register;
+
+void MoveRegToReg(Register src, Register dst);
 
 #endif

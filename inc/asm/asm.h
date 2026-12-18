@@ -1,7 +1,7 @@
 #ifndef WRITE_ASM_H
 # define WRITE_ASM_H
 
-#include "register.h"
+#include "Register.h"
 #include "word4.h"
 #include "operand.h"
 

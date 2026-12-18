@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 #include "word4.h"
-#include "register.h"
+#include "Register.h"
 #include "label.h"
 
 struct LabelOperand {
