@@ -52,6 +52,9 @@ enum Mnemonic : uint32_t {
 	ASM_CALL,
 	ASM_RET,
 
+	// FCOMI -- Compare ST(0) with ST(i) and set status flags accordingly.
+	// FCOMIP == Compare ST(0) with ST(i) and set status flags accordingly -- POP
+
 	// FXCH — Exchange Register Contents
 	// ASM_FIST		m32int #= ?
 	// ASM_FILD,	// Int to Float

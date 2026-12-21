@@ -2,6 +2,7 @@
 # define RVALUE_H
 
 #include "Mnemonic.h"
+#include "Comparaison.h"
 #include "word4.h"
 
 typedef struct MemoryOperand	Memory;
@@ -25,17 +26,19 @@ struct rValue {
 		t_word4		word4;
 		lValue		lVal;
 		Register	reg;
-		// TODO: comparaison opperator ?
+		ComparaisonType	cmpType;
 	}	val;
 };
 
 #define Word4ToRval(w4)		((rValue){.type = RVAL_WORD4, .val.word4 = w4})
-#define LvalToRval(lValue)	((rValue){.type = RVAL_LVALUE, .val.lVal = lValue})
 #define RegToRval(register)	((rValue){.type = RVAL_REG, .val.reg = register})
+#define LvalToRval(lValue)	((rValue){.type = RVAL_LVALUE, .val.lVal = lValue})
+#define CmpToRval(_cmpType)	((rValue){.type = RVAL_CMP_FLAG, .val.cmpType = _cmpType})
 
-#define _RV_AS_REG(x)	_Generic((x), Register: (x), default: REGISTER_NONE)
 #define _RV_AS_W4(x)	_Generic((x), t_word4: (x), default: (t_word4){})
+#define _RV_AS_REG(x)	_Generic((x), Register: (x), default: REGISTER_NONE)
 #define _RV_AS_LV(x)	_Generic((x), lValue: (x), default: (lValue){})
+#define _RV_AS_CMP(x)	_Generic((x), ComparaisonType: (x), default: CMP_NONE_TYPE)
 
 
 #define ToRval(x)	_Generic((x),\
@@ -43,6 +46,7 @@ struct rValue {
 					Register:	RegToRval(_RV_AS_REG(x)),\
 					t_word4:	Word4ToRval(_RV_AS_W4(x)),\
 					lValue:		LvalToRval(_RV_AS_LV(x)),\
+					ComparaisonType:	CmpToRval(_RV_AS_CMP(x)),\
 					default:	RegToRval(REGISTER_NONE))
 
 enum rValuePromiseType {
@@ -79,6 +83,8 @@ struct rValuePromise {
 		)
 
 rValue	RvalPromise_Eval(const rValuePromise *promise);
+
+void	DecayCmpFlagToReg(rValue *rVal);
 
 lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset);
 

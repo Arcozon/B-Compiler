@@ -17,3 +17,4 @@ rValue	RvalPromise_Eval(const rValuePromise *promise) {
 	DEBUG("ERROR: RvalPromise_Eval: unknown type %u", promise->type);
 	return ((rValue){});
 }
+
