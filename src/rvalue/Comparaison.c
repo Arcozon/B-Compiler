@@ -22,7 +22,7 @@ void	DecayCmpFlagToReg(rValue *rVal) {
 	if (rVal->type != RVAL_CMP_FLAG)	return;
 
 	rVal->type = RVAL_REG;
-	ReserveRegister(&rVal->val.reg);
+	ReserveRegisterRegular(&rVal->val.reg);
 }
 
 Mnemonic	Comp_getJmpCC(const ComparaisonType cmp) {

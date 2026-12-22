@@ -2,18 +2,38 @@
 #include "Mnemonic.h"
 #include "WriteInstruction.h"
 
-static const char *const REGISTER_NAMES[] = {
-	[EAX] = "eax",
-	[AL]  = "al",
-	[EBX] = "ebx",
-	[ECX] = "ecx",
-	[CL]  = "cl",
-	[EDX] = "edx",
-	[ESI] = "esi",
-	[EDI] = "edi",
-	[ESP] = "esp",
-	[EBP] = "ebp",
-};
+__always_inline __attribute_pure__
+static const char	*_getRegisterName(const Register reg) {
+	static const char *const	_floatReg[8] = {
+		[0] = "st0", [1] = "st1", [2] = "st2", [3] = "st3", 
+		[4] = "st4", [5] = "st5", [6] = "st6", [7] = "st7", 
+	};
+	static const char *const	_regularReg[] = {
+		[AH] = "ah", [AL] = "al", [AX] = "ax", [EAX] = "eax",
+		[CH] = "ch", [CL] = "cl", [CX] = "cx", [ECX] = "ecx",
+		[DH] = "dh", [DL] = "dl", [DX] = "dx", [EDX] = "edx",
+		[BH] = "bh", [BL] = "bl", [BX] = "bx", [EBX] = "ebx",
+
+		[_REGISTER(ID_SP, REG_SIZE_8H)] = "[ERROR SPH]", [_REGISTER(ID_SP, REG_SIZE_8L)] = "[ERROR SPL]",
+		[SP] = "sp", [ESP] = "esp",
+
+		[_REGISTER(ID_BP, REG_SIZE_8H)] = "[ERROR BPH]", [_REGISTER(ID_BP, REG_SIZE_8L)] = "[ERROR BPL]",
+		[BP] = "bp", [EBP] = "ebp",
+
+		[_REGISTER(ID_SI, REG_SIZE_8H)] = "[ERROR SIH]", [_REGISTER(ID_SI, REG_SIZE_8L)] = "[ERROR SIL]",
+		[SI] = "si", [ESI] = "esi",
+
+		[_REGISTER(ID_DI, REG_SIZE_8H)] = "[ERROR DIH]", [_REGISTER(ID_DI, REG_SIZE_8L)] = "[ERROR DIL]",
+		[DI] = "di", [EDI] = "edi",
+	};
+
+	if (REG_SIZE_GET(reg) == REG_SIZE_FLAGS)	return ("[ ? EFLAGS ? ]");
+	if (REG_SIZE_GET(reg) == REG_SIZE_NONE)	return ("[ ? REGISTER_NONE ? ]");
+	if (REG_SIZE_GET(reg) == REG_SIZE_FLOAT)	return (_floatReg[REG_ID_GET(reg)]);
+	if (reg >= sizeof(_regularReg) / sizeof(*_regularReg))
+		return ("[ERROR REG]");
+	return (_regularReg[reg]);
+}
 
 static const char *const MNEMONIC_NAMES[] = {
 	[ASM_MOV]   = "mov",
@@ -160,13 +180,13 @@ static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize)
 	}
 	if (mem->base != REGISTER_NONE) {
 		if (mem->index != REGISTER_NONE) {
-			printf("[%s + 4 * %s]", REGISTER_NAMES[mem->base], REGISTER_NAMES[mem->index]);
+			printf("[%s + 4 * %s]", _getRegisterName(mem->base), _getRegisterName(mem->index));
 		} else if (mem->label.disp < 0) {
-			printf("[%s - %#x]", REGISTER_NAMES[mem->base], 4 * (uint32_t)-mem->label.disp);
+			printf("[%s - %#x]", _getRegisterName(mem->base), 4 * (uint32_t)-mem->label.disp);
 		} else if (mem->label.disp > 0) {
-			printf("[%s - %#x]", REGISTER_NAMES[mem->base], 4 * (uint32_t)mem->label.disp);
+			printf("[%s - %#x]", _getRegisterName(mem->base), 4 * (uint32_t)mem->label.disp);
 		} else {
-			printf("[%s]", REGISTER_NAMES[mem->base]);
+			printf("[%s]", _getRegisterName(mem->base));
 		}
 	} else if (mem->label.name || mem->label.labelId.type != LBL_TYPE_MAX) {  // [label + ...]
 		const char	*labelName = (mem->label.name != NULL) ? mem->label.name : getLabelStr(mem->label.labelId);
@@ -178,7 +198,7 @@ static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize)
 			printf("[%s + %#x]", labelName, (uint32_t)-mem->label.disp);
 	} else {
 		if (mem->index != REGISTER_NONE)
-			printf("[%#x + 4 * %s]", mem->label.disp, REGISTER_NAMES[mem->index]);
+			printf("[%#x + 4 * %s]", mem->label.disp, _getRegisterName(mem->index));
 		else
 			printf("[%#x]", mem->label.disp);
 	}
@@ -188,7 +208,7 @@ __always_inline
 static void	_WriteOperand(const struct Operand *opp, bool writeSize) {
 	switch (opp->type) {
 		case (REGISTER): {
-			printf("%s", REGISTER_NAMES[opp->val.reg]);
+			printf("%s", _getRegisterName(opp->val.reg));
 		}	break;
 		case (IMMEDIATE): {
 			printf("%#x", opp->val.imm);

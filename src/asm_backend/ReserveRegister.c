@@ -3,39 +3,32 @@
 #include "int_Register.h"
 #include "debug.h"
 
-static const enum RegUserIndex	_leastImportantRegularReg[] = { RUI_EBX, RUI_ECX, RUI_ESI, RUI_EDI, RUI_EDX, RUI_EAX, };
+
+# define RUI_MAX	((uint8_t)8u)
+static const uint8_t	_leastImportantRegularReg[] = { ID_B, ID_C, ID_SI, ID_DI, ID_D, ID_A, };
 #define N_REGULAR_REG (sizeof(_leastImportantRegularReg) / sizeof(_leastImportantRegularReg[0]))
-static const enum RegUserIndex	_leastImportantFloatReg[] = { RUI_ST1, RUI_ST2, RUI_ST3,RUI_ST4, RUI_ST5, RUI_ST6, RUI_ST7, RUI_ST0};
+static const uint8_t	_leastImportantFloatReg[] = { 1u, 2u, 3u,4u, 5u, 6u, 7u, 0u };
 #define N_FLOAT_REG (sizeof(_leastImportantFloatReg) / sizeof(_leastImportantFloatReg[0]))
 
 RegisterHandler	_RegisterHandler = {};
 
 __always_inline
-static enum RegUserIndex _findRelocateReg(const RegisterUser registerUsers[]) {
+static uint8_t	_findRelocateReg(const RegisterUser regularUsers[]) {
 	for (uint32_t i = 0; i < N_REGULAR_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantRegularReg[i];
-		if (registerUsers[testing] == NULL)
+		const uint8_t	testing = _leastImportantRegularReg[i];
+		if (regularUsers[testing] == NULL)
 			return (testing) ;
 	}
-	// for (uint32_t i = 0; i < N_FLOAT_REG; ++i) {
-	// 	const enum RegUserIndex	testing = _leastImportantFloatReg[i];
-	// 	if (registerUsers[testing] == NULL)
-	// 		return (testing) ;
-	// }
 	DEBUG("FATAL: _findRelocateReg: Could not find a relocatation Regular register");
 	return (RUI_MAX);
 }
 
 __always_inline
-static enum RegUserIndex _findRelocateRegF32(const RegisterUser registerUsers[]) {
+static uint8_t _findRelocateRegF32(const RegisterUser floatUsers[]) {
+	DEBUG("TODO: IMPLEMENT _relocateRegF32" );
 	for (uint32_t i = 0; i < N_FLOAT_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantFloatReg[i];
-		if (registerUsers[testing] == NULL)
-			return (testing) ;
-	}
-	for (uint32_t i = 0; i < N_REGULAR_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantRegularReg[i];
-		if (registerUsers[testing] == NULL)
+		const uint8_t	testing = _leastImportantFloatReg[i];
+		if (floatUsers[testing] == NULL)
 			return (testing) ;
 	}
 	DEBUG("FATAL: _relocateRegF32: Could not relocate float register");
@@ -43,39 +36,36 @@ static enum RegUserIndex _findRelocateRegF32(const RegisterUser registerUsers[])
 }
 
 __always_inline
-static void _stealRegister(RegisterUser newUser, Register reg) {
-	const enum RegUserIndex	RUI = _regToRUI[reg];
-	RegisterUser	oldUser = _RegisterHandler.registerUsers[RUI];
+static	void _stealRegisterRegular(RegisterUser newUser, Register reg) {
+	const uint8_t	RUI = REG_ID_GET(reg);
+	RegisterUser	oldUser = _RegisterHandler.regularUsers[RUI];
 
 	if (oldUser != NULL) {
-		_RegisterHandler.registerUsers[RUI] = NULL;
-		enum RegUserIndex	userDest = RUI_MAX;
+		const Register	oldReg = *oldUser;
+		_RegisterHandler.regularUsers[RUI] = NULL;
+		const uint8_t	userDest = _findRelocateReg(_RegisterHandler.regularUsers);
+		const Register	newReg = _REGISTER(userDest, REG_SIZE_GET(oldReg));
 	
-		if (_isRegFloat32(*oldUser))	userDest = _findRelocateRegF32(_RegisterHandler.registerUsers);
-		else							userDest = _findRelocateReg(_RegisterHandler.registerUsers);
-	
-		const Register	regDest = _RUItoReg[userDest];
-		_RegisterHandler.registerUsers[userDest] = oldUser;
-		MoveRegToReg(regDest, *oldUser);
-		*oldUser = regDest;
+		_RegisterHandler.regularUsers[userDest] = oldUser;
+		*oldUser = newReg;
+		MoveRegToReg(newReg, oldReg);
 	}
-	_RegisterHandler.registerUsers[RUI] = newUser;
+	_RegisterHandler.regularUsers[RUI] = newUser;
 	*newUser = reg;
 }
-
 
 __always_inline
 static Register	_ReserveAnyR32(void) {
 	for (uint32_t i = 0; i < N_REGULAR_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantRegularReg[i];
-		if (_RegisterHandler.registerUsers[testing] == NULL)
-			return (_RUItoReg[testing]);
+		const uint8_t	testing = _leastImportantRegularReg[i];
+		if (_RegisterHandler.regularUsers[testing] == NULL)
+			return (testing);
 	}
 	DEBUG("FATAL: _ReserveAnyR32: no free registers");
 	return (REGISTER_NONE);
 }
 
-Register	_ReserveRegister(RegisterUser user, uint32_t nReq, const Register require[nReq]) {
+Register	_ReserveRegisterRegular(RegisterUser user, uint32_t nReq, const Register require[nReq]) {
 	if (*user != REGISTER_NONE)	{
 		DEBUG("Warning: _ReserveRegisterFlags *user != REGISTER_NONE")
 		return (*user);
@@ -86,21 +76,28 @@ Register	_ReserveRegister(RegisterUser user, uint32_t nReq, const Register requi
 	else {
 		reg = require[0];
 		for (uint32_t i = 0; i < nReq; ++i) {
-			if (_RegisterHandler.registerUsers[_regToRUI[require[i]]] == NULL) {
+			if (_RegisterHandler.regularUsers[REG_ID_GET(require[i])] == NULL) {
 				reg = require[i];
 				break ;
 			}
 		}
 	}
-	_stealRegister(user, reg);
+	_stealRegisterRegular(user, reg);
 	return (*user);
+}
+
+__always_inline
+static	void _stealRegisterFloat(RegisterUser newUser, Register reg) {
+	DEBUG("Todo: _stealRegisterFloat impl");
+	(void)newUser;
+	(void)reg;
 }
 
 static Register	_ReserveAnyF32(void) {
 	for (uint32_t i = 0; i < N_FLOAT_REG; ++i) {
-		const enum RegUserIndex	testing = _leastImportantFloatReg[i];
-		if (_RegisterHandler.registerUsers[testing] == NULL)
-			return (_RUItoReg[testing]);
+		const uint8_t	testing = _leastImportantFloatReg[i];
+		if (_RegisterHandler.floatUsers[testing] == NULL)
+			return (testing);
 	}
 	DEBUG("FATAL: _ReserveAnyF32: no free registers");
 	return (REGISTER_NONE);
@@ -117,13 +114,13 @@ Register	_ReserveRegisterFloat(RegisterUser user, uint32_t nReq, const Register 
 	} else {
 		reg = require[0];
 		for (uint32_t i = 0; i < nReq; ++i) {
-			if (_RegisterHandler.registerUsers[_regToRUI[require[0]]] == NULL) {
+			if (_RegisterHandler.floatUsers[REG_ID_GET(require[0])] == NULL) {
 				reg = require[i];
 				break ;
 			}
 		}
 	}
-	_stealRegister(user, reg);
+	_stealRegisterFloat(user, reg);
 	return (*user);
 }
 
@@ -132,16 +129,24 @@ Register	_ReserveRegisterFlags(RegisterUser user) {
 		DEBUG("Warning: _ReserveRegisterFlags *user != REGISTER_NONE")
 		return (*user);
 	}
-	_stealRegister(user, EFLAGS);
+	DEBUG("TODO: _ReserveRegisterFlags impl: steal eflags")
 	return (REGISTER_NONE);	// TMP
 }
 
-void	FreeRegister(RegisterUser reg) {
-	RegisterUser *pHandler = &_RegisterHandler.registerUsers[_regToRUI[*reg]];
+void	FreeRegister(RegisterUser regUser) {
+	const Register	toFree = *regUser;
+	RegisterUser *pHandler = NULL;
+
+	if (REG_SIZE_GET(toFree) == REG_SIZE_FLOAT)
+		pHandler = &_RegisterHandler.floatUsers[REG_ID_GET(toFree)];
+	else if (toFree == EFLAGS)
+		pHandler = &_RegisterHandler.eflagsUser;
+	if (REG_SIZE_GET(toFree) <= REG_SIZE_32)
+		pHandler = &_RegisterHandler.regularUsers[REG_ID_GET(toFree)];
 	if (*pHandler == NULL)
-		DEBUG("Warning: FreeRegister: register %u is unsused", *reg);
+		DEBUG("Warning: FreeRegister: register %u is unsused", toFree);
 	*pHandler = NULL;
-	*reg = REGISTER_NONE;
+	*regUser = REGISTER_NONE;
 }
 
 
@@ -150,34 +155,36 @@ void	FreeRegister(RegisterUser reg) {
 #define ANSI_GREEN  "\x1b[32m"
 #define ANSI_RESET  "\x1b[0m"
 
-static const char *_RUIToName[RUI_MAX] = {
-    [RUI_EAX]    = "EAX",
-    [RUI_EBX]    = "EBX",
-    [RUI_ECX]    = "ECX",
-    [RUI_EDX]    = "EDX",
-    [RUI_ESI]    = "ESI",
-    [RUI_EDI]    = "EDI",
-    [RUI_ST0]    = "ST0",
-    [RUI_ST1]    = "ST1",
-    [RUI_ST2]    = "ST2",
-    [RUI_ST3]    = "ST3",
-    [RUI_ST4]    = "ST4",
-    [RUI_ST5]    = "ST5",
-    [RUI_ST6]    = "ST6",
-    [RUI_ST7]    = "ST7",
-    [RUI_EFLAGS] = "EFLAGS",
-};
+__always_inline
+static void	_dumpRegister(const char *name, RegisterUser user)
+{
+    const char *color = (user == NULL) ? ANSI_GREEN : ANSI_RED;
+
+    printf("%s%s " ANSI_RESET, color, name);
+}
 
 void RegisterHandlerDump(void)
 {
-    for (int i = 0; i < RUI_MAX; i++) {
-        const char *name  = _RUIToName[i] ? _RUIToName[i] : "???";
-        const char *color = (_RegisterHandler.registerUsers[i] == NULL)
-                            ? ANSI_GREEN      /* free */
-                            : ANSI_RED;   /* in use */
+    const RegisterHandler *h = &_RegisterHandler;
 
-        printf("%s%s%s%s", color, name, ANSI_RESET,
-               (i + 1 < RUI_MAX) ? " " : "");
-    }
+    _dumpRegister("EAX", h->regularUsers[ID_A]);
+    _dumpRegister("ECX", h->regularUsers[ID_C]);
+    _dumpRegister("EDX", h->regularUsers[ID_D]);
+    _dumpRegister("EBX", h->regularUsers[ID_B]);
+    _dumpRegister("ESP", h->regularUsers[ID_SP]);
+    _dumpRegister("EBP", h->regularUsers[ID_BP]);
+    _dumpRegister("ESI", h->regularUsers[ID_SI]);
+    _dumpRegister("EDI", h->regularUsers[ID_DI]);
+
+    _dumpRegister("ST0", h->floatUsers[0]);
+    _dumpRegister("ST1", h->floatUsers[1]);
+    _dumpRegister("ST2", h->floatUsers[2]);
+    _dumpRegister("ST3", h->floatUsers[3]);
+    _dumpRegister("ST4", h->floatUsers[4]);
+    _dumpRegister("ST5", h->floatUsers[5]);
+    _dumpRegister("ST6", h->floatUsers[6]);
+    _dumpRegister("ST7", h->floatUsers[7]);
+
+    _dumpRegister("EFLAGS", h->eflagsUser);
     putchar('\n');
 }

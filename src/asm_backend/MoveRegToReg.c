@@ -16,7 +16,7 @@ void	_cheapPop(Register reg) {
 }
 
 void _fromEflags(Register dst) {
-	const bool eaxPush = (dst != EAX) && (_RegisterHandler.registerUsers[RUI_EAX] != NULL);
+	const bool eaxPush = (dst != EAX) && (_RegisterHandler.regularUsers[ID_A] != NULL);
 	
 	if (eaxPush)
 		_cheapPush(EAX);
@@ -27,7 +27,7 @@ void _fromEflags(Register dst) {
 }
 
 void _toEflags(Register src) {
-	const bool eaxPush = (src != EAX) && (_RegisterHandler.registerUsers[RUI_EAX] != NULL);
+	const bool eaxPush = (src != EAX) && (_RegisterHandler.regularUsers[ID_A] != NULL);
 	
 	if (eaxPush)
 		_cheapPush(EAX);
