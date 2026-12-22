@@ -2,6 +2,7 @@
 # define COMPARAISON_H
 
 #include <stdint.h>
+#include "Mnemonic.h"
 
 enum ComparaisonType : uint8_t {
 	CMP_NONE_TYPE,
@@ -45,5 +46,8 @@ enum ComparaisonType : uint8_t {
 };
 
 typedef enum ComparaisonType	ComparaisonType;
+
+Mnemonic	Comp_getJmpCC(const ComparaisonType cmp);
+Mnemonic	Comp_getSetCC(const ComparaisonType cmp);
 
 #endif

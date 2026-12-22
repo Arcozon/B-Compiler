@@ -1,8 +1,8 @@
-.intel_syntax noprefix
 
-.data
+section .data
 
-str: .string "Yo"
-
-.text
+str: db "Yo"
+ 
+section .text
+main:
 	mov al, byte [3 + 4 * ecx];

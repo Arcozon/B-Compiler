@@ -6,6 +6,7 @@
 #include "word4.h"
 
 enum Mnemonic : uint32_t {
+	ASM_NON_MNEMONIC,
 	ASM_MOV,
 	ASM_MOVZX,
 	ASM_LEA,
@@ -30,25 +31,16 @@ enum Mnemonic : uint32_t {
 	ASM_SHL,
 	ASM_SHR,	// SARX/SHLX/SHRX | Shift Without Affecting Flags
 	
-	ASM_CMP,
-	ASM_TEST,
+	ASM_CMP,	ASM_TEST,
 	
-	ASM_SETE,	// ==
-	ASM_SETNE,	// !=
-	ASM_SETL,	// <
-	ASM_SETLE,	// <=
-	ASM_SETG,	// >
-	ASM_SETGE,	// >= Shift Without Affecting Flags
-	
-	
+	ASM_SETE,	ASM_SETNE,
+	ASM_SETL,	ASM_SETLE,
+	ASM_SETG,	ASM_SETGE,
 
+	ASM_JE,	ASM_JNE,
+	ASM_JL,	ASM_JLE,
+	ASM_JG,	ASM_JGE,
 	ASM_JMP,
-	ASM_JE,
-	ASM_JNE,
-	ASM_JL,
-	ASM_JLE,
-	ASM_JG,
-	ASM_JGE,
 	ASM_CALL,
 	ASM_RET,
 
@@ -67,6 +59,8 @@ enum Mnemonic : uint32_t {
 	// // ASM_FNSTSW,
 	// ASM_,
 };
+
+typedef enum Mnemonic	Mnemonic;
 
 struct Instruction {
 	enum Mnemonic	mnemonic;
