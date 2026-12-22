@@ -1,10 +1,9 @@
 #include "int_Register.h"
 #include "Mnemonic.h"
 
-Register _extandR8(Register r8) {
-	if (r8 == AL)	return (EAX);
-	if (r8 == CL)	return (ECX);
-	return (r8);
+__always_inline
+static Register _extandR8(Register r8) {
+	return (REG_SIZE_CHANGE(r8, REG_SIZE_32));
 }
 
 void	_cheapPush(Register reg) {
@@ -55,6 +54,8 @@ void	_r32ToR32(Register dst, Register src) {
 
 #include "debug.h"
 void MoveRegToReg(Register dst, Register src) {
+	if (dst == src || dst == REGISTER_NONE || src == REGISTER_NONE)
+		return ;
 	if (_isRegRegular8(dst))
 		dst = _extandR8(dst);
 	if (_isRegRegular8(src)) {

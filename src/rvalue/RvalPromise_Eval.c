@@ -15,6 +15,12 @@ rValue	RvalPromise_Eval(const rValuePromise *promise) {
 			default:
 	}
 	DEBUG("ERROR: RvalPromise_Eval: unknown type %u", promise->type);
-	return ((rValue){});
+	return ((rValue){.type = RVAL_TYPE_MAX});
 }
 
+rValue	RvalPromise_EvalDecayFlags(const rValuePromise *promise) {
+	rValue res = RvalPromise_Eval(promise);
+	if (res.type == RVAL_CMP_FLAG)
+		DecayCmpFlagsToReg(&res);
+	return (res);
+}

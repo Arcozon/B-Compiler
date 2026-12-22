@@ -18,13 +18,6 @@ const char	*CmpFlagStr(ComparaisonType type) {
 	return (toStr[type]);
 }	
 
-void	DecayCmpFlagToReg(rValue *rVal) {
-	if (rVal->type != RVAL_CMP_FLAG)	return;
-
-	rVal->type = RVAL_REG;
-	ReserveRegisterRegular(&rVal->val.reg);
-}
-
 Mnemonic	Comp_getJmpCC(const ComparaisonType cmp) {
 	static Mnemonic	cmpToJmp[CMP_MAX_TYPE] = {
 		[CMP_NONE_TYPE] = ASM_NON_MNEMONIC,
@@ -44,4 +37,14 @@ Mnemonic	Comp_getSetCC(const ComparaisonType cmp) {
 	};
 	return (cmpToSet[cmp]);
 }
+
+void	DecayCmpFlagsToReg(rValue *rVal) {
+	if (rVal->type != RVAL_CMP_FLAG)	return;
+	const ComparaisonType	cmpType = rVal->val.cmpType;
+
+	rVal->type = RVAL_REG;
+	ReserveRegisterRegular(&rVal->val.reg);
+	WriteInstruction(&InstructionRaw(Comp_getSetCC(cmpType), OperandRegister(rVal->val.reg)));
+}
+
 

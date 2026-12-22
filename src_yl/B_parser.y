@@ -357,27 +357,26 @@ rvalue:	rvalue13
 
 lvalue_high_prec:
 		name
-	{		}
+	{	$$ = nameToLval($1);	}
 	|	rvalue_postfix '[' rvalue ']'
 	{	$$ = rValue_deref(&$1, &$3);	}
 
 lvalue:
 		lvalue_high_prec
+		{	$$ = $1;	}
 	|	rvalue_deref
-			{}
+		{	$$ = $1;	}
 
 rvalue_deref:
 		MULT rvalue_prefix
 		{
-			$$ = rValue_deref(&$2, &ToRvalPromise(init_Word4_i32(0)));
+			$$ = rValue_deref(&$2, NULL);
 		}
 	;
 
 rvalue0:
 		lvalue_high_prec
-		{
-			// $$ = ToRvalPromise($1);
-		}
+		{	$$ = ToRvalPromise($1);	}
 	|	constant
 		{}
 	|	lambda_declaration

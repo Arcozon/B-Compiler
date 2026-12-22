@@ -76,7 +76,7 @@ struct Operand {
 #define OPP_BASE_REG(b)     _Generic((b), Register: (b), default: REGISTER_NONE)
 #define OPP_IDX(a0)         _Generic((a0), Register: (a0), default: REGISTER_NONE)
 
-#define OPP_CHECK(b, a0, a1)	(_Generic((b), Register: 0, t_label_id: 0, char *: 0, const char *: 0, OPP_INTS(0)) + _Generic((a0), Register: 0, OPP_INTS(0)) + _Generic((a1), OPP_INTS(0)))
+#define OPP_CHECK(b, a0, a1)	(_Generic((b), Register: 0, t_label_id: 0, char *: 0, const char *: 0, struct MemoryOperand: 0, OPP_INTS(0)) + _Generic((a0), Register: 0, OPP_INTS(0)) + _Generic((a1), OPP_INTS(0)))
 
 #define OPP_DISP_BASE(a0, a1)		_Generic((a0), Register: OPP_I(a1), default: OPP_I(a0))
 #define OPP_DISP_INT(b, a0, a1)		_Generic((a0), Register: OPP_I(b) + OPP_I(a1), default: OPP_I(b) + 4 * OPP_I(a0))
@@ -87,14 +87,16 @@ struct Operand {
 					const char *:	OPP_DISP_BASE(a0, a1),					\
 					default:		OPP_DISP_INT(b, a0, a1))))
 
-#define OPP_MEM(b, a0, a1)		((struct Operand){ .type = MEMORY, \
-	.val.mem = {\
-		.base  = OPP_BASE_REG(b),			\
-		.index = OPP_IDX(a0),				\
-		.label = {.labelId = OPP_LBL_ID(b),	\
-			.name = OPP_LBL_NAME(b),		\
-			.disp = OPP_DISP(b, a0, a1) },	\
-		.scale = SIZE_DWORD, .size = SIZE_DWORD } })
+#define OPP_MEM(b, a0, a1)		((struct Operand){ .type = MEMORY,		\
+	.val.mem = _Generic((b),										\
+		struct MemoryOperand: (b),									\
+		default: ((struct MemoryOperand){							\
+			.base  = OPP_BASE_REG(b),								\
+			.index = OPP_IDX(a0),									\
+			.label = {.labelId = OPP_LBL_ID(b),						\
+				.name = OPP_LBL_NAME(b),							\
+				.disp = OPP_DISP(b, a0, a1) },						\
+			.scale = SIZE_DWORD, .size = SIZE_DWORD })) })
 
 #define OPP_MEM_SEL(_1, _2, _3, N, ...)	N
 #define OPP_MEM1(b)			OPP_MEM(b, REGISTER_NONE, 0)

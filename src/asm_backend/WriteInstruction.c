@@ -174,8 +174,8 @@ static void	_WriteOperandLabelImmediate(const struct LabelOperand *labelImm) {
 __always_inline
 static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize) {
 	if (writeSize) {
-		const char	*sizeStr = (mem->scale == SIZE_DWORD) ? "dword" :
-								(mem->scale == SIZE_WORD) ? "word" : "byte";
+		const char	*sizeStr = (mem->size == SIZE_DWORD) ? "dword" :
+								(mem->size == SIZE_WORD) ? "word" : "byte";
 		printf("%s ", sizeStr);
 	}
 	if (mem->base != REGISTER_NONE) {
@@ -193,9 +193,9 @@ static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize)
 		if (mem->label.disp == 0)
 			printf("[%s]", labelName);
 		else if (mem->label.disp < 0)
-			printf("[%s - %#x]", labelName, mem->label.disp);
+			printf("[%s - %#x]", labelName, 4 * (uint32_t)mem->label.disp);
 		else
-			printf("[%s + %#x]", labelName, (uint32_t)-mem->label.disp);
+			printf("[%s + %#x]", labelName, 4 * (uint32_t)-mem->label.disp);
 	} else {
 		if (mem->index != REGISTER_NONE)
 			printf("[%#x + 4 * %s]", mem->label.disp, _getRegisterName(mem->index));

@@ -83,9 +83,11 @@ struct rValuePromise {
 		)
 
 rValue	RvalPromise_Eval(const rValuePromise *promise);
+rValue	RvalPromise_EvalDecayFlags(const rValuePromise *promise);
 
-void	DecayCmpFlagToReg(rValue *rVal);
+void	DecayCmpFlagsToReg(rValue *rVal);
 
 lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset);
+lValue	nameToLval(const char *name);
 
 #endif

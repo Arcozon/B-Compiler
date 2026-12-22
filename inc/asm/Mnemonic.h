@@ -69,6 +69,7 @@ struct Instruction {
 };
 
 #define Instruction(mnem, ...) ((struct Instruction){.mnemonic = ASM_##mnem, __VA_ARGS__ })
+#define InstructionRaw(mnem, ...) ((struct Instruction){.mnemonic = mnem, __VA_ARGS__ })
 
 void	(WriteInstruction)(const struct Instruction *instr, const char *comment);
 
