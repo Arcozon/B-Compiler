@@ -4,30 +4,52 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+# define _REGISTER(id, size)			( (id) | (size << 3) )
+
+# define REG_SIZE_CHANGE(reg, nsize)	( ((reg) & ~(0b111 << 3)) | ((nsize) << 3) )
+# define REG_SIZE_GET(reg)				( ((reg) >> 3) & 0b111 )
+
+# define REG_ID_GET(reg)	( (reg) & 0b111 )
+
+enum : uint8_t{ ID_A, ID_C, ID_D, ID_B, ID_SP, ID_BP, ID_SI, ID_DI };
+
+enum : uint8_t {
+	REG_SIZE_8L, REG_SIZE_8H, REG_SIZE_16, REG_SIZE_32,
+	REG_SIZE_FLOAT, REG_SIZE_FLAGS, REG_SIZE_NONE 
+};
+
 enum Register : uint8_t {
-	REGISTER_NONE,
-	EAX, AL,
-	EBX, 
-	ECX, CL, 
-	EDX, 
-	ESI, 
-	EDI, 
-	ST0,
-	ST1,
-	ST2,
-	ST3,
-	ST4,
-	ST5,
-	ST6,
-	ST7,
-	EFLAGS,
-	ESP,
-	EBP,
-	REGISTER_MAX
-};	// Maube redo all that with with mask ? ll do anohter day
+	AH = _REGISTER(ID_A, REG_SIZE_8H), AL = _REGISTER(ID_A, REG_SIZE_8L),
+	AX = _REGISTER(ID_A, REG_SIZE_16), EAX = _REGISTER(ID_A, REG_SIZE_32),
+
+	CH = _REGISTER(ID_C, REG_SIZE_8H), CL = _REGISTER(ID_C, REG_SIZE_8L),
+    CX = _REGISTER(ID_C, REG_SIZE_16), ECX = _REGISTER(ID_C, REG_SIZE_32),
+
+	DH = _REGISTER(ID_D, REG_SIZE_8H), DL = _REGISTER(ID_D, REG_SIZE_8L),
+	DX = _REGISTER(ID_D, REG_SIZE_16), EDX = _REGISTER(ID_D, REG_SIZE_32),
+
+	BH = _REGISTER(ID_B, REG_SIZE_8H), BL = _REGISTER(ID_B, REG_SIZE_8L),
+	BX = _REGISTER(ID_B, REG_SIZE_16), EBX = _REGISTER(ID_B, REG_SIZE_32),
+
+	SP = _REGISTER(ID_SP, REG_SIZE_16), ESP = _REGISTER(ID_SP, REG_SIZE_32),
+	BP = _REGISTER(ID_BP, REG_SIZE_16), EBP = _REGISTER(ID_BP, REG_SIZE_32),
+	SI = _REGISTER(ID_SI, REG_SIZE_16), ESI = _REGISTER(ID_SI, REG_SIZE_32),
+	DI = _REGISTER(ID_DI, REG_SIZE_16), EDI = _REGISTER(ID_DI, REG_SIZE_32),
+	
+	ST0 = _REGISTER(0, REG_SIZE_FLOAT), ST1 = _REGISTER(1, REG_SIZE_FLOAT),
+	ST2 = _REGISTER(2, REG_SIZE_FLOAT), ST3 = _REGISTER(3, REG_SIZE_FLOAT),
+	ST4 = _REGISTER(4, REG_SIZE_FLOAT), ST5 = _REGISTER(5, REG_SIZE_FLOAT),
+	ST6 = _REGISTER(6, REG_SIZE_FLOAT), ST7 = _REGISTER(7, REG_SIZE_FLOAT),
+
+	EFLAGS = _REGISTER(0, REG_SIZE_FLAGS),
+
+	REGISTER_NONE = _REGISTER(0, REG_SIZE_NONE)
+};
 
 typedef enum Register	Register;
 
 void MoveRegToReg(Register dst, Register src);
 
 #endif
+
+

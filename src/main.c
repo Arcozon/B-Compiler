@@ -4,7 +4,7 @@
 
 void	test(void) {
 	Register reg1;
-	ReserveRegister(&reg1, EAX);
+	ReserveRegisterRegular(&reg1, EAX);
 	// FreeRegister(&reg1);
 
 	RegisterHandlerDump();
