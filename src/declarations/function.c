@@ -37,7 +37,9 @@ void	decl_function(const char *fct_name, const t_name_stack *args) {
 
 void	decl_function_end(void) {
 	t_fct_scope *fScope = FCT_GET_TOP(parsData.fct_scopes);
-	fctScope_debug(fScope);
+	
+	// fctScope_debug(fScope);
+
 	WriteInstruction(&Instruction(XOR, OperandRegister(EAX), OperandRegister(EAX)), "End of function");
 	WriteLabelSuffixNl(fScope->fctLabel, "End");
 	WriteInstruction(&Instruction(MOV, OperandRegister(ESP), OperandRegister(EBP)), "Restoring previous stack frame");

@@ -3,11 +3,12 @@
 #include ".B_parser.h"
 
 void	test(void) {
-	Register reg1;
+	Register reg1 = REGISTER_NONE;
 	ReserveRegisterRegular(&reg1, EAX);
+	RegisterHandlerDump();
+	WriteInstruction(&Instruction(MOV, OperandRegister(AL), OperandRegister(BL)));
 	// FreeRegister(&reg1);
 
-	RegisterHandlerDump();
 	exit(0);
 }
 
