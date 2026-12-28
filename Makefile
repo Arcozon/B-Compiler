@@ -7,14 +7,14 @@ LEX_L	 =  B_lexer.l
 S_ASM		=  WriteInstruction.c  WriteLabel.c  ReserveRegister.c  MoveRegToReg.c
 S_DECL		=  label.c  function.c  auto_extern.c
 
-S_RVALUE	=  rValue.c  lValue.c  unary.c  binary.c  RvalPromise_Eval.c  Comparaison.c
+S_RVALUE	=  rValue.c  lValue.c  Assignment.c  unary.c  binary.c  RvalPromise_Eval.c  Comparaison.c
 
 S_UTILS	=  lex_constant.c  write_word4.c  stack.c  word4.c  fct_scope.c
 
 S_SRC	=  main.c \
 			$(addprefix declarations/, $(S_DECL))\
 			$(addprefix asm_backend/, $(S_ASM))\
-			$(addprefix rvalue/, $(S_RVALUE))\
+			$(addprefix rValue/, $(S_RVALUE))\
 			$(addprefix utils/, $(S_UTILS))
 D_SRC	=  src/
 
@@ -28,7 +28,7 @@ OBJ		 =  $(addprefix $(D_OBJ), $(SRC:.c=.o))
 D_OBJ	 =  .build/
 
 INC_YACC =  $(S_YACC:.c=.h)
-D_INC	 =  inc/ inc/asm  inc/utils/
+D_INC	 =  inc/ inc/asm  inc/utils/  inc/rValue/
 
 RM = rm -rf
 

@@ -9,6 +9,9 @@ typedef struct MemoryOperand	Memory;
 typedef struct MemoryOperand	lValue;
 typedef struct rValue			rValue;
 typedef struct rValuePromise	rValuePromise;
+
+typedef rValue	(*AssignFn)(const rValue *, const rValue *);
+
 typedef rValue	(*BinaryRvalFn)(const rValue *, const rValue *);
 typedef rValue	(*UnaryRvalFn)(const rValue *);
 

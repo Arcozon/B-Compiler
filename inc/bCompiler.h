@@ -6,7 +6,7 @@
 /*   By: gaeudes <gaeudes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 12:15:32 by gaeudes           #+#    #+#             */
-/*   Updated: 2026/12/28 13:23:50 by gaeudes          ###   ########.fr       */
+/*   Updated: 2026/12/28 18:48:50 by gaeudes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@
 # include "word4.h"
 
 # include "rvalue.h"
+# include "assignment.h"
+
 # include "Mnemonic.h"
 
 # include "WriteInstruction.h"
