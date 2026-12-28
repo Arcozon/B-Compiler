@@ -184,7 +184,7 @@ static void	_WriteOperandMemory(const struct MemoryOperand *mem, bool writeSize)
 		} else if (mem->label.disp < 0) {
 			printf("[%s - %#x]", _getRegisterName(mem->base), 4 * (uint32_t)-mem->label.disp);
 		} else if (mem->label.disp > 0) {
-			printf("[%s - %#x]", _getRegisterName(mem->base), 4 * (uint32_t)mem->label.disp);
+			printf("[%s + %#x]", _getRegisterName(mem->base), 4 * (uint32_t)mem->label.disp);
 		} else {
 			printf("[%s]", _getRegisterName(mem->base));
 		}

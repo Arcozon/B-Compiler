@@ -2,6 +2,20 @@
 #include "stack.h"
 #include "fct_scope.h"
 
+static t_fct_scopes	_fctScopes = stack_init(t_fct_scope);
+
+t_fct_scope	*fctScopes_getTop(void) {
+	return (&(((t_fct_scope *)_fctScopes.arr)[_fctScopes.size - 1]));
+}
+
+void	fctScopes_pop(void) {
+	stack_pop(&_fctScopes);
+}
+
+void	fctScopes_push(const t_fct_scope *newScope) {
+	stack_push(&_fctScopes, newScope);
+}
+
 // Pushes an empty stack info
 __always_inline
 void	_push_new_scope_info(t_fct_scope *fctScope) {

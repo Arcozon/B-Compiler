@@ -1,6 +1,7 @@
 #include "ReserveRegister.h"
 #include "rvalue.h"
 #include "debug.h"
+#include "fct_scope.h"
 
 #define _DEFAULT_LVALUE	(lValue){.base = REGISTER_NONE, .index = REGISTER_NONE, \
 							.label.disp = 0, .label.labelId.type = LBL_TYPE_MAX, .label.name = NULL, \
@@ -30,7 +31,46 @@ lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset) {
 	return (res);
 }
 
+static __always_inline
+lValue	_varToLval(const t_var_info *var) {
+	fprintf(stderr, "%s -> %u : %u\n", var->name, var->type, var->offset);
+
+	switch (var->type) {
+		case (V_PARAM): {
+			return (Memory(EBP, var->offset));
+		}	break;
+		case (V_AUTO): {
+			return (Memory(EBP, -var->offset));
+		}	break;
+		case (V_LABEL):	[[fallthrough]];
+		case (V_STATIC):
+		{
+			DEBUG("TODO: _varToLval: label and static");
+		}	break;
+		default: {
+			DEBUG("ERROR: _varToLval: type == VAR_TYPE_MAX");
+		}	break;
+	}
+	return (_DEFAULT_LVALUE);
+}
+
 lValue nameToLval(const char *name) {
-	DEBUG("TODO: lValue Name: %s", name);
+	t_fct_scope	*fScope = fctScopes_getTop();
+	const t_var_info	*v = fctScope_findVar(fScope, name);
+	
+	if (v != NULL) {
+		lValue ret = _varToLval(v);
+
+		DEBUG("Var Offset: %d", ret.label.disp);
+		return (ret);
+	} else {
+		DEBUG("Todo: nameToLval: var not fond, declare it static");
+		// declare static
+		// Do static as labels ?
+		// because of conflict between functions and shit
+		// return it
+		// TODO: static
+	}
+	
 	return (_DEFAULT_LVALUE);
 }

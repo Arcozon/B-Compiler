@@ -6,14 +6,14 @@
 void	decl_extern(const t_name_stack *extStack) {
 	const char		**extNames = stack_get_raw(extStack);
 	const uint32_t	nExt = stack_get_size(extStack);
-	t_fct_scope		*fScope= FCT_GET_TOP(parsData.fct_scopes);
+	t_fct_scope		*fScope= fctScopes_getTop();
 
 	for (uint32_t i = 0; i < nExt; ++i)
 		fctScope_pushVar(fScope, extNames[i], V_EXTERN);
 }
 
 t_one_auto_declaration_data	decl_one_auto(const char *vName) {
-	t_fct_scope		*fScope= FCT_GET_TOP(parsData.fct_scopes);
+	t_fct_scope		*fScope= fctScopes_getTop();
 
 	fctScope_pushVar(fScope, vName, V_AUTO);
 	return ((t_one_auto_declaration_data){.size = 1, .offset = 0});
@@ -21,7 +21,7 @@ t_one_auto_declaration_data	decl_one_auto(const char *vName) {
 
 t_one_auto_declaration_data	decl_auto_vec(const char *vName, const t_word4 w4Size) {
 	const int32_t	size = word4_getI32(w4Size).raw.i32;
-	t_fct_scope		*fScope= FCT_GET_TOP(parsData.fct_scopes);
+	t_fct_scope		*fScope= fctScopes_getTop();
 
 	if (size <= 0) {
 		DEBUG("Error: Automatic vector has negative or null size");

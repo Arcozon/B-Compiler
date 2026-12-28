@@ -12,7 +12,7 @@ void	test(void) {
 	exit(0);
 }
 
-t_data	parsData = {stack_init(t_fct_scope), 0};
+t_data	parsData = {0};
 
 int	B_main(void) {
 	// test();
