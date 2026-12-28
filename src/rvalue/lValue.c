@@ -33,8 +33,6 @@ lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset) {
 
 static __always_inline
 lValue	_varToLval(const t_var_info *var) {
-	fprintf(stderr, "%s -> %u : %u\n", var->name, var->type, var->offset);
-
 	switch (var->type) {
 		case (V_PARAM): {
 			return (Memory(EBP, var->offset));
@@ -42,13 +40,15 @@ lValue	_varToLval(const t_var_info *var) {
 		case (V_AUTO): {
 			return (Memory(EBP, -var->offset));
 		}	break;
-		case (V_LABEL):	[[fallthrough]];
+		case (V_LABEL): {
+			return (Memory(var->name));
+		}	break;
+			// [[fallthrough]];
 		case (V_STATIC):
 		{
-			DEBUG("TODO: _varToLval: label and static");
 		}	break;
 		default: {
-			DEBUG("ERROR: _varToLval: type == VAR_TYPE_MAX");
+			DEBUG("ERROR: _varToLval: type == VAR_TYPE_MAX || type is not handled");
 		}	break;
 	}
 	return (_DEFAULT_LVALUE);
@@ -59,10 +59,7 @@ lValue nameToLval(const char *name) {
 	const t_var_info	*v = fctScope_findVar(fScope, name);
 	
 	if (v != NULL) {
-		lValue ret = _varToLval(v);
-
-		DEBUG("Var Offset: %d", ret.label.disp);
-		return (ret);
+		return (_varToLval(v));
 	} else {
 		DEBUG("Todo: nameToLval: var not fond, declare it static");
 		// declare static

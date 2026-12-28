@@ -1,12 +1,13 @@
 #include "bCompiler.h"
 
-void	_decl_label(const char labelName[]) {
-	writeTextNl("%s: .long %s + 4", labelName, labelName);
+void	_decl_label(const char labelID[]) {
+	writeTextNl("%s: .long %s + 4", labelID, labelID);
 }
 
-void	decl_label(const char labelName[]) {
+void	decl_label(const char name[]) {
 	writeInstruction("jmp", "1f");
-	_decl_label(labelName);
+	const char	*labelID = getLabelStr(getNewLabel(name));
+	_decl_label(labelID);
 	writeTextNl("1:");
 }
 

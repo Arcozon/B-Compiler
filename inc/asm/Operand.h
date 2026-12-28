@@ -59,7 +59,7 @@ struct Operand {
 
 #define OPP_INTS(r)	int: r, long: r, long long: r, short: r, signed char: r, unsigned int: r,\
 						unsigned long: r, unsigned long long: r, unsigned short: r
-#define OPP_NO_LABEL        ((t_label_id){ LBL_TYPE_MAX, 0 })
+#define OPP_NO_LABEL        ((t_label_id){ .type = LBL_TYPE_MAX, .raw.id = 0 })
 #define OPP_LBL_ID(x)       _Generic((x), t_label_id: (x), default: OPP_NO_LABEL)
 #define OPP_LBL_NAME(x)     _Generic((x), char *: (x), const char *: (x), default: (const char *)NULL)
 #define OPP_IMM_VAL(x)      _Generic((x), t_label_id: 0, char *: 0, const char *: 0, default: (x))
