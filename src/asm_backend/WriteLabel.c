@@ -21,10 +21,18 @@ const char	*getLabelSuffixStr(t_label_id label, const char suffix[]) {
 		DEBUG("WriteLabelSuffix: label.type == %d", label.type);
 		return (NULL);
 	}
-	if (suffix != NULL)
-		snprintf(buff, BUFF_SIZE, ".L_%s_%s_%x", typeStr[label.type], suffix ,label.id);
-	else
-		snprintf(buff, BUFF_SIZE, ".L_%s_%x", typeStr[label.type], label.id);
+	if (label.type == LBL_LABEL) {
+
+		if (suffix != NULL)
+			snprintf(buff, BUFF_SIZE, ".L_%s_%s_%s", typeStr[label.type],label.raw.name, suffix);
+		else
+			snprintf(buff, BUFF_SIZE, ".L_%s_%s", typeStr[label.type], label.raw.name);
+	} else {
+		if (suffix != NULL)
+			snprintf(buff, BUFF_SIZE, ".L_%s_%s_%x", typeStr[label.type], suffix ,label.raw.id);
+		else
+			snprintf(buff, BUFF_SIZE, ".L_%s_%x", typeStr[label.type], label.raw.id);
+	}
 	return (buff);
 }
 
@@ -48,12 +56,12 @@ void	WriteLabel(t_label_id label) {
 	printf("%s:", getLabelSuffixStr(label, NULL));
 }
 
-t_label_id	getNewLabel(enum label_type type) {
+t_label_id	_getNewLabel(enum label_type type) {
 	static uint32_t	idIndex[LBL_TYPE_MAX] = {0};
 
 	if (idIndex[type] == (uint32_t)-1) {
 		DEBUG("Label for %u overflow", type);
 		exit(1);
 	}
-	return ((t_label_id){type, idIndex[type]++});
+	return ((t_label_id){type, .raw.id = idIndex[type]++});
 }

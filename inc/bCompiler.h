@@ -6,7 +6,7 @@
 /*   By: gaeudes <gaeudes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 12:15:32 by gaeudes           #+#    #+#             */
-/*   Updated: 2026/12/18 15:15:23 by gaeudes          ###   ########.fr       */
+/*   Updated: 2026/12/28 13:23:50 by gaeudes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,6 @@ enum {
 };
 
 typedef struct {
-	t_fct_scopes	fct_scopes;
-
 	uint64_t	flags;
 }	t_data;
 

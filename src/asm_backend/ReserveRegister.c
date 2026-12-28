@@ -57,9 +57,9 @@ static	void _stealRegisterRegular(RegisterUser newUser, Register reg) {
 __always_inline
 static Register	_ReserveAnyR32(void) {
 	for (uint32_t i = 0; i < N_REGULAR_REG; ++i) {
-		const uint8_t	testing = _leastImportantRegularReg[i];
-		if (_RegisterHandler.regularUsers[testing] == NULL)
-			return (testing);
+		const uint8_t	testingID = _leastImportantRegularReg[i];
+		if (_RegisterHandler.regularUsers[testingID] == NULL)
+			return (_REGISTER(testingID, REG_SIZE_32));
 	}
 	DEBUG("FATAL: _ReserveAnyR32: no free registers");
 	return (REGISTER_NONE);
@@ -148,6 +148,32 @@ void	FreeRegister(RegisterUser regUser) {
 	*pHandler = NULL;
 	*regUser = REGISTER_NONE;
 }
+Register	ReserveRegister_Give(RegisterUser new, RegisterUser old) {
+	if (*new != REGISTER_NONE) {
+		DEBUG("Warning: ReserveRegister_Give: *new != REGISTER_NONE")
+		return (*new);
+	}
+	if (*old == REGISTER_NONE) {
+		DEBUG("Warning: ReserveRegister_Give: *old == REGISTER_NONE")
+		return (*new);
+	}
+	const Register	toGive = *old;
+	RegisterUser *pHandler = NULL;
+	
+	*old = REGISTER_NONE;
+	if (REG_SIZE_GET(toGive) == REG_SIZE_FLOAT)
+		pHandler = &_RegisterHandler.floatUsers[REG_ID_GET(toGive)];
+	else if (toGive == EFLAGS)
+		pHandler = &_RegisterHandler.eflagsUser;
+	if (REG_SIZE_GET(toGive) <= REG_SIZE_32)
+		pHandler = &_RegisterHandler.regularUsers[REG_ID_GET(toGive)];
+	if (*pHandler == NULL)
+		DEBUG("Warning: FreeRegister: register %u is unsused", toGive);
+	*pHandler = new;
+	*new = toGive;
+	return (toGive);
+}
+
 
 
 
@@ -188,3 +214,5 @@ void RegisterHandlerDump(void)
     _dumpRegister("EFLAGS", h->eflagsUser);
     putchar('\n');
 }
+
+

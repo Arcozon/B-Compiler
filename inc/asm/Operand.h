@@ -27,14 +27,13 @@ struct MemoryOperand {
 	enum MemoryOperandSize	size;
 };
 
-#define _MEM(b, a0, a1)		((Memory){ .type = MEMORY, \
-	.val.mem = {\
+#define _MEM(b, a0, a1)		((Memory){\
 		.base  = OPP_BASE_REG(b),			\
 		.index = OPP_IDX(a0),				\
 		.label = {.labelId = OPP_LBL_ID(b),	\
 			.name = OPP_LBL_NAME(b),		\
 			.disp = OPP_DISP(b, a0, a1) },	\
-		.scale = SIZE_DWORD, .size = SIZE_DWORD } })
+		.scale = SIZE_DWORD, .size = SIZE_DWORD } )
 
 #define _MEM_SEL(_1, _2, _3, N, ...)	N
 #define _MEM1(b)						_MEM(b, REGISTER_NONE, 0)
@@ -60,7 +59,7 @@ struct Operand {
 
 #define OPP_INTS(r)	int: r, long: r, long long: r, short: r, signed char: r, unsigned int: r,\
 						unsigned long: r, unsigned long long: r, unsigned short: r
-#define OPP_NO_LABEL        ((t_label_id){ LBL_TYPE_MAX, 0 })
+#define OPP_NO_LABEL        ((t_label_id){ .type = LBL_TYPE_MAX, .raw.id = 0 })
 #define OPP_LBL_ID(x)       _Generic((x), t_label_id: (x), default: OPP_NO_LABEL)
 #define OPP_LBL_NAME(x)     _Generic((x), char *: (x), const char *: (x), default: (const char *)NULL)
 #define OPP_IMM_VAL(x)      _Generic((x), t_label_id: 0, char *: 0, const char *: 0, default: (x))
@@ -81,7 +80,7 @@ struct Operand {
 #define OPP_DISP_BASE(a0, a1)		_Generic((a0), Register: OPP_I(a1), default: OPP_I(a0))
 #define OPP_DISP_INT(b, a0, a1)		_Generic((a0), Register: OPP_I(b) + OPP_I(a1), default: OPP_I(b) + 4 * OPP_I(a0))
 #define OPP_DISP(b, a0, a1) ((int32_t)(OPP_CHECK(b, a0, a1) + _Generic((b),	\
-					Register:  OPP_DISP_BASE(a0, a1),					\
+					Register:		OPP_DISP_BASE(a0, a1),					\
 					t_label_id:		OPP_DISP_BASE(a0, a1),					\
 					char *:			OPP_DISP_BASE(a0, a1),					\
 					const char *:	OPP_DISP_BASE(a0, a1),					\

@@ -32,11 +32,11 @@ void	decl_function(const char *fct_name, const t_name_stack *args) {
 	new_fct_scope.regFlags |= MASK(ESP, EBP);
 
 	_push_fct_args(&new_fct_scope, args);
-	stack_push(&parsData.fct_scopes, &new_fct_scope);
+	fctScopes_push(&new_fct_scope);
 }
 
 void	decl_function_end(void) {
-	t_fct_scope *fScope = FCT_GET_TOP(parsData.fct_scopes);
+	t_fct_scope *fScope = fctScopes_getTop();
 	
 	// fctScope_debug(fScope);
 
@@ -48,5 +48,5 @@ void	decl_function_end(void) {
 	WriteInstruction(&Instruction(POP, OperandRegister(EDI)));
 	WriteInstruction(&Instruction(RET));
 	WriteNl();
-	stack_pop(&parsData.fct_scopes);
+	fctScopes_pop();
 }

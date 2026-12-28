@@ -40,9 +40,6 @@ struct fct_scope {
 
 #define FUNCTION_SCOPE_INIT	(struct fct_scope) {stack_init(struct var_info), stack_init(struct scope_info), 0, 0, 0, getNewLabel(LBL_FCT), NULL}
 
-#define _FCT_GET_TOP_PTR(fScopes)	(_Generic((fScopes), t_fct_scopes: &fScopes, t_fct_scopes *: fScopes, const t_fct_scopes *: fScopes))
-// #define	FCT_GET_TOP(fScopes)	(&((t_fct_scope *)(_FCT_GET_TOP_PTR(fScopes)->arr))[_FCT_GET_TOP_PTR(fScopes)->size - 1])
-#define	FCT_GET_TOP(fScopes)	((t_fct_scope *)stack_top(_FCT_GET_TOP_PTR(fScopes)))
 
 void	fctScope_pushParam(t_fct_scope *fctScope, const char *pName, uint32_t pOffset);
 void	fctScope_pushVar(t_fct_scope *fctScope, const char *vNname, enum var_type vType);
@@ -51,6 +48,10 @@ void	fctScope_pushVector(t_fct_scope *fctScope, const char *vNname, const uint32
 const t_var_info	*fctScope_findVar(const t_fct_scope *fFrame, const char *varName);
 
 void	fctScope_debug(const t_fct_scope *fFrame);
+
+t_fct_scope	*fctScopes_getTop(void);
+void	fctScopes_pop(void);
+void	fctScopes_push(const t_fct_scope *newScope);
 
 struct one_auto_declaration {
 	uint32_t	size;

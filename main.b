@@ -1,7 +1,6 @@
 i3 = 3;
 
-main(ac, av, envp) {
-	auto	b3;
+main(arg0, arg1, arg2) {
+	auto	auto0;
 	extern	i3;
-	*b3 = 3;
 }
