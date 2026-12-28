@@ -9,5 +9,6 @@ void	decl_label(const char name[]) {
 	const char	*labelID = getLabelStr(getNewLabel(name));
 	_decl_label(labelID);
 	writeTextNl("1:");
+	DEBUG("TODO: decl_label: push var of type LABEL to fct stack")
 }
 

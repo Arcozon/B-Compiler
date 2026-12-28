@@ -8,13 +8,12 @@
 							.scale = SIZE_DWORD, .size = SIZE_DWORD}
 
 lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset) {
-	const rValue	rBase = RvalPromise_EvalDecayFlags(base);
-	const rValue	rOffset = (offset != NULL) ? RvalPromise_EvalDecayFlags(offset) : Word4ToRval(init_Word4_i32(0));
 	lValue			res = _DEFAULT_LVALUE;
-
+	
 	{	// Handle base
+		rValue	rBase = RvalPromise_EvalDecayFlags(base);
 		if (rBase.type == RVAL_REG) {
-			res.base = rBase.val.reg;
+			res.base = ReserveRegister_Give(&res.base, &rBase.val.reg);
 		}
 		else if (rBase.type == RVAL_WORD4) {
 			if (rBase.val.word4.type == W4_STR)
@@ -24,10 +23,28 @@ lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset) {
 		}
 		else if (rBase.type == RVAL_LVALUE) {
 			ReserveRegisterRegular(&res.base);
-			WriteInstruction(&Instruction(LEA, OperandRegister(res.base), OperandMemory(rBase.val.lVal)), "rValue deref");
+			WriteInstruction(&Instruction(MOV, OperandRegister(res.base), OperandMemory(rBase.val.lVal)), "rValue deref");
 		}
 	}
-	(void)rOffset;
+	if (offset) {	// Handle offset
+
+		rValue	rOffset = RvalPromise_EvalDecayFlags(offset);
+		DEBUG("Handling offset: %u", rOffset.type);
+
+		if (rOffset.type == RVAL_REG) {
+			res.index = ReserveRegister_Give(&res.index, &rOffset.val.reg);
+		}
+		else if (rOffset.type == RVAL_WORD4) {
+			if (rOffset.val.word4.type == W4_STR)
+				res.label.labelId = rOffset.val.word4.raw.lbl;
+			else
+				res.label.disp = rOffset.val.word4.raw.i32;
+		}
+		else if (rOffset.type == RVAL_LVALUE) {
+			ReserveRegisterRegular(&res.index);
+			WriteInstruction(&Instruction(MOV, OperandRegister(res.index), OperandMemory(rOffset.val.lVal)), "Decay index to reg");
+		}
+	}
 	return (res);
 }
 
@@ -40,12 +57,17 @@ lValue	_varToLval(const t_var_info *var) {
 		case (V_AUTO): {
 			return (Memory(EBP, -var->offset));
 		}	break;
-		case (V_LABEL): {
+		case (V_EXTERN): {
 			return (Memory(var->name));
+		}	break;
+		case (V_LABEL): {
+			DEBUG("TODO: _varToLval: V_LABEL type");
+			// return (Memory(var->name));
 		}	break;
 			// [[fallthrough]];
 		case (V_STATIC):
 		{
+			DEBUG("TODO: _varToLval: V_STATIC type");
 		}	break;
 		default: {
 			DEBUG("ERROR: _varToLval: type == VAR_TYPE_MAX || type is not handled");

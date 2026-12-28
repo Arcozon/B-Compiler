@@ -8,7 +8,7 @@
 typedef Register *	RegisterUser;
 typedef struct RegisterHandler	RegisterHandler;
 
-#define _COUNT_ARGS_(_1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, N, ...)	N
+#define _COUNT_ARGS_(_0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, N, ...)	N
 #define _COUNT_ARGS(...)	_COUNT_ARGS_(__VA_ARGS__, 13, 12, 11,10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)
 
 // Give us one registe of the rerequired
@@ -19,6 +19,8 @@ typedef struct RegisterHandler	RegisterHandler;
 Register	_ReserveRegisterRegular(RegisterUser pReg, uint32_t nReg, const Register regs[nReg]);
 Register	_ReserveRegisterFloat(RegisterUser pReg, uint32_t nReg, const Register regs[nReg]);
 Register	_ReserveRegisterFlags(RegisterUser pReg);
+
+Register	ReserveRegister_Give(RegisterUser new, RegisterUser old);
 
 void	FreeRegister(RegisterUser user);
 

@@ -378,7 +378,7 @@ rvalue0:
 		lvalue_high_prec
 		{	$$ = ToRvalPromise($1);	}
 	|	constant
-		{}
+		{	$$ = ToRvalPromise($1);	}
 	|	lambda_declaration
 			{} // gl bro
 	|	'(' rvalue ')'

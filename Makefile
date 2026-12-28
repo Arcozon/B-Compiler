@@ -28,7 +28,7 @@ OBJ		 =  $(addprefix $(D_OBJ), $(SRC:.c=.o))
 D_OBJ	 =  .build/
 
 INC_YACC =  $(S_YACC:.c=.h)
-D_INC	 =  inc/ inc/asm
+D_INC	 =  inc/ inc/asm  inc/utils/
 
 RM = rm -rf
 
