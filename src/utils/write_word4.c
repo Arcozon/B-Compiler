@@ -18,7 +18,7 @@ void	write_w4stack(const t_w4stack *stack, const t_word4 w4_min) {
 	const uint32_t	size = stack_get_size(stack);
 	uint32_t	i;
 
-	int32_t	min = word4_getI32(w4_min).raw.i32; //TODO call cast
+	int32_t	min = W4_getI32(w4_min).raw.i32; //TODO call cast
 
 	if (min < 0) {
 		DEBUG("Error: vector constant is negative");

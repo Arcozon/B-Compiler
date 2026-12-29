@@ -4,12 +4,12 @@
 #include "debug.h"
 #include "math.h"
 
-t_word4	init_Word4_str(const char str[]) {
+t_word4	W4_str(const char str[]) {
 	const t_label_id	labelID = getNewLabel(LBL_STRING);
 
 	WriteSectionRoData();
 	WriteLabel(labelID);
-	printf(": .string %s\n", str);
+	printf(" .string %s\n", str);
 
 	return ((struct word4) {
 		.type = W4_STR,
@@ -17,7 +17,7 @@ t_word4	init_Word4_str(const char str[]) {
 	);
 }
 
-t_word4	word4_getI32(t_word4 w4) {
+t_word4	W4_getI32(t_word4 w4) {
 	switch (w4.type) {
 		case (W4_CHAR):
 			DEBUG("Warning: vector constant is a char");
@@ -32,6 +32,6 @@ t_word4	word4_getI32(t_word4 w4) {
 		case (W4_STR):
 			DEBUG("Warning: vector constant is a string ???");
 	}
-	return (init_Word4_i32(0));
+	return (W4_i32(0));
 }
 

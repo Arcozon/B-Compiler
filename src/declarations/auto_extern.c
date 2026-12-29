@@ -20,7 +20,7 @@ t_one_auto_declaration_data	decl_one_auto(const char *vName) {
 }
 
 t_one_auto_declaration_data	decl_auto_vec(const char *vName, const t_word4 w4Size) {
-	const int32_t	size = word4_getI32(w4Size).raw.i32;
+	const int32_t	size = W4_getI32(w4Size).raw.i32;
 	t_fct_scope		*fScope= fctScopes_getTop();
 
 	if (size <= 0) {

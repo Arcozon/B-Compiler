@@ -103,13 +103,13 @@ name:	NAME
 
 constant:
 		INTEGER
-		{ $$ = init_Word4_i32(yylval.i32_val); }
+		{ $$ = W4_i32(yylval.i32_val); }
 	|	CHAR
-		{ $$ = init_Word4_char(yylval.i32_val); }
+		{ $$ = W4_char(yylval.i32_val); }
 	|	FLOAT
-		{ $$ = init_Word4_f32(yylval.f32_val); }
+		{ $$ = W4_f32(yylval.f32_val); }
 	|	STRING
-		{ $$ = init_Word4_str(yylval.str_val); }
+		{ $$ = W4_str(yylval.str_val); }
 	;
 
 ival:
@@ -138,7 +138,7 @@ name_1_:
 
 constant_0_1:
 		/* Empty */
-	{	$$ = init_Word4_i32(0); }
+	{	$$ = W4_i32(0); }
 	|	constant
 	{	$$ = $1;	}
 	;
@@ -193,7 +193,7 @@ global_var_definition:
 		name assign_0_1 ival_0_
 		{
 			writeData("%s:", $1);
-			write_w4stack(&$3, init_Word4_i32(0));
+			write_w4stack(&$3, W4_i32(0));
 		}
 	|
 		name '[' constant_0_1 ']' assign_0_1 ival_0_

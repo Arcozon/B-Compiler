@@ -19,12 +19,14 @@ struct word4 {
 	}	raw;
 };
 
-# define	init_Word4_i32(INT)		((struct word4){.type = W4_INT, .raw.i32 = INT})
-# define	init_Word4_char(CHAR)	((struct word4){.type = W4_CHAR, .raw.i32 = CHAR})
-# define	init_Word4_f32(FLOAT)	((struct word4){.type = W4_FLOAT, .raw.f32 = FLOAT})
-t_word4		init_Word4_str(const char str[]);
+# define	W4_IS_IMM(w4)		(w4.type != W4_STR)
 
-t_word4		word4_getI32(t_word4 w4);
+# define	W4_i32(INT)		((struct word4){.type = W4_INT, .raw.i32 = INT})
+# define	W4_char(CHAR)	((struct word4){.type = W4_CHAR, .raw.i32 = CHAR})
+# define	W4_f32(FLOAT)	((struct word4){.type = W4_FLOAT, .raw.f32 = FLOAT})
+t_word4		W4_str(const char str[]);
+
+t_word4		W4_getI32(t_word4 w4);
 void		write_w4stack(const t_w4stack *stack, const t_word4 min);
 
 #endif
