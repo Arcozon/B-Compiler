@@ -149,12 +149,12 @@ void	FreeRegister(RegisterUser regUser) {
 	*regUser = REGISTER_NONE;
 }
 Register	ReserveRegister_Give(RegisterUser new, RegisterUser old) {
-	if (*new != REGISTER_NONE) {
-		DEBUG("Warning: ReserveRegister_Give: *new != REGISTER_NONE")
-		return (*new);
-	}
 	if (*old == REGISTER_NONE) {
 		DEBUG("Warning: ReserveRegister_Give: *old == REGISTER_NONE")
+		return (*new);
+	}
+	if (*new != REGISTER_NONE && *new != *old) {
+		DEBUG("Warning: ReserveRegister_Give: *new != REGISTER_NONE && && *new != *old");
 		return (*new);
 	}
 	const Register	toGive = *old;
@@ -168,7 +168,7 @@ Register	ReserveRegister_Give(RegisterUser new, RegisterUser old) {
 	if (REG_SIZE_GET(toGive) <= REG_SIZE_32)
 		pHandler = &_RegisterHandler.regularUsers[REG_ID_GET(toGive)];
 	if (*pHandler == NULL)
-		DEBUG("Warning: FreeRegister: register %u is unsused", toGive);
+		DEBUG("Warning: ReserveRegister_Give: Where are we");
 	*pHandler = new;
 	*new = toGive;
 	return (toGive);

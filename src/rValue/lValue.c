@@ -13,36 +13,35 @@ lValue	rValue_deref(const rValuePromise *base, const rValuePromise *offset) {
 	{	// Handle base
 		rValue	rBase = RvalPromise_EvalDecayFlags(base);
 		if (rBase.type == RVAL_REG) {
-			res.base = ReserveRegister_Give(&res.base, &rBase.val.reg);
+			res.base = ReserveRegister_Give(&res.base, &rBase.raw.reg);
 		}
 		else if (rBase.type == RVAL_WORD4) {
-			if (rBase.val.word4.type == W4_STR)
-				res.label.labelId = rBase.val.word4.raw.lbl;
+			if (rBase.raw.word4.type == W4_STR)
+				res.label.labelId = rBase.raw.word4.raw.lbl;
 			else
-				res.label.disp = rBase.val.word4.raw.i32;
+				res.label.disp = rBase.raw.word4.raw.i32;
 		}
 		else if (rBase.type == RVAL_LVALUE) {
 			ReserveRegisterRegular(&res.base);
-			WriteInstruction(&Instruction(MOV, OperandRegister(res.base), OperandMemory(rBase.val.lVal)), "rValue deref");
+			WriteInstruction(&Instruction(MOV, OperandRegister(res.base), OperandMemory(rBase.raw.lVal)), "rValue deref");
 		}
 	}
 	if (offset) {	// Handle offset
-
 		rValue	rOffset = RvalPromise_EvalDecayFlags(offset);
 		DEBUG("Handling offset: %u", rOffset.type);
 
 		if (rOffset.type == RVAL_REG) {
-			res.index = ReserveRegister_Give(&res.index, &rOffset.val.reg);
+			res.index = ReserveRegister_Give(&res.index, &rOffset.raw.reg);
 		}
 		else if (rOffset.type == RVAL_WORD4) {
-			if (rOffset.val.word4.type == W4_STR)
-				res.label.labelId = rOffset.val.word4.raw.lbl;
+			if (rOffset.raw.word4.type == W4_STR)
+				res.label.labelId = rOffset.raw.word4.raw.lbl;
 			else
-				res.label.disp = rOffset.val.word4.raw.i32;
+				res.label.disp = rOffset.raw.word4.raw.i32;
 		}
 		else if (rOffset.type == RVAL_LVALUE) {
 			ReserveRegisterRegular(&res.index);
-			WriteInstruction(&Instruction(MOV, OperandRegister(res.index), OperandMemory(rOffset.val.lVal)), "Decay index to reg");
+			WriteInstruction(&Instruction(MOV, OperandRegister(res.index), OperandMemory(rOffset.raw.lVal)), "Decay index to reg");
 		}
 	}
 	return (res);

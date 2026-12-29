@@ -40,11 +40,11 @@ Mnemonic	Comp_getSetCC(const ComparaisonType cmp) {
 
 void	DecayCmpFlagsToReg(rValue *rVal) {
 	if (rVal->type != RVAL_CMP_FLAG)	return;
-	const ComparaisonType	cmpType = rVal->val.cmpType;
+	const ComparaisonType	cmpType = rVal->raw.cmpType;
 
 	rVal->type = RVAL_REG;
-	ReserveRegisterRegular(&rVal->val.reg);
-	WriteInstruction(&InstructionRaw(Comp_getSetCC(cmpType), OperandRegister(rVal->val.reg)));
+	ReserveRegisterRegular(&rVal->raw.reg);
+	WriteInstruction(&InstructionRaw(Comp_getSetCC(cmpType), OperandRegister(rVal->raw.reg)));
 }
 
 

@@ -62,7 +62,8 @@ struct Operand {
 #define OPP_NO_LABEL        ((t_label_id){ .type = LBL_TYPE_MAX, .raw.id = 0 })
 #define OPP_LBL_ID(x)       _Generic((x), t_label_id: (x), default: OPP_NO_LABEL)
 #define OPP_LBL_NAME(x)     _Generic((x), char *: (x), const char *: (x), default: (const char *)NULL)
-#define OPP_IMM_VAL(x)      _Generic((x), t_label_id: 0, char *: 0, const char *: 0, default: (x))
+#define _OPP_W4(x)			_Generic((x), t_word4: (x), default: (t_word4){})
+#define OPP_IMM_VAL(x)      _Generic((x), t_label_id: 0, char *: 0, const char *: 0, t_word4: (_OPP_W4(x).raw.i32), default: (x))
 #define OPP_I(x)            _Generic((x), OPP_INTS((x)), default: 0)
 
 #define OPP_LABEL_OP(v, d) ((struct Operand){ .type = LABEL_IMMEDIATE, .val.label = { .labelId = OPP_LBL_ID(v), .name = OPP_LBL_NAME(v), .disp = (int32_t)(d) } })

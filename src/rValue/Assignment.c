@@ -3,9 +3,9 @@
 #include "assignment.h"
 #include "debug.h"
 
-void	_decayRvalToReg(rValue *rVal) {
+void	_decayRvalToRegOrConst(rValue *rVal) {
 	if (rVal->type == RVAL_LVALUE) {
-		lValue *lVal = &rVal->val.lVal;
+		lValue *lVal = &rVal->raw.lVal;
 		if (lVal->base != REGISTER_NONE) {
 			WriteInstruction(&Instruction(MOV, OperandRegister(lVal->base), OperandMemory(*lVal)));
 		}
@@ -15,15 +15,29 @@ void	_decayRvalToReg(rValue *rVal) {
 rValuePromise	ResolveAssign(AssignFn assignFn, lValue *lVal, rValuePromise *rValProm) {
 	rValue	rhs = RvalPromise_EvalDecayFlags(rValProm);
 	
-	rValue lhs = LvalToRval(*lVal);
-	DEBUG("TODO: ResolveAssign: dont copy lVal into rVal");
 	if (assignFn != NULL) {
+		rValue	lhs = LvalToRval(lVal);
 		rhs = assignFn(&lhs, &rhs);
 	}
-	_decayRvalToReg(&rhs);
-	if rhs->type == CONST
-	WriteInstruction(&Instruction(MOV, OperandMemory(*lVal), OperandMemory(*lVal)));
-	else if rhs == reg
-	DEBUG("TODO: ResolveAssign: do assign");
+	_decayRvalToRegOrConst(&rhs);
+	{
+		switch (rhs.type) {
+			case (RVAL_REG): {
+				WriteInstruction(&Instruction(MOV, OperandMemory(*lVal), OperandRegister(rhs.raw.reg)));
+			}	break;
+			case (RVAL_WORD4): {
+				WriteInstruction(&Instruction(MOV, OperandMemory(*lVal), OperandImmediate(rhs.raw.word4)));
+			}	break;
+			case (RVAL_LVALUE): {
+				DEBUG("WARNING: ResolveAssign: rhs.type == RVAL_LVALUE")				
+			}	break;
+			case (RVAL_CMP_FLAG): {
+				DEBUG("WARNING: ResolveAssign: rhs.type == RVAL_CMPFLAG")				
+			}	break;
+			case (RVAL_TYPE_MAX): {
+				DEBUG("WARNING: ResolveAssign: rhs.type == RVAL_TYPEMAX")				
+			}	break;
+		}
+	}
 	return (ToRvalPromise(rhs));
 }
